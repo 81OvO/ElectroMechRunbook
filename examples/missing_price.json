@@ -1,0 +1,68 @@
+{
+  "revision": "SIM-D",
+  "as_of": "2026-04-16",
+  "source": "合成费用单 F1（运费、装配和板费）",
+  "boards": 9,
+  "assemblies": 4,
+  "bom": {
+    "R1": "DEMO-R",
+    "R2": "DEMO-R",
+    "J1": "DEMO-J",
+    "U1": "DEMO-U"
+  },
+  "extras": {
+    "DEMO-CORD": 1
+  },
+  "offers": {
+    "DEMO-R": {
+      "store": "甲店",
+      "source": "合成报价 R1",
+      "stock": 5,
+      "reserved": 1,
+      "available": 120,
+      "moq": 6,
+      "pack": 3,
+      "tiers": [[1, 14], [6, 11]]
+    },
+    "DEMO-U": {
+      "store": "甲店",
+      "source": "合成询价 U3，价格待回",
+      "stock": 2,
+      "reserved": 1,
+      "available": 8,
+      "moq": 1,
+      "pack": 1,
+      "tiers": [[1, null]]
+    },
+    "DEMO-J": {
+      "store": "乙店",
+      "source": "合成报价 J1",
+      "stock": 1,
+      "reserved": 1,
+      "available": 20,
+      "moq": 1,
+      "pack": 2,
+      "tiers": [[1, 85]]
+    },
+    "DEMO-CORD": {
+      "store": "乙店",
+      "source": "合成报价 C1",
+      "stock": 0,
+      "reserved": 0,
+      "available": 15,
+      "moq": 1,
+      "pack": 1,
+      "tiers": [[1, 39]]
+    }
+  },
+  "shipping_fen": {
+    "甲店": 145,
+    "乙店": 115
+  },
+  "assembly_fen": 410,
+  "board_fen": 350,
+  "limits": {
+    "unit_fen": 470,
+    "first_fen": 2350
+  }
+}

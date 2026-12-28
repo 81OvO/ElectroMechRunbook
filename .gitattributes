@@ -1,0 +1,2 @@
+* text=auto eol=lf
+*.epcb2 -text !eol
