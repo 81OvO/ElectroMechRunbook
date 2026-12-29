@@ -1,0 +1,20 @@
+{
+  "schema": "inspect-v1",
+  "board": "LightMeter",
+  "units": "mm",
+  "native": "native",
+  "revision": "B",
+  "profile": {
+    "assembly": {
+      "non_bom_features": [
+        "J1"
+      ]
+    },
+    "rules": {
+      "clearance": 0.25,
+      "edge": 0.5
+    }
+  },
+  "options": {},
+  "proof_sha256": "7e64379ede78c4d0e1052e67d6083fe3855b45f8f24125b20130f2c5680f8c17"
+}

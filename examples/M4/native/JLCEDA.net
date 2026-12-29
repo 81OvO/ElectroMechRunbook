@@ -1,0 +1,4149 @@
+{
+    "version": "2.0.0",
+    "projectId": "21140e42f91a9e2d9aec57779b999b23119fab841523621ddbd22b55c433ff91",
+    "components": {
+        "M4-U1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "U1",
+                "Device": "556057dfd2fbb6f6",
+                "Footprint": "e084a7bafbb8030b",
+                "PCB Layer": "Default",
+                "Symbol": "b935d96e937a8762",
+                "Unique ID": "M4-U1",
+                "Name": "RT1062_SUBSET",
+                "Value": "RT1062_SUBSET",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "EMR_BallOne": "A1",
+                "Manufacturer Part": "LAB-RT1062-VJ",
+                "Group ID": "",
+                "Channel ID": "$1I1",
+                "Reuse Block": "",
+                "DeviceName": "LAB-RT1062-VJ",
+                "FootprintName": "MAPBGA196_VJ"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "A1": {
+                    "name": "VSS",
+                    "number": "A1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A1"
+                    }
+                },
+                "A2": {
+                    "name": "GPIO_EMC_27",
+                    "number": "A2",
+                    "net": "ISO_A2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A2"
+                    }
+                },
+                "A3": {
+                    "name": "GPIO_EMC_20",
+                    "number": "A3",
+                    "net": "ISO_A3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A3"
+                    }
+                },
+                "A4": {
+                    "name": "GPIO_EMC_17",
+                    "number": "A4",
+                    "net": "BUS0",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A4"
+                    }
+                },
+                "A5": {
+                    "name": "GPIO_EMC_16",
+                    "number": "A5",
+                    "net": "BUS1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A5"
+                    }
+                },
+                "A6": {
+                    "name": "GPIO_EMC_13",
+                    "number": "A6",
+                    "net": "BUS2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A6"
+                    }
+                },
+                "A7": {
+                    "name": "GPIO_EMC_40",
+                    "number": "A7",
+                    "net": "BUS3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A7"
+                    }
+                },
+                "A8": {
+                    "name": "GPIO_B0_06",
+                    "number": "A8",
+                    "net": "BUS4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A8"
+                    }
+                },
+                "A9": {
+                    "name": "GPIO_B0_07",
+                    "number": "A9",
+                    "net": "BUS5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A9"
+                    }
+                },
+                "A10": {
+                    "name": "GPIO_B0_11",
+                    "number": "A10",
+                    "net": "BUS6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A10"
+                    }
+                },
+                "A11": {
+                    "name": "GPIO_B1_00",
+                    "number": "A11",
+                    "net": "BUS7",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A11"
+                    }
+                },
+                "A12": {
+                    "name": "GPIO_B1_08",
+                    "number": "A12",
+                    "net": "ISO_A12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A12"
+                    }
+                },
+                "A13": {
+                    "name": "GPIO_B1_09",
+                    "number": "A13",
+                    "net": "ISO_A13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A13"
+                    }
+                },
+                "A14": {
+                    "name": "VSS",
+                    "number": "A14",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A14"
+                    }
+                },
+                "B1": {
+                    "name": "GPIO_EMC_15",
+                    "number": "B1",
+                    "net": "ISO_B1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B1"
+                    }
+                },
+                "B2": {
+                    "name": "GPIO_EMC_18",
+                    "number": "B2",
+                    "net": "ISO_B2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B2"
+                    }
+                },
+                "B3": {
+                    "name": "GPIO_EMC_26",
+                    "number": "B3",
+                    "net": "ISO_B3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B3"
+                    }
+                },
+                "B4": {
+                    "name": "GPIO_EMC_19",
+                    "number": "B4",
+                    "net": "ISO_B4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B4"
+                    }
+                },
+                "B5": {
+                    "name": "VSS",
+                    "number": "B5",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B5"
+                    }
+                },
+                "B6": {
+                    "name": "GPIO_EMC_14",
+                    "number": "B6",
+                    "net": "ISO_B6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B6"
+                    }
+                },
+                "B7": {
+                    "name": "GPIO_EMC_39",
+                    "number": "B7",
+                    "net": "ISO_B7",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B7"
+                    }
+                },
+                "B8": {
+                    "name": "GPIO_B0_05",
+                    "number": "B8",
+                    "net": "ISO_B8",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B8"
+                    }
+                },
+                "B9": {
+                    "name": "GPIO_B0_08",
+                    "number": "B9",
+                    "net": "ISO_B9",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B9"
+                    }
+                },
+                "B10": {
+                    "name": "VSS",
+                    "number": "B10",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B10"
+                    }
+                },
+                "B11": {
+                    "name": "GPIO_B1_01",
+                    "number": "B11",
+                    "net": "ISO_B11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B11"
+                    }
+                },
+                "B12": {
+                    "name": "GPIO_B1_07",
+                    "number": "B12",
+                    "net": "ISO_B12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B12"
+                    }
+                },
+                "B13": {
+                    "name": "GPIO_B1_10",
+                    "number": "B13",
+                    "net": "ISO_B13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B13"
+                    }
+                },
+                "B14": {
+                    "name": "GPIO_B1_15",
+                    "number": "B14",
+                    "net": "ISO_B14",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B14"
+                    }
+                },
+                "C1": {
+                    "name": "GPIO_EMC_21",
+                    "number": "C1",
+                    "net": "ISO_C1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C1"
+                    }
+                },
+                "C2": {
+                    "name": "GPIO_EMC_09",
+                    "number": "C2",
+                    "net": "ISO_C2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C2"
+                    }
+                },
+                "C3": {
+                    "name": "GPIO_EMC_36",
+                    "number": "C3",
+                    "net": "ISO_C3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C3"
+                    }
+                },
+                "C4": {
+                    "name": "GPIO_EMC_33",
+                    "number": "C4",
+                    "net": "ISO_C4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C4"
+                    }
+                },
+                "C5": {
+                    "name": "GPIO_EMC_31",
+                    "number": "C5",
+                    "net": "ISO_C5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C5"
+                    }
+                },
+                "C6": {
+                    "name": "GPIO_EMC_30",
+                    "number": "C6",
+                    "net": "ISO_C6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C6"
+                    }
+                },
+                "C7": {
+                    "name": "GPIO_EMC_41",
+                    "number": "C7",
+                    "net": "ISO_C7",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C7"
+                    }
+                },
+                "C8": {
+                    "name": "GPIO_B0_04",
+                    "number": "C8",
+                    "net": "ISO_C8",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C8"
+                    }
+                },
+                "C9": {
+                    "name": "GPIO_B0_09",
+                    "number": "C9",
+                    "net": "ISO_C9",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C9"
+                    }
+                },
+                "C10": {
+                    "name": "GPIO_B0_12",
+                    "number": "C10",
+                    "net": "ISO_C10",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C10"
+                    }
+                },
+                "C11": {
+                    "name": "GPIO_B1_02",
+                    "number": "C11",
+                    "net": "ISO_C11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C11"
+                    }
+                },
+                "C12": {
+                    "name": "GPIO_B1_06",
+                    "number": "C12",
+                    "net": "ISO_C12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C12"
+                    }
+                },
+                "C13": {
+                    "name": "GPIO_B1_11",
+                    "number": "C13",
+                    "net": "ISO_C13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C13"
+                    }
+                },
+                "C14": {
+                    "name": "GPIO_B1_14",
+                    "number": "C14",
+                    "net": "ISO_C14",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C14"
+                    }
+                },
+                "D1": {
+                    "name": "GPIO_EMC_28",
+                    "number": "D1",
+                    "net": "ISO_D1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D1"
+                    }
+                },
+                "D2": {
+                    "name": "GPIO_EMC_25",
+                    "number": "D2",
+                    "net": "ISO_D2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D2"
+                    }
+                },
+                "D3": {
+                    "name": "GPIO_EMC_24",
+                    "number": "D3",
+                    "net": "ISO_D3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D3"
+                    }
+                },
+                "D4": {
+                    "name": "GPIO_EMC_34",
+                    "number": "D4",
+                    "net": "ISO_D4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D4"
+                    }
+                },
+                "D5": {
+                    "name": "GPIO_EMC_32",
+                    "number": "D5",
+                    "net": "ISO_D5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D5"
+                    }
+                },
+                "D6": {
+                    "name": "GPIO_EMC_38",
+                    "number": "D6",
+                    "net": "ISO_D6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D6"
+                    }
+                },
+                "D7": {
+                    "name": "GPIO_B0_00",
+                    "number": "D7",
+                    "net": "ISO_D7",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D7"
+                    }
+                },
+                "D8": {
+                    "name": "GPIO_B0_03",
+                    "number": "D8",
+                    "net": "ISO_D8",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D8"
+                    }
+                },
+                "D9": {
+                    "name": "GPIO_B0_10",
+                    "number": "D9",
+                    "net": "ISO_D9",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D9"
+                    }
+                },
+                "D10": {
+                    "name": "GPIO_B0_13",
+                    "number": "D10",
+                    "net": "ISO_D10",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D10"
+                    }
+                },
+                "D11": {
+                    "name": "GPIO_B1_03",
+                    "number": "D11",
+                    "net": "ISO_D11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D11"
+                    }
+                },
+                "D12": {
+                    "name": "GPIO_B1_05",
+                    "number": "D12",
+                    "net": "ISO_D12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D12"
+                    }
+                },
+                "D13": {
+                    "name": "GPIO_B1_12",
+                    "number": "D13",
+                    "net": "ISO_D13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D13"
+                    }
+                },
+                "D14": {
+                    "name": "GPIO_B1_13",
+                    "number": "D14",
+                    "net": "ISO_D14",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D14"
+                    }
+                },
+                "E1": {
+                    "name": "GPIO_EMC_29",
+                    "number": "E1",
+                    "net": "ISO_E1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E1"
+                    }
+                },
+                "E2": {
+                    "name": "VSS",
+                    "number": "E2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E2"
+                    }
+                },
+                "E3": {
+                    "name": "GPIO_EMC_00",
+                    "number": "E3",
+                    "net": "ISO_E3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E3"
+                    }
+                },
+                "E4": {
+                    "name": "GPIO_EMC_37",
+                    "number": "E4",
+                    "net": "ISO_E4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E4"
+                    }
+                },
+                "E5": {
+                    "name": "GPIO_EMC_35",
+                    "number": "E5",
+                    "net": "ISO_E5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E5"
+                    }
+                },
+                "E6": {
+                    "name": "NVCC_EMC",
+                    "number": "E6",
+                    "net": "ISO_E6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E6"
+                    }
+                },
+                "E7": {
+                    "name": "GPIO_B0_01",
+                    "number": "E7",
+                    "net": "ISO_E7",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E7"
+                    }
+                },
+                "E8": {
+                    "name": "GPIO_B0_02",
+                    "number": "E8",
+                    "net": "ISO_E8",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E8"
+                    }
+                },
+                "E9": {
+                    "name": "NVCC_GPIO",
+                    "number": "E9",
+                    "net": "IO33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E9"
+                    }
+                },
+                "E10": {
+                    "name": "GPIO_B0_14",
+                    "number": "E10",
+                    "net": "ISO_E10",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E10"
+                    }
+                },
+                "E11": {
+                    "name": "GPIO_B0_15",
+                    "number": "E11",
+                    "net": "ISO_E11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E11"
+                    }
+                },
+                "E12": {
+                    "name": "GPIO_B1_04",
+                    "number": "E12",
+                    "net": "ISO_E12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E12"
+                    }
+                },
+                "E13": {
+                    "name": "VSS",
+                    "number": "E13",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E13"
+                    }
+                },
+                "E14": {
+                    "name": "GPIO_AD_B0_06",
+                    "number": "E14",
+                    "net": "ISO_E14",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E14"
+                    }
+                },
+                "F1": {
+                    "name": "GPIO_EMC_22",
+                    "number": "F1",
+                    "net": "ISO_F1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F1"
+                    }
+                },
+                "F2": {
+                    "name": "GPIO_EMC_04",
+                    "number": "F2",
+                    "net": "ISO_F2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F2"
+                    }
+                },
+                "F3": {
+                    "name": "GPIO_EMC_01",
+                    "number": "F3",
+                    "net": "ISO_F3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F3"
+                    }
+                },
+                "F4": {
+                    "name": "GPIO_EMC_02",
+                    "number": "F4",
+                    "net": "ISO_F4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F4"
+                    }
+                },
+                "F5": {
+                    "name": "NVCC_EMC",
+                    "number": "F5",
+                    "net": "ISO_F5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F5"
+                    }
+                },
+                "F6": {
+                    "name": "VDD_SOC_IN",
+                    "number": "F6",
+                    "net": "ISO_F6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F6"
+                    }
+                },
+                "F7": {
+                    "name": "VDD_SOC_IN",
+                    "number": "F7",
+                    "net": "ISO_F7",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F7"
+                    }
+                },
+                "F8": {
+                    "name": "VDD_SOC_IN",
+                    "number": "F8",
+                    "net": "ISO_F8",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F8"
+                    }
+                },
+                "F9": {
+                    "name": "VDD_SOC_IN",
+                    "number": "F9",
+                    "net": "ISO_F9",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F9"
+                    }
+                },
+                "F10": {
+                    "name": "NVCC_GPIO",
+                    "number": "F10",
+                    "net": "IO33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F10"
+                    }
+                },
+                "F11": {
+                    "name": "GPIO_AD_B0_04",
+                    "number": "F11",
+                    "net": "ISO_F11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F11"
+                    }
+                },
+                "F12": {
+                    "name": "GPIO_AD_B0_07",
+                    "number": "F12",
+                    "net": "ISO_F12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F12"
+                    }
+                },
+                "F13": {
+                    "name": "GPIO_AD_B0_08",
+                    "number": "F13",
+                    "net": "ISO_F13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F13"
+                    }
+                },
+                "F14": {
+                    "name": "GPIO_AD_B0_09",
+                    "number": "F14",
+                    "net": "ISO_F14",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "F14"
+                    }
+                },
+                "G1": {
+                    "name": "GPIO_EMC_10",
+                    "number": "G1",
+                    "net": "ISO_G1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G1"
+                    }
+                },
+                "G2": {
+                    "name": "GPIO_EMC_23",
+                    "number": "G2",
+                    "net": "ISO_G2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G2"
+                    }
+                },
+                "G3": {
+                    "name": "GPIO_EMC_11",
+                    "number": "G3",
+                    "net": "ISO_G3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G3"
+                    }
+                },
+                "G4": {
+                    "name": "GPIO_EMC_03",
+                    "number": "G4",
+                    "net": "ISO_G4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G4"
+                    }
+                },
+                "G5": {
+                    "name": "GPIO_EMC_05",
+                    "number": "G5",
+                    "net": "ISO_G5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G5"
+                    }
+                },
+                "G6": {
+                    "name": "VDD_SOC_IN",
+                    "number": "G6",
+                    "net": "ISO_G6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G6"
+                    }
+                },
+                "G7": {
+                    "name": "VSS",
+                    "number": "G7",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G7"
+                    }
+                },
+                "G8": {
+                    "name": "VSS",
+                    "number": "G8",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G8"
+                    }
+                },
+                "G9": {
+                    "name": "VDD_SOC_IN",
+                    "number": "G9",
+                    "net": "ISO_G9",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G9"
+                    }
+                },
+                "G10": {
+                    "name": "GPIO_AD_B0_11",
+                    "number": "G10",
+                    "net": "ISO_G10",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G10"
+                    }
+                },
+                "G11": {
+                    "name": "GPIO_AD_B0_03",
+                    "number": "G11",
+                    "net": "ISO_G11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G11"
+                    }
+                },
+                "G12": {
+                    "name": "GPIO_AD_B1_14",
+                    "number": "G12",
+                    "net": "ISO_G12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G12"
+                    }
+                },
+                "G13": {
+                    "name": "GPIO_AD_B0_10",
+                    "number": "G13",
+                    "net": "ISO_G13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G13"
+                    }
+                },
+                "G14": {
+                    "name": "GPIO_AD_B0_05",
+                    "number": "G14",
+                    "net": "AUX5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "G14"
+                    }
+                },
+                "H1": {
+                    "name": "GPIO_EMC_12",
+                    "number": "H1",
+                    "net": "ISO_H1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H1"
+                    }
+                },
+                "H2": {
+                    "name": "GPIO_SD_B0_04",
+                    "number": "H2",
+                    "net": "ISO_H2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H2"
+                    }
+                },
+                "H3": {
+                    "name": "GPIO_EMC_08",
+                    "number": "H3",
+                    "net": "ISO_H3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H3"
+                    }
+                },
+                "H4": {
+                    "name": "GPIO_EMC_07",
+                    "number": "H4",
+                    "net": "ISO_H4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H4"
+                    }
+                },
+                "H5": {
+                    "name": "GPIO_EMC_06",
+                    "number": "H5",
+                    "net": "ISO_H5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H5"
+                    }
+                },
+                "H6": {
+                    "name": "VDD_SOC_IN",
+                    "number": "H6",
+                    "net": "ISO_H6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H6"
+                    }
+                },
+                "H7": {
+                    "name": "VSS",
+                    "number": "H7",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H7"
+                    }
+                },
+                "H8": {
+                    "name": "VSS",
+                    "number": "H8",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H8"
+                    }
+                },
+                "H9": {
+                    "name": "VDD_SOC_IN",
+                    "number": "H9",
+                    "net": "ISO_H9",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H9"
+                    }
+                },
+                "H10": {
+                    "name": "GPIO_AD_B0_01",
+                    "number": "H10",
+                    "net": "ISO_H10",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H10"
+                    }
+                },
+                "H11": {
+                    "name": "GPIO_AD_B1_13",
+                    "number": "H11",
+                    "net": "ISO_H11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H11"
+                    }
+                },
+                "H12": {
+                    "name": "GPIO_AD_B1_12",
+                    "number": "H12",
+                    "net": "ISO_H12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H12"
+                    }
+                },
+                "H13": {
+                    "name": "GPIO_AD_B1_08",
+                    "number": "H13",
+                    "net": "ISO_H13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H13"
+                    }
+                },
+                "H14": {
+                    "name": "GPIO_AD_B0_14",
+                    "number": "H14",
+                    "net": "AUX4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "H14"
+                    }
+                },
+                "J1": {
+                    "name": "GPIO_SD_B0_02",
+                    "number": "J1",
+                    "net": "ISO_J1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J1"
+                    }
+                },
+                "J2": {
+                    "name": "GPIO_SD_B0_05",
+                    "number": "J2",
+                    "net": "ISO_J2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J2"
+                    }
+                },
+                "J3": {
+                    "name": "GPIO_SD_B0_01",
+                    "number": "J3",
+                    "net": "ISO_J3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J3"
+                    }
+                },
+                "J4": {
+                    "name": "GPIO_SD_B0_00",
+                    "number": "J4",
+                    "net": "ISO_J4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J4"
+                    }
+                },
+                "J5": {
+                    "name": "DCDC_SENSE",
+                    "number": "J5",
+                    "net": "ISO_J5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J5"
+                    }
+                },
+                "J6": {
+                    "name": "NVCC_SD0",
+                    "number": "J6",
+                    "net": "ISO_J6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J6"
+                    }
+                },
+                "J7": {
+                    "name": "VSS",
+                    "number": "J7",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J7"
+                    }
+                },
+                "J8": {
+                    "name": "VSS",
+                    "number": "J8",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J8"
+                    }
+                },
+                "J9": {
+                    "name": "VDD_SOC_IN",
+                    "number": "J9",
+                    "net": "ISO_J9",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J9"
+                    }
+                },
+                "J10": {
+                    "name": "NVCC_GPIO",
+                    "number": "J10",
+                    "net": "IO33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J10"
+                    }
+                },
+                "J11": {
+                    "name": "GPIO_AD_B1_00",
+                    "number": "J11",
+                    "net": "ISO_J11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J11"
+                    }
+                },
+                "J12": {
+                    "name": "GPIO_AD_B1_06",
+                    "number": "J12",
+                    "net": "ISO_J12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J12"
+                    }
+                },
+                "J13": {
+                    "name": "GPIO_AD_B1_11",
+                    "number": "J13",
+                    "net": "ISO_J13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J13"
+                    }
+                },
+                "J14": {
+                    "name": "GPIO_AD_B1_15",
+                    "number": "J14",
+                    "net": "AUX3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "J14"
+                    }
+                },
+                "K1": {
+                    "name": "GPIO_SD_B0_03",
+                    "number": "K1",
+                    "net": "ISO_K1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K1"
+                    }
+                },
+                "K2": {
+                    "name": "VSS",
+                    "number": "K2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K2"
+                    }
+                },
+                "K3": {
+                    "name": "DCDC_PSWITCH",
+                    "number": "K3",
+                    "net": "ISO_K3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K3"
+                    }
+                },
+                "K4": {
+                    "name": "DCDC_IN_Q",
+                    "number": "K4",
+                    "net": "ISO_K4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K4"
+                    }
+                },
+                "K5": {
+                    "name": "NVCC_SD1",
+                    "number": "K5",
+                    "net": "ISO_K5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K5"
+                    }
+                },
+                "K6": {
+                    "name": "TEST_MODE",
+                    "number": "K6",
+                    "net": "ISO_K6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K6"
+                    }
+                },
+                "K7": {
+                    "name": "PMIC_ON_REQ",
+                    "number": "K7",
+                    "net": "ISO_K7",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K7"
+                    }
+                },
+                "K8": {
+                    "name": "VDD_USB_CAP",
+                    "number": "K8",
+                    "net": "ISO_K8",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K8"
+                    }
+                },
+                "K9": {
+                    "name": "NGND_KEL0",
+                    "number": "K9",
+                    "net": "ISO_K9",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K9"
+                    }
+                },
+                "K10": {
+                    "name": "GPIO_AD_B1_07",
+                    "number": "K10",
+                    "net": "ISO_K10",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K10"
+                    }
+                },
+                "K11": {
+                    "name": "GPIO_AD_B1_01",
+                    "number": "K11",
+                    "net": "ISO_K11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K11"
+                    }
+                },
+                "K12": {
+                    "name": "GPIO_AD_B1_05",
+                    "number": "K12",
+                    "net": "ISO_K12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K12"
+                    }
+                },
+                "K13": {
+                    "name": "VSS",
+                    "number": "K13",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K13"
+                    }
+                },
+                "K14": {
+                    "name": "GPIO_AD_B0_12",
+                    "number": "K14",
+                    "net": "AUX2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K14"
+                    }
+                },
+                "L1": {
+                    "name": "DCDC_IN",
+                    "number": "L1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L1"
+                    }
+                },
+                "L2": {
+                    "name": "DCDC_IN",
+                    "number": "L2",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L2"
+                    }
+                },
+                "L3": {
+                    "name": "GPIO_SD_B1_06",
+                    "number": "L3",
+                    "net": "ISO_L3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L3"
+                    }
+                },
+                "L4": {
+                    "name": "GPIO_SD_B1_07",
+                    "number": "L4",
+                    "net": "ISO_L4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L4"
+                    }
+                },
+                "L5": {
+                    "name": "GPIO_SD_B1_00",
+                    "number": "L5",
+                    "net": "ISO_L5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L5"
+                    }
+                },
+                "L6": {
+                    "name": "WAKEUP",
+                    "number": "L6",
+                    "net": "ISO_L6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L6"
+                    }
+                },
+                "L7": {
+                    "name": "PMIC_STBY_REQ",
+                    "number": "L7",
+                    "net": "ISO_L7",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L7"
+                    }
+                },
+                "L8": {
+                    "name": "USB_OTG1_DP",
+                    "number": "L8",
+                    "net": "ISO_L8",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L8"
+                    }
+                },
+                "L9": {
+                    "name": "VSS",
+                    "number": "L9",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L9"
+                    }
+                },
+                "L10": {
+                    "name": "GPIO_AD_B0_15",
+                    "number": "L10",
+                    "net": "ISO_L10",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L10"
+                    }
+                },
+                "L11": {
+                    "name": "GPIO_AD_B1_02",
+                    "number": "L11",
+                    "net": "ISO_L11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L11"
+                    }
+                },
+                "L12": {
+                    "name": "GPIO_AD_B1_04",
+                    "number": "L12",
+                    "net": "ISO_L12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L12"
+                    }
+                },
+                "L13": {
+                    "name": "GPIO_AD_B1_10",
+                    "number": "L13",
+                    "net": "ISO_L13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L13"
+                    }
+                },
+                "L14": {
+                    "name": "GPIO_AD_B0_13",
+                    "number": "L14",
+                    "net": "AUX1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "L14"
+                    }
+                },
+                "M1": {
+                    "name": "DCDC_LP",
+                    "number": "M1",
+                    "net": "ISO_M1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M1"
+                    }
+                },
+                "M2": {
+                    "name": "DCDC_LP",
+                    "number": "M2",
+                    "net": "ISO_M2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M2"
+                    }
+                },
+                "M3": {
+                    "name": "GPIO_SD_B1_02",
+                    "number": "M3",
+                    "net": "ISO_M3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M3"
+                    }
+                },
+                "M4": {
+                    "name": "GPIO_SD_B1_03",
+                    "number": "M4",
+                    "net": "ISO_M4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M4"
+                    }
+                },
+                "M5": {
+                    "name": "GPIO_SD_B1_01",
+                    "number": "M5",
+                    "net": "ISO_M5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M5"
+                    }
+                },
+                "M6": {
+                    "name": "ONOFF",
+                    "number": "M6",
+                    "net": "ISO_M6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M6"
+                    }
+                },
+                "M7": {
+                    "name": "POR_B",
+                    "number": "M7",
+                    "net": "ISO_M7",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M7"
+                    }
+                },
+                "M8": {
+                    "name": "USB_OTG1_DN",
+                    "number": "M8",
+                    "net": "ISO_M8",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M8"
+                    }
+                },
+                "M9": {
+                    "name": "VDD_SNVS_IN",
+                    "number": "M9",
+                    "net": "ISO_M9",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M9"
+                    }
+                },
+                "M10": {
+                    "name": "VDD_SNVS_CAP",
+                    "number": "M10",
+                    "net": "ISO_M10",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M10"
+                    }
+                },
+                "M11": {
+                    "name": "GPIO_AD_B0_02",
+                    "number": "M11",
+                    "net": "ISO_M11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M11"
+                    }
+                },
+                "M12": {
+                    "name": "GPIO_AD_B1_03",
+                    "number": "M12",
+                    "net": "ISO_M12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M12"
+                    }
+                },
+                "M13": {
+                    "name": "GPIO_AD_B1_09",
+                    "number": "M13",
+                    "net": "ISO_M13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M13"
+                    }
+                },
+                "M14": {
+                    "name": "GPIO_AD_B0_00",
+                    "number": "M14",
+                    "net": "AUX0",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "M14"
+                    }
+                },
+                "N1": {
+                    "name": "DCDC_GND",
+                    "number": "N1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N1"
+                    }
+                },
+                "N2": {
+                    "name": "DCDC_GND",
+                    "number": "N2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N2"
+                    }
+                },
+                "N3": {
+                    "name": "GPIO_SD_B1_05",
+                    "number": "N3",
+                    "net": "ISO_N3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N3"
+                    }
+                },
+                "N4": {
+                    "name": "GPIO_SD_B1_09",
+                    "number": "N4",
+                    "net": "ISO_N4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N4"
+                    }
+                },
+                "N5": {
+                    "name": "VSS",
+                    "number": "N5",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N5"
+                    }
+                },
+                "N6": {
+                    "name": "USB_OTG1_VBUS",
+                    "number": "N6",
+                    "net": "ISO_N6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N6"
+                    }
+                },
+                "N7": {
+                    "name": "USB_OTG2_DN",
+                    "number": "N7",
+                    "net": "USB2_DN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N7"
+                    }
+                },
+                "N8": {
+                    "name": "VSS",
+                    "number": "N8",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N8"
+                    }
+                },
+                "N9": {
+                    "name": "RTC_XTALI",
+                    "number": "N9",
+                    "net": "ISO_N9",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N9"
+                    }
+                },
+                "N10": {
+                    "name": "GPANAIO",
+                    "number": "N10",
+                    "net": "ISO_N10",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N10"
+                    }
+                },
+                "N11": {
+                    "name": "XTALO",
+                    "number": "N11",
+                    "net": "ISO_N11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N11"
+                    }
+                },
+                "N12": {
+                    "name": "USB_OTG1_CHD_B",
+                    "number": "N12",
+                    "net": "ISO_N12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N12"
+                    }
+                },
+                "N13": {
+                    "name": "CCM_CLK1_P",
+                    "number": "N13",
+                    "net": "ISO_N13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N13"
+                    }
+                },
+                "N14": {
+                    "name": "VDDA_ADC_3P3",
+                    "number": "N14",
+                    "net": "AV33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "N14"
+                    }
+                },
+                "P1": {
+                    "name": "VSS",
+                    "number": "P1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P1"
+                    }
+                },
+                "P2": {
+                    "name": "GPIO_SD_B1_04",
+                    "number": "P2",
+                    "net": "ISO_P2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P2"
+                    }
+                },
+                "P3": {
+                    "name": "GPIO_SD_B1_08",
+                    "number": "P3",
+                    "net": "ISO_P3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P3"
+                    }
+                },
+                "P4": {
+                    "name": "GPIO_SD_B1_10",
+                    "number": "P4",
+                    "net": "ISO_P4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P4"
+                    }
+                },
+                "P5": {
+                    "name": "GPIO_SD_B1_11",
+                    "number": "P5",
+                    "net": "ISO_P5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P5"
+                    }
+                },
+                "P6": {
+                    "name": "USB_OTG2_VBUS",
+                    "number": "P6",
+                    "net": "VBUS2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P6"
+                    }
+                },
+                "P7": {
+                    "name": "USB_OTG2_DP",
+                    "number": "P7",
+                    "net": "USB2_DP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P7"
+                    }
+                },
+                "P8": {
+                    "name": "VDD_HIGH_CAP",
+                    "number": "P8",
+                    "net": "ISO_P8",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P8"
+                    }
+                },
+                "P9": {
+                    "name": "RTC_XTALO",
+                    "number": "P9",
+                    "net": "ISO_P9",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P9"
+                    }
+                },
+                "P10": {
+                    "name": "NVCC_PLL",
+                    "number": "P10",
+                    "net": "ISO_P10",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P10"
+                    }
+                },
+                "P11": {
+                    "name": "XTALI",
+                    "number": "P11",
+                    "net": "ISO_P11",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P11"
+                    }
+                },
+                "P12": {
+                    "name": "VDD_HIGH_IN",
+                    "number": "P12",
+                    "net": "ISO_P12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P12"
+                    }
+                },
+                "P13": {
+                    "name": "CCM_CLK1_N",
+                    "number": "P13",
+                    "net": "ISO_P13",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P13"
+                    }
+                },
+                "P14": {
+                    "name": "VSS",
+                    "number": "P14",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "P14"
+                    }
+                }
+            }
+        },
+        "M4-J2": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J2",
+                "Device": "bca22e357c0af9ba",
+                "Footprint": "7e957710dad10e5d",
+                "PCB Layer": "Default",
+                "Symbol": "f257d4a002169015",
+                "Unique ID": "M4-J2",
+                "Name": "PORT",
+                "Value": "PORT",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-LAND2-PORT",
+                "Group ID": "",
+                "Channel ID": "$1I154",
+                "Reuse Block": "",
+                "DeviceName": "LAB-LAND2-PORT",
+                "FootprintName": "LAND2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "P1",
+                    "number": "1",
+                    "net": "RAW5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "P2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-D1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "D1",
+                "Device": "25aca7ca7587344d",
+                "Footprint": "006666d4a1efec94",
+                "PCB Layer": "Default",
+                "Symbol": "c56d78bf3541c33c",
+                "Unique ID": "M4-D1",
+                "Name": "CLAMP",
+                "Value": "CLAMP",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-D2-CLAMP",
+                "Group ID": "",
+                "Channel ID": "$1I155",
+                "Reuse Block": "",
+                "DeviceName": "LAB-D2-CLAMP",
+                "FootprintName": "D2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "RAW5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-F1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "F1",
+                "Device": "1cf35ee0682b02bb",
+                "Footprint": "d45db52636368dde",
+                "PCB Layer": "Default",
+                "Symbol": "ed1a44e0706e0aad",
+                "Unique ID": "M4-F1",
+                "Name": "LIMIT",
+                "Value": "LIMIT",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-F2-LIMIT",
+                "Group ID": "",
+                "Channel ID": "$1I156",
+                "Reuse Block": "",
+                "DeviceName": "LAB-F2-LIMIT",
+                "FootprintName": "F2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "RAW5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "SAFE5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-U2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "U2",
+                "Device": "5eb892be1ec59779",
+                "Footprint": "f53ebf2e418a8b31",
+                "PCB Layer": "Default",
+                "Symbol": "1ac5c26b57268cc2",
+                "Unique ID": "M4-U2",
+                "Name": "REG",
+                "Value": "REG",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-REG3-REG",
+                "Group ID": "",
+                "Channel ID": "$1I157",
+                "Reuse Block": "",
+                "DeviceName": "LAB-REG3-REG",
+                "FootprintName": "REG3"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "SAFE5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "M4-J6": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J6",
+                "Device": "67709cd126fdd94f",
+                "Footprint": "f4a84e44c4efe8e1",
+                "PCB Layer": "Default",
+                "Symbol": "e688c879f8981574",
+                "Unique ID": "M4-J6",
+                "Name": "AUXPORT",
+                "Value": "AUXPORT",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-TESTAUX6-AUXPORT",
+                "Group ID": "",
+                "Channel ID": "$1I158",
+                "Reuse Block": "",
+                "DeviceName": "LAB-TESTAUX6-AUXPORT",
+                "FootprintName": "TESTAUX6"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "P1",
+                    "number": "1",
+                    "net": "AUX0",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "P2",
+                    "number": "2",
+                    "net": "AUX1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "P3",
+                    "number": "3",
+                    "net": "AUX2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "P4",
+                    "number": "4",
+                    "net": "AUX3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "P5",
+                    "number": "5",
+                    "net": "AUX4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "P6",
+                    "number": "6",
+                    "net": "AUX5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                }
+            }
+        },
+        "M4-J3": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J3",
+                "Device": "bca22e357c0af9ba",
+                "Footprint": "7e957710dad10e5d",
+                "PCB Layer": "Default",
+                "Symbol": "f257d4a002169015",
+                "Unique ID": "M4-J3",
+                "Name": "PORT",
+                "Value": "PORT",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-LAND2-PORT",
+                "Group ID": "",
+                "Channel ID": "$1I159",
+                "Reuse Block": "",
+                "DeviceName": "LAB-LAND2-PORT",
+                "FootprintName": "LAND2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "P1",
+                    "number": "1",
+                    "net": "AV33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "P2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-J5": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J5",
+                "Device": "2993c1008d23c569",
+                "Footprint": "f860e50f21ba617f",
+                "PCB Layer": "Default",
+                "Symbol": "fe102b5db8618cc4",
+                "Unique ID": "M4-J5",
+                "Name": "BUSPORT",
+                "Value": "BUSPORT",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-TESTBUS8-BUSPORT",
+                "Group ID": "",
+                "Channel ID": "$1I160",
+                "Reuse Block": "",
+                "DeviceName": "LAB-TESTBUS8-BUSPORT",
+                "FootprintName": "TESTBUS8"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "P1",
+                    "number": "1",
+                    "net": "BUS0",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "P2",
+                    "number": "2",
+                    "net": "BUS1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "P3",
+                    "number": "3",
+                    "net": "BUS2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "P4",
+                    "number": "4",
+                    "net": "BUS3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "P5",
+                    "number": "5",
+                    "net": "BUS4",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "P6",
+                    "number": "6",
+                    "net": "BUS5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "P7",
+                    "number": "7",
+                    "net": "BUS6",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "P8",
+                    "number": "8",
+                    "net": "BUS7",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                }
+            }
+        },
+        "M4-J4": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J4",
+                "Device": "bca22e357c0af9ba",
+                "Footprint": "7e957710dad10e5d",
+                "PCB Layer": "Default",
+                "Symbol": "f257d4a002169015",
+                "Unique ID": "M4-J4",
+                "Name": "PORT",
+                "Value": "PORT",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-LAND2-PORT",
+                "Group ID": "",
+                "Channel ID": "$1I161",
+                "Reuse Block": "",
+                "DeviceName": "LAB-LAND2-PORT",
+                "FootprintName": "LAND2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "P1",
+                    "number": "1",
+                    "net": "IO33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "P2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-J7": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J7",
+                "Device": "470d9ef6d5559e32",
+                "Footprint": "442d1d8b1a336c85",
+                "PCB Layer": "Default",
+                "Symbol": "f257d4a002169015",
+                "Unique ID": "M4-J7",
+                "Name": "HSPORT",
+                "Value": "HSPORT",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-HSPORT",
+                "Group ID": "",
+                "Channel ID": "$1I162",
+                "Reuse Block": "",
+                "DeviceName": "LAB-HSPORT",
+                "FootprintName": "USB2_LANDS"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "P1",
+                    "number": "1",
+                    "net": "USB2_DP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "P2",
+                    "number": "2",
+                    "net": "USB2_DN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-J9": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J9",
+                "Device": "bca22e357c0af9ba",
+                "Footprint": "7e957710dad10e5d",
+                "PCB Layer": "Default",
+                "Symbol": "f257d4a002169015",
+                "Unique ID": "M4-J9",
+                "Name": "PORT",
+                "Value": "PORT",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-LAND2-PORT",
+                "Group ID": "",
+                "Channel ID": "$1I163",
+                "Reuse Block": "",
+                "DeviceName": "LAB-LAND2-PORT",
+                "FootprintName": "LAND2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "P1",
+                    "number": "1",
+                    "net": "VBUS2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "P2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-C5": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C5",
+                "Device": "b856439a5a10630a",
+                "Footprint": "432161d521d3df55",
+                "PCB Layer": "Default",
+                "Symbol": "96dfb8dfbe790709",
+                "Unique ID": "M4-C5",
+                "Name": "220n",
+                "Value": "220n",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-C2-220n",
+                "Group ID": "",
+                "Channel ID": "$1I164",
+                "Reuse Block": "",
+                "DeviceName": "LAB-C2-220n",
+                "FootprintName": "C2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "AV33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-C6": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C6",
+                "Device": "c8a76dbb76f5175d",
+                "Footprint": "432161d521d3df55",
+                "PCB Layer": "Default",
+                "Symbol": "96dfb8dfbe790709",
+                "Unique ID": "M4-C6",
+                "Name": "1u",
+                "Value": "1u",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-C2-1u",
+                "Group ID": "",
+                "Channel ID": "$1I165",
+                "Reuse Block": "",
+                "DeviceName": "LAB-C2-1u",
+                "FootprintName": "C2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "AV33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-C7": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C7",
+                "Device": "f145deb6fdffba4a",
+                "Footprint": "432161d521d3df55",
+                "PCB Layer": "Default",
+                "Symbol": "96dfb8dfbe790709",
+                "Unique ID": "M4-C7",
+                "Name": "100n",
+                "Value": "100n",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-C2-100n",
+                "Group ID": "",
+                "Channel ID": "$1I166",
+                "Reuse Block": "",
+                "DeviceName": "LAB-C2-100n",
+                "FootprintName": "C2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "IO33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-C8": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C8",
+                "Device": "f145deb6fdffba4a",
+                "Footprint": "432161d521d3df55",
+                "PCB Layer": "Default",
+                "Symbol": "96dfb8dfbe790709",
+                "Unique ID": "M4-C8",
+                "Name": "100n",
+                "Value": "100n",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-C2-100n",
+                "Group ID": "",
+                "Channel ID": "$1I167",
+                "Reuse Block": "",
+                "DeviceName": "LAB-C2-100n",
+                "FootprintName": "C2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "IO33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-C9": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C9",
+                "Device": "f145deb6fdffba4a",
+                "Footprint": "432161d521d3df55",
+                "PCB Layer": "Default",
+                "Symbol": "96dfb8dfbe790709",
+                "Unique ID": "M4-C9",
+                "Name": "100n",
+                "Value": "100n",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-C2-100n",
+                "Group ID": "",
+                "Channel ID": "$1I168",
+                "Reuse Block": "",
+                "DeviceName": "LAB-C2-100n",
+                "FootprintName": "C2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "IO33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-C1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C1",
+                "Device": "c8a76dbb76f5175d",
+                "Footprint": "432161d521d3df55",
+                "PCB Layer": "Default",
+                "Symbol": "96dfb8dfbe790709",
+                "Unique ID": "M4-C1",
+                "Name": "1u",
+                "Value": "1u",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-C2-1u",
+                "Group ID": "",
+                "Channel ID": "$1I169",
+                "Reuse Block": "",
+                "DeviceName": "LAB-C2-1u",
+                "FootprintName": "C2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "SAFE5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-C2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C2",
+                "Device": "bf9e87bd209a4c60",
+                "Footprint": "432161d521d3df55",
+                "PCB Layer": "Default",
+                "Symbol": "96dfb8dfbe790709",
+                "Unique ID": "M4-C2",
+                "Name": "4u7",
+                "Value": "4u7",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-C2-4u7",
+                "Group ID": "",
+                "Channel ID": "$1I170",
+                "Reuse Block": "",
+                "DeviceName": "LAB-C2-4u7",
+                "FootprintName": "C2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-C3": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C3",
+                "Device": "b856439a5a10630a",
+                "Footprint": "432161d521d3df55",
+                "PCB Layer": "Default",
+                "Symbol": "96dfb8dfbe790709",
+                "Unique ID": "M4-C3",
+                "Name": "220n",
+                "Value": "220n",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-C2-220n",
+                "Group ID": "",
+                "Channel ID": "$1I171",
+                "Reuse Block": "",
+                "DeviceName": "LAB-C2-220n",
+                "FootprintName": "C2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-C4": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C4",
+                "Device": "bf9e87bd209a4c60",
+                "Footprint": "432161d521d3df55",
+                "PCB Layer": "Default",
+                "Symbol": "96dfb8dfbe790709",
+                "Unique ID": "M4-C4",
+                "Name": "4u7",
+                "Value": "4u7",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-C2-4u7",
+                "Group ID": "",
+                "Channel ID": "$1I172",
+                "Reuse Block": "",
+                "DeviceName": "LAB-C2-4u7",
+                "FootprintName": "C2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "M4-C12": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C12",
+                "Device": "c8a76dbb76f5175d",
+                "Footprint": "432161d521d3df55",
+                "PCB Layer": "Default",
+                "Symbol": "96dfb8dfbe790709",
+                "Unique ID": "M4-C12",
+                "Name": "1u",
+                "Value": "1u",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "M4",
+                "Manufacturer Part": "LAB-C2-1u",
+                "Group ID": "",
+                "Channel ID": "$1I173",
+                "Reuse Block": "",
+                "DeviceName": "LAB-C2-1u",
+                "FootprintName": "C2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VBUS2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        }
+    },
+    "designRule": {
+        "trackPhysics": {
+            "copperThickness1oz": {
+                "name": "copperThickness1oz",
+                "isDefault": true,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.127,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            },
+            "copperThickness2oz": {
+                "name": "copperThickness2oz",
+                "isDefault": false,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.203,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            }
+        },
+        "netRule": {
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_A2": {
+                "net": "ISO_A2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_A3": {
+                "net": "ISO_A3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BUS0": {
+                "net": "BUS0",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BUS1": {
+                "net": "BUS1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BUS2": {
+                "net": "BUS2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BUS3": {
+                "net": "BUS3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BUS4": {
+                "net": "BUS4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BUS5": {
+                "net": "BUS5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BUS6": {
+                "net": "BUS6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BUS7": {
+                "net": "BUS7",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_A12": {
+                "net": "ISO_A12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_A13": {
+                "net": "ISO_A13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B1": {
+                "net": "ISO_B1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B2": {
+                "net": "ISO_B2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B3": {
+                "net": "ISO_B3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B4": {
+                "net": "ISO_B4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B6": {
+                "net": "ISO_B6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B7": {
+                "net": "ISO_B7",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B8": {
+                "net": "ISO_B8",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B9": {
+                "net": "ISO_B9",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B11": {
+                "net": "ISO_B11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B12": {
+                "net": "ISO_B12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B13": {
+                "net": "ISO_B13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_B14": {
+                "net": "ISO_B14",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C1": {
+                "net": "ISO_C1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C2": {
+                "net": "ISO_C2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C3": {
+                "net": "ISO_C3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C4": {
+                "net": "ISO_C4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C5": {
+                "net": "ISO_C5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C6": {
+                "net": "ISO_C6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C7": {
+                "net": "ISO_C7",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C8": {
+                "net": "ISO_C8",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C9": {
+                "net": "ISO_C9",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C10": {
+                "net": "ISO_C10",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C11": {
+                "net": "ISO_C11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C12": {
+                "net": "ISO_C12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C13": {
+                "net": "ISO_C13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_C14": {
+                "net": "ISO_C14",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D1": {
+                "net": "ISO_D1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D2": {
+                "net": "ISO_D2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D3": {
+                "net": "ISO_D3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D4": {
+                "net": "ISO_D4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D5": {
+                "net": "ISO_D5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D6": {
+                "net": "ISO_D6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D7": {
+                "net": "ISO_D7",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D8": {
+                "net": "ISO_D8",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D9": {
+                "net": "ISO_D9",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D10": {
+                "net": "ISO_D10",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D11": {
+                "net": "ISO_D11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D12": {
+                "net": "ISO_D12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D13": {
+                "net": "ISO_D13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_D14": {
+                "net": "ISO_D14",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_E1": {
+                "net": "ISO_E1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_E3": {
+                "net": "ISO_E3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_E4": {
+                "net": "ISO_E4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_E5": {
+                "net": "ISO_E5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_E6": {
+                "net": "ISO_E6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_E7": {
+                "net": "ISO_E7",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_E8": {
+                "net": "ISO_E8",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "IO33": {
+                "net": "IO33",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_E10": {
+                "net": "ISO_E10",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_E11": {
+                "net": "ISO_E11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_E12": {
+                "net": "ISO_E12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_E14": {
+                "net": "ISO_E14",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F1": {
+                "net": "ISO_F1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F2": {
+                "net": "ISO_F2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F3": {
+                "net": "ISO_F3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F4": {
+                "net": "ISO_F4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F5": {
+                "net": "ISO_F5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F6": {
+                "net": "ISO_F6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F7": {
+                "net": "ISO_F7",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F8": {
+                "net": "ISO_F8",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F9": {
+                "net": "ISO_F9",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F11": {
+                "net": "ISO_F11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F12": {
+                "net": "ISO_F12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F13": {
+                "net": "ISO_F13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_F14": {
+                "net": "ISO_F14",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_G1": {
+                "net": "ISO_G1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_G2": {
+                "net": "ISO_G2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_G3": {
+                "net": "ISO_G3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_G4": {
+                "net": "ISO_G4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_G5": {
+                "net": "ISO_G5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_G6": {
+                "net": "ISO_G6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_G9": {
+                "net": "ISO_G9",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_G10": {
+                "net": "ISO_G10",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_G11": {
+                "net": "ISO_G11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_G12": {
+                "net": "ISO_G12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_G13": {
+                "net": "ISO_G13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "AUX5": {
+                "net": "AUX5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_H1": {
+                "net": "ISO_H1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_H2": {
+                "net": "ISO_H2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_H3": {
+                "net": "ISO_H3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_H4": {
+                "net": "ISO_H4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_H5": {
+                "net": "ISO_H5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_H6": {
+                "net": "ISO_H6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_H9": {
+                "net": "ISO_H9",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_H10": {
+                "net": "ISO_H10",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_H11": {
+                "net": "ISO_H11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_H12": {
+                "net": "ISO_H12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_H13": {
+                "net": "ISO_H13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "AUX4": {
+                "net": "AUX4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_J1": {
+                "net": "ISO_J1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_J2": {
+                "net": "ISO_J2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_J3": {
+                "net": "ISO_J3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_J4": {
+                "net": "ISO_J4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_J5": {
+                "net": "ISO_J5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_J6": {
+                "net": "ISO_J6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_J9": {
+                "net": "ISO_J9",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_J11": {
+                "net": "ISO_J11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_J12": {
+                "net": "ISO_J12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_J13": {
+                "net": "ISO_J13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "AUX3": {
+                "net": "AUX3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_K1": {
+                "net": "ISO_K1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_K3": {
+                "net": "ISO_K3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_K4": {
+                "net": "ISO_K4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_K5": {
+                "net": "ISO_K5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_K6": {
+                "net": "ISO_K6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_K7": {
+                "net": "ISO_K7",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_K8": {
+                "net": "ISO_K8",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_K9": {
+                "net": "ISO_K9",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_K10": {
+                "net": "ISO_K10",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_K11": {
+                "net": "ISO_K11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_K12": {
+                "net": "ISO_K12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "AUX2": {
+                "net": "AUX2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "V33": {
+                "net": "V33",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_L3": {
+                "net": "ISO_L3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_L4": {
+                "net": "ISO_L4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_L5": {
+                "net": "ISO_L5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_L6": {
+                "net": "ISO_L6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_L7": {
+                "net": "ISO_L7",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_L8": {
+                "net": "ISO_L8",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_L10": {
+                "net": "ISO_L10",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_L11": {
+                "net": "ISO_L11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_L12": {
+                "net": "ISO_L12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_L13": {
+                "net": "ISO_L13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "AUX1": {
+                "net": "AUX1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M1": {
+                "net": "ISO_M1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M2": {
+                "net": "ISO_M2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M3": {
+                "net": "ISO_M3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M4": {
+                "net": "ISO_M4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M5": {
+                "net": "ISO_M5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M6": {
+                "net": "ISO_M6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M7": {
+                "net": "ISO_M7",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M8": {
+                "net": "ISO_M8",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M9": {
+                "net": "ISO_M9",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M10": {
+                "net": "ISO_M10",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M11": {
+                "net": "ISO_M11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M12": {
+                "net": "ISO_M12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_M13": {
+                "net": "ISO_M13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "AUX0": {
+                "net": "AUX0",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_N3": {
+                "net": "ISO_N3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_N4": {
+                "net": "ISO_N4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_N6": {
+                "net": "ISO_N6",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "USB2_DN": {
+                "net": "USB2_DN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_N9": {
+                "net": "ISO_N9",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_N10": {
+                "net": "ISO_N10",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_N11": {
+                "net": "ISO_N11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_N12": {
+                "net": "ISO_N12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_N13": {
+                "net": "ISO_N13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "AV33": {
+                "net": "AV33",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_P2": {
+                "net": "ISO_P2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_P3": {
+                "net": "ISO_P3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_P4": {
+                "net": "ISO_P4",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_P5": {
+                "net": "ISO_P5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VBUS2": {
+                "net": "VBUS2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "USB2_DP": {
+                "net": "USB2_DP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_P8": {
+                "net": "ISO_P8",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_P9": {
+                "net": "ISO_P9",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_P10": {
+                "net": "ISO_P10",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_P11": {
+                "net": "ISO_P11",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_P12": {
+                "net": "ISO_P12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ISO_P13": {
+                "net": "ISO_P13",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "RAW5": {
+                "net": "RAW5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "SAFE5": {
+                "net": "SAFE5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            }
+        }
+    },
+    "differentialPair": {},
+    "netClass": {},
+    "equalLengthNetGroup": {},
+    "differentialPairGroups": {}
+}

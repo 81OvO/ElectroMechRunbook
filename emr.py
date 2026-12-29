@@ -1,10 +1,11 @@
-"""以 UTF-8 JSON 报告计划费用和可选的嘉立创 EDA 板图对账。"""
+"""以 UTF-8 JSON 报告费用、原生工程变动和制造文件检查。"""
 
 import argparse
 import json
 from pathlib import Path
 import re
 import sys
+from zipfile import BadZipFile
 
 from cost import estimate
 
@@ -15,15 +16,31 @@ class _Parser(argparse.ArgumentParser):
 
 
 def _args(argv):
-    parser = _Parser(description="估算本批费用，或再按板上位号核对完整料号。", allow_abbrev=False)
+    parser = _Parser(description="估算费用、核对工程和复查制造文件。", allow_abbrev=False)
+    parser.add_argument("--version", action="version", version="%(prog)s 0.2.0")
     commands = parser.add_subparsers(dest="action", required=True)
     plan = commands.add_parser("plan", help="用候选清单估算费用", allow_abbrev=False)
     check = commands.add_parser("check", help="核价并核对同版原生板图", allow_abbrev=False)
     for sub in (plan, check):
         sub.add_argument("input", type=Path, help="费用计划 JSON")
-    check.add_argument("--pcb", type=Path, required=True, help="原生 .epcb2 文件")
-    check.add_argument("--cli", help="嘉立创 EDA 专业版 CLI 程序")
-    return parser.parse_args(argv)
+    source = check.add_mutually_exclusive_group(required=True)
+    source.add_argument("--pcb", type=Path, help="用专业版 CLI 校验 .epcb2 文件")
+    source.add_argument("--project", type=Path, help="离线核对 .eprj3 工程及同版导出")
+    check.add_argument("--cli", help="配合 --pcb 指定嘉立创 EDA 专业版 CLI 程序")
+    for name, desc in (("guard", "复核原工程、锁定项和手工调整"),
+                       ("fit", "检查开孔、顶盖和孔柱配合"),
+                       ("inspect", "复核同版工程与制造文件"),
+                       ("compare", "按相同口径检查并比较两个版本")):
+        sub = commands.add_parser(name, help=desc, allow_abbrev=False)
+        sub.add_argument("input", type=Path, help="输入清单 JSON")
+        if name == "compare":
+            sub.add_argument("other", type=Path, help="改版后的输入清单 JSON")
+        if name in ("inspect", "compare"):
+            sub.add_argument("--full", action="store_true", help="包含完整的阶段测量明细")
+    args = parser.parse_args(argv)
+    if args.action == "check" and args.project is not None and args.cli is not None:
+        parser.error("--project 离线核对，不使用 --cli")
+    return args
 
 
 def _object(pairs):
@@ -71,27 +88,64 @@ def _reconcile(bom, path, cli):
     }
 
 
+def _cost(args):
+    data = json.loads(args.input.read_text(encoding="utf-8-sig"), object_pairs_hook=_object,
+                      parse_float=_invalid_number, parse_constant=_invalid_number)
+    if isinstance(data, dict) and data.get("schema") == "plan-v2":
+        from planner import evaluate
+        report = evaluate(data)
+    else:
+        report = estimate(data)
+    ok = report["费用状态"] == "通过"
+    board = None
+    if args.action == "check":
+        if args.project is not None:
+            from exports import reconcile
+            board = reconcile(data["bom"], args.project)
+            # Moving an interface can leave the fitted BOM byte-for-byte identical.
+            if board["判定"] == "通过":
+                board["计划版次"] = data["revision"]
+                if board.get("版次") != data["revision"]:
+                    board["判定"] = "不符"
+                    board.setdefault("问题", []).append("费用计划版次与所选原生工程版次不符")
+        else:
+            board = _reconcile(data["bom"], args.pcb, args.cli)
+        ok = ok and board["判定"] == "通过"
+    return {
+        "命令": args.action, "检查结果": "通过" if ok else "未通过",
+        "范围": "仅核输入费用与所选对账项，不构成打样或制造放行建议。",
+        "板图对账": board, **report,
+    }, 0 if ok else 1
+
+
+def _review(args):
+    if args.action == "guard":
+        from guard import run
+        result = run(args.input)
+    elif args.action == "fit":
+        from fit import run
+        result = run(args.input)
+    else:
+        from emrgeo.review import compare, inspect
+        result = (inspect(args.input, full=args.full) if args.action == "inspect"
+                  else compare(args.input, args.other, full=args.full))
+    labels = {"pass": "通过", "warn": "警告", "fail": "未通过", "unknown": "未核完"}
+    status = result["status"]
+    if status not in labels:
+        raise ValueError(f"{args.action} 返回的检查状态无效")
+    return {**result, "命令": args.action, "检查结果": labels[status]}, int(status not in ("pass", "warn"))
+
+
 def main(argv=None) -> int:
     try:
         args = _args(argv)
-        data = json.loads(args.input.read_text(encoding="utf-8-sig"), object_pairs_hook=_object,
-                          parse_float=_invalid_number, parse_constant=_invalid_number)
-        report = estimate(data)
-        ok = report["费用状态"] == "通过"
-        board = None
-        if args.action == "check":
-            board = _reconcile(data["bom"], args.pcb, args.cli)
-            ok = ok and board["判定"] == "通过"
-        output = {
-            "命令": args.action, "检查结果": "通过" if ok else "未通过",
-            "范围": "仅核输入费用与所选对账项，不构成打样或制造放行建议。",
-            "板图对账": board, **report,
-        }
-        code = 0 if ok else 1
-    except (OSError, ValueError, ImportError, RecursionError) as exc:
-        output = {"检查结果": "错误", "原因": str(exc)}
+        output, code = _cost(args) if args.action in ("plan", "check") else _review(args)
+        text = json.dumps(output, indent=2, ensure_ascii=False, allow_nan=False)
+    except (OSError, ValueError, ImportError, RecursionError, BadZipFile,
+            TypeError, KeyError, IndexError, ArithmeticError) as exc:
+        text = json.dumps({"检查结果": "错误", "原因": str(exc) or type(exc).__name__}, ensure_ascii=False)
         code = 2
-    print(json.dumps(output, indent=2, ensure_ascii=False))
+    print(text)
     return code
 
 

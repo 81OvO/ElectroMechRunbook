@@ -1,0 +1,65 @@
+{
+  "name": "project",
+  "content": "M4 MAPBGA196 routing study",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "profile": {
+    "boards": {
+      "4f06f6e2618f9f7e": {
+        "uuid": "4f06f6e2618f9f7e",
+        "title": "M4",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "338654dd7e18d4f8": {
+        "uuid": "338654dd7e18d4f8",
+        "name": "M4",
+        "board": "4f06f6e2618f9f7e",
+        "source": "",
+        "version": "1798456800000",
+        "updateTime": 1798456800000
+      }
+    },
+    "sheets": {
+      "415ce0f6a52b790f": {
+        "uuid": "415ce0f6a52b790f",
+        "title": "Sheet",
+        "schematic_uuid": "338654dd7e18d4f8",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798456800000",
+        "updateTime": 1798456800000
+      }
+    },
+    "pcbs": {
+      "b3af0d400c02c282": {
+        "uuid": "b3af0d400c02c282",
+        "title": "M4",
+        "board": "4f06f6e2618f9f7e",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798517829282",
+        "updateTime": 1798517829282
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

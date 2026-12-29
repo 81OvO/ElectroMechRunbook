@@ -1,0 +1,14 @@
+{
+  "schema": "fit-v1",
+  "unit": "mm",
+  "description": "合成平盖模型。改用较高的 C7，装配高度为假设值",
+  "frame": {"origin": [40, 4, 3.5], "rotation": 90},
+  "lid": {
+    "z": 15,
+    "clearance": 0.8,
+    "parts": [
+      {"ref": "C7", "xy": [5, 10], "height": 12.1},
+      {"ref": "U3", "xy": [12, 8], "height": 6.25}
+    ]
+  }
+}

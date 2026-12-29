@@ -1,0 +1,3505 @@
+{
+  "initial": "ready",
+  "project": "c5b643f6bf9db037e21c88dcb9af1f4be9e41a77e0dae7eb4935ab73239486ce",
+  "ready": true,
+  "tab": "be775166c320b369@c5b643f6bf9db037e21c88dcb9af1f4be9e41a77e0dae7eb4935ab73239486ce",
+  "current": {
+    "itemType": "PCB",
+    "uuid": "be775166c320b369",
+    "name": "LuxTop",
+    "parentProjectUuid": "c5b643f6bf9db037e21c88dcb9af1f4be9e41a77e0dae7eb4935ab73239486ce",
+    "parentBoardName": "LightMeter"
+  },
+  "parts": [
+    {
+      "ref": "C1",
+      "id": "73e2f23bfa0a56c4",
+      "name": "Bypass",
+      "mpn": "CL10B104KB8NNNC",
+      "bom": true,
+      "locked": false,
+      "device": {
+        "name": "CL10B104KB8NNNC",
+        "source": "",
+        "uuid": "8ed61e1d106754bc"
+      },
+      "fp": "9accee18ed195a06",
+      "pads": [
+        "1",
+        "2"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "V33"
+        },
+        {
+          "padNumber": "2",
+          "net": "GND"
+        }
+      ],
+      "position": [
+        1,
+        354.3307,
+        358.2677,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-C0603",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I3",
+        "Value": "100nF",
+        "EMR_Fitted": "yes",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "J1",
+      "id": "4758ece6fedb22fd",
+      "name": "PCB contacts",
+      "bom": false,
+      "locked": false,
+      "device": {
+        "name": "PCB-Contacts",
+        "source": "",
+        "uuid": "3496472694fe20f8"
+      },
+      "fp": "a2fc77bb40c3a39f",
+      "pads": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "SCL"
+        },
+        {
+          "padNumber": "2",
+          "net": "V33"
+        },
+        {
+          "padNumber": "3",
+          "net": "GND"
+        },
+        {
+          "padNumber": "4",
+          "net": "SDA"
+        }
+      ],
+      "position": [
+        1,
+        404.3307,
+        125.9843,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-J-4",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I1",
+        "Value": "Bare pads",
+        "EMR_Fitted": "no",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "R1",
+      "id": "c2b8fe3ed966c746",
+      "name": "Pull-up",
+      "mpn": "RC0603FR-074K7L",
+      "supplier": "",
+      "bom": false,
+      "locked": false,
+      "device": {
+        "name": "RC0603FR-074K7L",
+        "source": "",
+        "uuid": "7289d7d33b9157cf"
+      },
+      "fp": "fa46a4d759f954e7",
+      "pads": [
+        "1",
+        "2"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "V33"
+        },
+        {
+          "padNumber": "2",
+          "net": "SCL"
+        }
+      ],
+      "position": [
+        1,
+        212.5984,
+        295.2756,
+        180
+      ],
+      "other": {
+        "Footprint": "LUX-R0603",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I4",
+        "EMR_Fitted": "no",
+        "Value": "4.7k",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "R2",
+      "id": "c56732a89120a420",
+      "name": "Pull-up",
+      "mpn": "RC0603FR-074K7L",
+      "supplier": "",
+      "bom": false,
+      "locked": false,
+      "device": {
+        "name": "RC0603FR-074K7L",
+        "source": "",
+        "uuid": "7289d7d33b9157cf"
+      },
+      "fp": "fa46a4d759f954e7",
+      "pads": [
+        "1",
+        "2"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "V33"
+        },
+        {
+          "padNumber": "2",
+          "net": "SDA"
+        }
+      ],
+      "position": [
+        1,
+        496.063,
+        295.2756,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-R0603",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I5",
+        "EMR_Fitted": "no",
+        "Value": "4.7k",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "U1",
+      "id": "22048b602420040b",
+      "name": "ALS",
+      "mpn": "VEML7700-TT",
+      "bom": true,
+      "locked": true,
+      "device": {
+        "name": "VEML7700-TT",
+        "source": "",
+        "uuid": "3d5ceac2e7bcf806"
+      },
+      "fp": "42373b796d93555f",
+      "pads": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "SCL"
+        },
+        {
+          "padNumber": "2",
+          "net": "V33"
+        },
+        {
+          "padNumber": "3",
+          "net": "GND"
+        },
+        {
+          "padNumber": "4",
+          "net": "SDA"
+        }
+      ],
+      "position": [
+        1,
+        354.3307,
+        433.07090000000005,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-TT-4",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I2",
+        "Value": "VEML7700-TT",
+        "EMR_Fitted": "yes",
+        "EMR_Revision": "LUX-1"
+      }
+    }
+  ],
+  "revision": "LUX-1",
+  "variant": "B",
+  "mode": "LUX-1",
+  "boardName": "LightMeter",
+  "board": {
+    "pcb": {
+      "itemType": "PCB",
+      "uuid": "be775166c320b369",
+      "name": "LuxTop",
+      "parentProjectUuid": "c5b643f6bf9db037e21c88dcb9af1f4be9e41a77e0dae7eb4935ab73239486ce",
+      "parentBoardName": "LightMeter"
+    },
+    "uuid": "7201a28bbcdf99c4",
+    "name": "LightMeter",
+    "zIndex": 1,
+    "schematic": {
+      "itemType": "Schematic",
+      "uuid": "3c4089a61c434ce8",
+      "page": [
+        {
+          "itemType": "Schematic Page",
+          "uuid": "ee59e31eacc7a76a",
+          "name": "Sensor",
+          "parentSchematicUuid": "3c4089a61c434ce8",
+          "showTitleBlock": true,
+          "titleBlockData": {}
+        }
+      ],
+      "parentProjectUuid": "c5b643f6bf9db037e21c88dcb9af1f4be9e41a77e0dae7eb4935ab73239486ce",
+      "parentBoardName": "LightMeter",
+      "name": "LightMeter"
+    },
+    "parentProjectUuid": "c5b643f6bf9db037e21c88dcb9af1f4be9e41a77e0dae7eb4935ab73239486ce",
+    "itemType": "Board"
+  },
+  "active": {
+    "itemType": "PCB",
+    "uuid": "be775166c320b369",
+    "name": "LuxTop",
+    "parentProjectUuid": "c5b643f6bf9db037e21c88dcb9af1f4be9e41a77e0dae7eb4935ab73239486ce",
+    "parentBoardName": "LightMeter"
+  },
+  "info": {
+    "itemType": "Schematic",
+    "uuid": "3c4089a61c434ce8",
+    "page": [
+      {
+        "titleBlockData": {},
+        "showTitleBlock": true,
+        "itemType": "Schematic Page",
+        "uuid": "ee59e31eacc7a76a",
+        "name": "Sensor",
+        "parentSchematicUuid": "3c4089a61c434ce8"
+      }
+    ],
+    "parentProjectUuid": "c5b643f6bf9db037e21c88dcb9af1f4be9e41a77e0dae7eb4935ab73239486ce",
+    "parentBoardName": "LightMeter",
+    "name": "LightMeter"
+  },
+  "pageTab": "ee59e31eacc7a76a@c5b643f6bf9db037e21c88dcb9af1f4be9e41a77e0dae7eb4935ab73239486ce",
+  "pageInfo": {
+    "name": "Sensor",
+    "itemType": "Schematic Page",
+    "uuid": "ee59e31eacc7a76a",
+    "parentSchematicUuid": "3c4089a61c434ce8",
+    "parentSchematicName": "LightMeter",
+    "showTitleBlock": true,
+    "titleBlockData": {}
+  },
+  "stable": {
+    "ok": true,
+    "timeout": false,
+    "startTime": 1798517782087,
+    "endTime": 1798517782263
+  },
+  "settled": {
+    "ok": true,
+    "timeout": false,
+    "startTime": 1798517782273,
+    "endTime": 1798517782278
+  },
+  "before": [
+    {
+      "ref": "C1",
+      "id": "ffb5e9b9d24ac2da",
+      "mpn": "CL10B104KB8NNNC",
+      "bom": true,
+      "pcb": true,
+      "unique": "lux-C1",
+      "sym": {
+        "uuid": "9f2e36b4f3775245",
+        "libraryUuid": "",
+        "name": "Lux-C"
+      },
+      "fp": {
+        "uuid": "9accee18ed195a06",
+        "libraryUuid": "",
+        "name": "LUX-C0603"
+      },
+      "other": {
+        "PCB Layer": "Default",
+        "Value": "100nF",
+        "EMR_Fitted": "yes",
+        "EMR_Revision": "LUX-1"
+      },
+      "position": [
+        840,
+        390
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 810,
+          "y": 390,
+          "angle": 180,
+          "noConnect": false
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 870,
+          "y": 390,
+          "angle": 0,
+          "noConnect": false
+        }
+      ]
+    },
+    {
+      "ref": "J1",
+      "id": "d34e28d77f1b7e17",
+      "bom": false,
+      "pcb": true,
+      "unique": "lux-J1",
+      "sym": {
+        "uuid": "3ae2168b0f38435a",
+        "libraryUuid": "",
+        "name": "Lux-J"
+      },
+      "fp": {
+        "uuid": "a2fc77bb40c3a39f",
+        "libraryUuid": "",
+        "name": "LUX-J-4"
+      },
+      "other": {
+        "PCB Layer": "Default",
+        "Value": "Bare pads",
+        "EMR_Fitted": "no",
+        "EMR_Revision": "LUX-1"
+      },
+      "position": [
+        190,
+        390
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "SCL",
+          "x": 260,
+          "y": 435,
+          "angle": 0,
+          "noConnect": false
+        },
+        {
+          "number": "2",
+          "name": "V33",
+          "x": 260,
+          "y": 405,
+          "angle": 0,
+          "noConnect": false
+        },
+        {
+          "number": "3",
+          "name": "GND",
+          "x": 260,
+          "y": 375,
+          "angle": 0,
+          "noConnect": false
+        },
+        {
+          "number": "4",
+          "name": "SDA",
+          "x": 260,
+          "y": 345,
+          "angle": 0,
+          "noConnect": false
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "id": "9d14cfbac0bdfbb4",
+      "mpn": "RC0603FR-074K7L",
+      "supplier": "",
+      "bom": false,
+      "pcb": true,
+      "unique": "lux-R1",
+      "sym": {
+        "uuid": "126e82b4aa243082",
+        "libraryUuid": "",
+        "name": "Lux-R"
+      },
+      "fp": {
+        "uuid": "fa46a4d759f954e7",
+        "libraryUuid": "",
+        "name": "LUX-R0603"
+      },
+      "other": {
+        "PCB Layer": "Default",
+        "Value": "4.7k",
+        "EMR_Fitted": "no",
+        "EMR_Revision": "LUX-1"
+      },
+      "position": [
+        370,
+        180
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 320,
+          "y": 180,
+          "angle": 180,
+          "noConnect": false
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 420,
+          "y": 180,
+          "angle": 0,
+          "noConnect": false
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "id": "c56274065d887cb5",
+      "mpn": "RC0603FR-074K7L",
+      "supplier": "",
+      "bom": false,
+      "pcb": true,
+      "unique": "lux-R2",
+      "sym": {
+        "uuid": "126e82b4aa243082",
+        "libraryUuid": "",
+        "name": "Lux-R"
+      },
+      "fp": {
+        "uuid": "fa46a4d759f954e7",
+        "libraryUuid": "",
+        "name": "LUX-R0603"
+      },
+      "other": {
+        "PCB Layer": "Default",
+        "Value": "4.7k",
+        "EMR_Fitted": "no",
+        "EMR_Revision": "LUX-1"
+      },
+      "position": [
+        680,
+        180
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 630,
+          "y": 180,
+          "angle": 180,
+          "noConnect": false
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 730,
+          "y": 180,
+          "angle": 0,
+          "noConnect": false
+        }
+      ]
+    },
+    {
+      "ref": "U1",
+      "id": "4303358de90fb480",
+      "mpn": "VEML7700-TT",
+      "bom": true,
+      "pcb": true,
+      "unique": "lux-U1",
+      "sym": {
+        "uuid": "d2493cc30011db64",
+        "libraryUuid": "",
+        "name": "Lux-U"
+      },
+      "fp": {
+        "uuid": "42373b796d93555f",
+        "libraryUuid": "",
+        "name": "LUX-TT-4"
+      },
+      "other": {
+        "PCB Layer": "Default",
+        "Value": "VEML7700-TT",
+        "EMR_Fitted": "yes",
+        "EMR_Revision": "LUX-1"
+      },
+      "position": [
+        540,
+        390
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "SCL",
+          "x": 450,
+          "y": 420,
+          "angle": 180,
+          "noConnect": false
+        },
+        {
+          "number": "2",
+          "name": "VDD",
+          "x": 630,
+          "y": 420,
+          "angle": 0,
+          "noConnect": false
+        },
+        {
+          "number": "3",
+          "name": "GND",
+          "x": 630,
+          "y": 360,
+          "angle": 0,
+          "noConnect": false
+        },
+        {
+          "number": "4",
+          "name": "SDA",
+          "x": 450,
+          "y": 360,
+          "angle": 180,
+          "noConnect": false
+        }
+      ]
+    }
+  ],
+  "details": [
+    {
+      "ref": "C1",
+      "id": "ffb5e9b9d24ac2da",
+      "mpn": "CL10B104KB8NNNC",
+      "bom": true,
+      "pcb": true,
+      "unique": "lux-C1",
+      "sym": {
+        "uuid": "9f2e36b4f3775245",
+        "libraryUuid": "",
+        "name": "Lux-C"
+      },
+      "fp": {
+        "uuid": "9accee18ed195a06",
+        "libraryUuid": "",
+        "name": "LUX-C0603"
+      },
+      "other": {
+        "PCB Layer": "Default",
+        "Value": "100nF",
+        "EMR_Fitted": "yes",
+        "EMR_Revision": "LUX-1"
+      },
+      "position": [
+        840,
+        390
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 810,
+          "y": 390,
+          "angle": 180,
+          "noConnect": false
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 870,
+          "y": 390,
+          "angle": 0,
+          "noConnect": false
+        }
+      ]
+    },
+    {
+      "ref": "J1",
+      "id": "d34e28d77f1b7e17",
+      "bom": false,
+      "pcb": true,
+      "unique": "lux-J1",
+      "sym": {
+        "uuid": "3ae2168b0f38435a",
+        "libraryUuid": "",
+        "name": "Lux-J"
+      },
+      "fp": {
+        "uuid": "a2fc77bb40c3a39f",
+        "libraryUuid": "",
+        "name": "LUX-J-4"
+      },
+      "other": {
+        "PCB Layer": "Default",
+        "Value": "Bare pads",
+        "EMR_Fitted": "no",
+        "EMR_Revision": "LUX-1"
+      },
+      "position": [
+        190,
+        390
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "SCL",
+          "x": 260,
+          "y": 435,
+          "angle": 0,
+          "noConnect": false
+        },
+        {
+          "number": "2",
+          "name": "V33",
+          "x": 260,
+          "y": 405,
+          "angle": 0,
+          "noConnect": false
+        },
+        {
+          "number": "3",
+          "name": "GND",
+          "x": 260,
+          "y": 375,
+          "angle": 0,
+          "noConnect": false
+        },
+        {
+          "number": "4",
+          "name": "SDA",
+          "x": 260,
+          "y": 345,
+          "angle": 0,
+          "noConnect": false
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "id": "9d14cfbac0bdfbb4",
+      "mpn": "RC0603FR-074K7L",
+      "supplier": "",
+      "bom": false,
+      "pcb": true,
+      "unique": "lux-R1",
+      "sym": {
+        "uuid": "126e82b4aa243082",
+        "libraryUuid": "",
+        "name": "Lux-R"
+      },
+      "fp": {
+        "uuid": "fa46a4d759f954e7",
+        "libraryUuid": "",
+        "name": "LUX-R0603"
+      },
+      "other": {
+        "PCB Layer": "Default",
+        "Value": "4.7k",
+        "EMR_Fitted": "no",
+        "EMR_Revision": "LUX-1"
+      },
+      "position": [
+        370,
+        180
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 320,
+          "y": 180,
+          "angle": 180,
+          "noConnect": false
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 420,
+          "y": 180,
+          "angle": 0,
+          "noConnect": false
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "id": "c56274065d887cb5",
+      "mpn": "RC0603FR-074K7L",
+      "supplier": "",
+      "bom": false,
+      "pcb": true,
+      "unique": "lux-R2",
+      "sym": {
+        "uuid": "126e82b4aa243082",
+        "libraryUuid": "",
+        "name": "Lux-R"
+      },
+      "fp": {
+        "uuid": "fa46a4d759f954e7",
+        "libraryUuid": "",
+        "name": "LUX-R0603"
+      },
+      "other": {
+        "PCB Layer": "Default",
+        "Value": "4.7k",
+        "EMR_Fitted": "no",
+        "EMR_Revision": "LUX-1"
+      },
+      "position": [
+        680,
+        180
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "x": 630,
+          "y": 180,
+          "angle": 180,
+          "noConnect": false
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "x": 730,
+          "y": 180,
+          "angle": 0,
+          "noConnect": false
+        }
+      ]
+    },
+    {
+      "ref": "U1",
+      "id": "4303358de90fb480",
+      "mpn": "VEML7700-TT",
+      "bom": true,
+      "pcb": true,
+      "unique": "lux-U1",
+      "sym": {
+        "uuid": "d2493cc30011db64",
+        "libraryUuid": "",
+        "name": "Lux-U"
+      },
+      "fp": {
+        "uuid": "42373b796d93555f",
+        "libraryUuid": "",
+        "name": "LUX-TT-4"
+      },
+      "other": {
+        "PCB Layer": "Default",
+        "Value": "VEML7700-TT",
+        "EMR_Fitted": "yes",
+        "EMR_Revision": "LUX-1"
+      },
+      "position": [
+        540,
+        390
+      ],
+      "pins": [
+        {
+          "number": "1",
+          "name": "SCL",
+          "x": 450,
+          "y": 420,
+          "angle": 180,
+          "noConnect": false
+        },
+        {
+          "number": "2",
+          "name": "VDD",
+          "x": 630,
+          "y": 420,
+          "angle": 0,
+          "noConnect": false
+        },
+        {
+          "number": "3",
+          "name": "GND",
+          "x": 630,
+          "y": 360,
+          "angle": 0,
+          "noConnect": false
+        },
+        {
+          "number": "4",
+          "name": "SDA",
+          "x": 450,
+          "y": 360,
+          "angle": 180,
+          "noConnect": false
+        }
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "id": "d49ca48583ad040f",
+      "line": [
+        260,
+        435,
+        320,
+        435
+      ],
+      "net": "SCL"
+    },
+    {
+      "id": "b646ebc8dbeafd5d",
+      "line": [
+        260,
+        405,
+        320,
+        405
+      ],
+      "net": "V33"
+    },
+    {
+      "id": "d163c77838d93019",
+      "line": [
+        260,
+        375,
+        320,
+        375
+      ],
+      "net": "GND"
+    },
+    {
+      "id": "c734eafad3b505e9",
+      "line": [
+        260,
+        345,
+        320,
+        345
+      ],
+      "net": "SDA"
+    },
+    {
+      "id": "b3f1566b7b2807a5",
+      "line": [
+        450,
+        420,
+        390,
+        420
+      ],
+      "net": "SCL"
+    },
+    {
+      "id": "417250610f2ab6bc",
+      "line": [
+        630,
+        420,
+        690,
+        420
+      ],
+      "net": "V33"
+    },
+    {
+      "id": "09d552a9df271e3d",
+      "line": [
+        630,
+        360,
+        690,
+        360
+      ],
+      "net": "GND"
+    },
+    {
+      "id": "4a6f807a64f32d59",
+      "line": [
+        450,
+        360,
+        390,
+        360
+      ],
+      "net": "SDA"
+    },
+    {
+      "id": "429caecc48eb7d4d",
+      "line": [
+        810,
+        390,
+        750,
+        390
+      ],
+      "net": "V33"
+    },
+    {
+      "id": "fbbb822e8599f66a",
+      "line": [
+        870,
+        390,
+        930,
+        390
+      ],
+      "net": "GND"
+    },
+    {
+      "id": "a51c2c0f30c15665",
+      "line": [
+        320,
+        180,
+        260,
+        180
+      ],
+      "net": "V33"
+    },
+    {
+      "id": "958d263a28f75e51",
+      "line": [
+        420,
+        180,
+        480,
+        180
+      ],
+      "net": "SCL"
+    },
+    {
+      "id": "a28a0f8abacd5a68",
+      "line": [
+        630,
+        180,
+        570,
+        180
+      ],
+      "net": "V33"
+    },
+    {
+      "id": "e1b8d170661bc261",
+      "line": [
+        730,
+        180,
+        790,
+        180
+      ],
+      "net": "SDA"
+    }
+  ],
+  "manualBefore": [
+    {
+      "ref": "C1",
+      "parentId": "ffb5e9b9d24ac2da",
+      "id": "cfd3ed269e2c0bf0",
+      "key": "Designator",
+      "value": "C1",
+      "x": 840,
+      "y": 444,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "C1",
+      "parentId": "ffb5e9b9d24ac2da",
+      "id": "cdb91c225fe7ff46",
+      "key": "Value",
+      "value": "100nF",
+      "x": 840,
+      "y": 428,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "J1",
+      "parentId": "d34e28d77f1b7e17",
+      "id": "c3127f27ebbc3351",
+      "key": "Designator",
+      "value": "J1",
+      "x": 190,
+      "y": 491,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "J1",
+      "parentId": "d34e28d77f1b7e17",
+      "id": "5fbea8784fce7d31",
+      "key": "Value",
+      "value": "Bare pads",
+      "x": 190,
+      "y": 475,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "R1",
+      "parentId": "9d14cfbac0bdfbb4",
+      "id": "8b06636e60caf4a0",
+      "key": "Designator",
+      "value": "R1",
+      "x": 370,
+      "y": 234,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "R1",
+      "parentId": "9d14cfbac0bdfbb4",
+      "id": "dbb130ed95b0a0f1",
+      "key": "Value",
+      "value": "4.7k",
+      "x": 370,
+      "y": 218,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "R2",
+      "parentId": "c56274065d887cb5",
+      "id": "132252f87275909f",
+      "key": "Designator",
+      "value": "R2",
+      "x": 680,
+      "y": 234,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "R2",
+      "parentId": "c56274065d887cb5",
+      "id": "7a303b2bc80d61d5",
+      "key": "Value",
+      "value": "4.7k",
+      "x": 680,
+      "y": 218,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "U1",
+      "parentId": "4303358de90fb480",
+      "id": "e3286e4d9243e3a6",
+      "key": "Designator",
+      "value": "U1",
+      "x": 540,
+      "y": 491,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "U1",
+      "parentId": "4303358de90fb480",
+      "id": "f58813784a23426b",
+      "key": "Value",
+      "value": "VEML7700-TT",
+      "x": 540,
+      "y": 475,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    }
+  ],
+  "manual": [
+    {
+      "ref": "C1",
+      "parentId": "ffb5e9b9d24ac2da",
+      "id": "cfd3ed269e2c0bf0",
+      "key": "Designator",
+      "value": "C1",
+      "x": 840,
+      "y": 444,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "C1",
+      "parentId": "ffb5e9b9d24ac2da",
+      "id": "cdb91c225fe7ff46",
+      "key": "Value",
+      "value": "100nF",
+      "x": 840,
+      "y": 428,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "J1",
+      "parentId": "d34e28d77f1b7e17",
+      "id": "c3127f27ebbc3351",
+      "key": "Designator",
+      "value": "J1",
+      "x": 190,
+      "y": 491,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "J1",
+      "parentId": "d34e28d77f1b7e17",
+      "id": "5fbea8784fce7d31",
+      "key": "Value",
+      "value": "Bare pads",
+      "x": 190,
+      "y": 475,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "R1",
+      "parentId": "9d14cfbac0bdfbb4",
+      "id": "8b06636e60caf4a0",
+      "key": "Designator",
+      "value": "R1",
+      "x": 370,
+      "y": 234,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "R1",
+      "parentId": "9d14cfbac0bdfbb4",
+      "id": "dbb130ed95b0a0f1",
+      "key": "Value",
+      "value": "4.7k",
+      "x": 370,
+      "y": 218,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "R2",
+      "parentId": "c56274065d887cb5",
+      "id": "132252f87275909f",
+      "key": "Designator",
+      "value": "R2",
+      "x": 680,
+      "y": 234,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "R2",
+      "parentId": "c56274065d887cb5",
+      "id": "7a303b2bc80d61d5",
+      "key": "Value",
+      "value": "4.7k",
+      "x": 680,
+      "y": 218,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "U1",
+      "parentId": "4303358de90fb480",
+      "id": "e3286e4d9243e3a6",
+      "key": "Designator",
+      "value": "U1",
+      "x": 540,
+      "y": 491,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    },
+    {
+      "ref": "U1",
+      "parentId": "4303358de90fb480",
+      "id": "f58813784a23426b",
+      "key": "Value",
+      "value": "VEML7700-TT",
+      "x": 540,
+      "y": 475,
+      "align": 5,
+      "fontSize": 10,
+      "keyVisible": false,
+      "valueVisible": true,
+      "rotation": 0
+    }
+  ],
+  "guard": null,
+  "schSaved": null,
+  "pcbBefore": [
+    {
+      "ref": "C1",
+      "id": "73e2f23bfa0a56c4",
+      "name": "Bypass",
+      "mpn": "CL10B104KB8NNNC",
+      "bom": true,
+      "locked": false,
+      "device": {
+        "name": "CL10B104KB8NNNC",
+        "source": "",
+        "uuid": "8ed61e1d106754bc"
+      },
+      "fp": "9accee18ed195a06",
+      "pads": [
+        "1",
+        "2"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "V33"
+        },
+        {
+          "padNumber": "2",
+          "net": "GND"
+        }
+      ],
+      "position": [
+        1,
+        354.3307,
+        358.2677,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-C0603",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I3",
+        "Value": "100nF",
+        "EMR_Fitted": "yes",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "J1",
+      "id": "4758ece6fedb22fd",
+      "name": "PCB contacts",
+      "bom": false,
+      "locked": false,
+      "device": {
+        "name": "PCB-Contacts",
+        "source": "",
+        "uuid": "3496472694fe20f8"
+      },
+      "fp": "a2fc77bb40c3a39f",
+      "pads": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "SCL"
+        },
+        {
+          "padNumber": "2",
+          "net": "V33"
+        },
+        {
+          "padNumber": "3",
+          "net": "GND"
+        },
+        {
+          "padNumber": "4",
+          "net": "SDA"
+        }
+      ],
+      "position": [
+        1,
+        404.3307,
+        125.9843,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-J-4",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I1",
+        "Value": "Bare pads",
+        "EMR_Fitted": "no",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "R1",
+      "id": "c2b8fe3ed966c746",
+      "name": "Pull-up",
+      "mpn": "RC0603FR-074K7L",
+      "supplier": "",
+      "bom": false,
+      "locked": false,
+      "device": {
+        "name": "RC0603FR-074K7L",
+        "source": "",
+        "uuid": "7289d7d33b9157cf"
+      },
+      "fp": "fa46a4d759f954e7",
+      "pads": [
+        "1",
+        "2"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "V33"
+        },
+        {
+          "padNumber": "2",
+          "net": "SCL"
+        }
+      ],
+      "position": [
+        1,
+        212.5984,
+        295.2756,
+        180
+      ],
+      "other": {
+        "Footprint": "LUX-R0603",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I4",
+        "EMR_Fitted": "no",
+        "Value": "4.7k",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "R2",
+      "id": "c56732a89120a420",
+      "name": "Pull-up",
+      "mpn": "RC0603FR-074K7L",
+      "supplier": "",
+      "bom": false,
+      "locked": false,
+      "device": {
+        "name": "RC0603FR-074K7L",
+        "source": "",
+        "uuid": "7289d7d33b9157cf"
+      },
+      "fp": "fa46a4d759f954e7",
+      "pads": [
+        "1",
+        "2"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "V33"
+        },
+        {
+          "padNumber": "2",
+          "net": "SDA"
+        }
+      ],
+      "position": [
+        1,
+        496.063,
+        295.2756,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-R0603",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I5",
+        "EMR_Fitted": "no",
+        "Value": "4.7k",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "U1",
+      "id": "22048b602420040b",
+      "name": "ALS",
+      "mpn": "VEML7700-TT",
+      "bom": true,
+      "locked": true,
+      "device": {
+        "name": "VEML7700-TT",
+        "source": "",
+        "uuid": "3d5ceac2e7bcf806"
+      },
+      "fp": "42373b796d93555f",
+      "pads": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "SCL"
+        },
+        {
+          "padNumber": "2",
+          "net": "V33"
+        },
+        {
+          "padNumber": "3",
+          "net": "GND"
+        },
+        {
+          "padNumber": "4",
+          "net": "SDA"
+        }
+      ],
+      "position": [
+        1,
+        354.3307,
+        433.07090000000005,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-TT-4",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I2",
+        "Value": "VEML7700-TT",
+        "EMR_Fitted": "yes",
+        "EMR_Revision": "LUX-1"
+      }
+    }
+  ],
+  "silkBefore": [
+    {
+      "ref": "C1",
+      "id": "73e2f23bfa0a56c4fbe6c5",
+      "text": "C1",
+      "visible": true,
+      "x": 354.3307,
+      "y": 289.3701,
+      "rotation": 0,
+      "align": 5,
+      "height": 31.4961,
+      "width": 5.5118,
+      "layer": 3,
+      "locked": false
+    },
+    {
+      "ref": "J1",
+      "id": "4758ece6fedb22fdf03b66",
+      "text": "J1",
+      "visible": true,
+      "x": 645.2756,
+      "y": 125.9843,
+      "rotation": 0,
+      "align": 5,
+      "height": 31.4961,
+      "width": 5.5118,
+      "layer": 3,
+      "locked": false
+    },
+    {
+      "ref": "R1",
+      "id": "c2b8fe3ed966c746bdb1e6",
+      "text": "R1",
+      "visible": true,
+      "x": 86.6142,
+      "y": 295.2756,
+      "rotation": 0,
+      "align": 5,
+      "height": 31.4961,
+      "width": 5.5118,
+      "layer": 3,
+      "locked": false
+    },
+    {
+      "ref": "R2",
+      "id": "c56732a89120a420d4fe24",
+      "text": "R2",
+      "visible": true,
+      "x": 622.0472,
+      "y": 295.2756,
+      "rotation": 0,
+      "align": 5,
+      "height": 31.4961,
+      "width": 5.5118,
+      "layer": 3,
+      "locked": false
+    },
+    {
+      "ref": "U1",
+      "id": "22048b602420040bc69f14",
+      "text": "U1",
+      "visible": true,
+      "x": 137.7953,
+      "y": 527.5591,
+      "rotation": 0,
+      "align": 5,
+      "height": 31.4961,
+      "width": 5.5118,
+      "layer": 3,
+      "locked": false
+    }
+  ],
+  "linesBefore": [
+    {
+      "id": "05f409970dc1d258",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        329.3307,
+        433.07090000000005
+      ],
+      "end": [
+        329.3307,
+        395.6693
+      ],
+      "locked": false
+    },
+    {
+      "id": "3d85fda649df03cc",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        329.3307,
+        395.6693
+      ],
+      "end": [
+        325.9843,
+        392.3228
+      ],
+      "locked": false
+    },
+    {
+      "id": "3af2e7af20454005",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        325.9843,
+        392.3228
+      ],
+      "end": [
+        325.9843,
+        358.2677
+      ],
+      "locked": false
+    },
+    {
+      "id": "126bd4b2882e3e52",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        379.3307,
+        433.07090000000005
+      ],
+      "end": [
+        379.3307,
+        395.6693
+      ],
+      "locked": false
+    },
+    {
+      "id": "535a30bc225fb5a2",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        379.3307,
+        395.6693
+      ],
+      "end": [
+        382.6772,
+        392.3228
+      ],
+      "locked": false
+    },
+    {
+      "id": "9e816d8707d2bc6f",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        382.6772,
+        392.3228
+      ],
+      "end": [
+        382.6772,
+        358.2677
+      ],
+      "locked": false
+    },
+    {
+      "id": "52baefcd17222e6c",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        246.063,
+        295.2756
+      ],
+      "end": [
+        309.0551,
+        358.2677
+      ],
+      "locked": false
+    },
+    {
+      "id": "e2fa0ebd6506124b",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        309.0551,
+        358.2677
+      ],
+      "end": [
+        325.9843,
+        358.2677
+      ],
+      "locked": false
+    },
+    {
+      "id": "6b3c965b96f4e28a",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        279.3307,
+        433.07090000000005
+      ],
+      "end": [
+        279.3307,
+        389.7638
+      ],
+      "locked": false
+    },
+    {
+      "id": "bc784761c07346f6",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        279.3307,
+        389.7638
+      ],
+      "end": [
+        232.08660000000003,
+        342.5197
+      ],
+      "locked": false
+    },
+    {
+      "id": "0a10249b941c16ce",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        232.08660000000003,
+        342.5197
+      ],
+      "end": [
+        208.6614,
+        342.5197
+      ],
+      "locked": false
+    },
+    {
+      "id": "b02ccf4a0425ee65",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        208.6614,
+        342.5197
+      ],
+      "end": [
+        179.13389999999998,
+        312.9921
+      ],
+      "locked": false
+    },
+    {
+      "id": "3e42a270aacd1022",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        179.13389999999998,
+        312.9921
+      ],
+      "end": [
+        179.13389999999998,
+        295.2756
+      ],
+      "locked": false
+    },
+    {
+      "id": "d98ad7337621464d",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        429.3307,
+        433.07090000000005
+      ],
+      "end": [
+        429.3307,
+        389.7638
+      ],
+      "locked": false
+    },
+    {
+      "id": "511298f3c5892e60",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        429.3307,
+        389.7638
+      ],
+      "end": [
+        476.5748,
+        342.5197
+      ],
+      "locked": false
+    },
+    {
+      "id": "d1d48802e8ae829f",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        476.5748,
+        342.5197
+      ],
+      "end": [
+        500,
+        342.5197
+      ],
+      "locked": false
+    },
+    {
+      "id": "d917757e9f53f9eb",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        500,
+        342.5197
+      ],
+      "end": [
+        529.5276,
+        312.9921
+      ],
+      "locked": false
+    },
+    {
+      "id": "32f0aa6176ca182b",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        529.5276,
+        312.9921
+      ],
+      "end": [
+        529.5276,
+        295.2756
+      ],
+      "locked": false
+    },
+    {
+      "id": "46bba6c438196ed0",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        325.9843,
+        358.2677
+      ],
+      "end": [
+        325.9843,
+        311.0236
+      ],
+      "locked": false
+    },
+    {
+      "id": "1bc8bcb68afcaf2a",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        382.6772,
+        358.2677
+      ],
+      "end": [
+        382.6772,
+        283.4646
+      ],
+      "locked": false
+    },
+    {
+      "id": "f387fb7379c0766b",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        179.13389999999998,
+        295.2756
+      ],
+      "end": [
+        179.13389999999998,
+        283.4646
+      ],
+      "locked": false
+    },
+    {
+      "id": "f79fce8204e80e5c",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        179.13389999999998,
+        283.4646
+      ],
+      "end": [
+        254.3307,
+        208.2677
+      ],
+      "locked": false
+    },
+    {
+      "id": "6945506fc043d2dc",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        254.3307,
+        208.2677
+      ],
+      "end": [
+        254.3307,
+        125.9843
+      ],
+      "locked": false
+    },
+    {
+      "id": "31353bc1a1cbaf13",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        325.9843,
+        311.0236
+      ],
+      "end": [
+        354.3307,
+        282.6772
+      ],
+      "locked": false
+    },
+    {
+      "id": "9f566e2059d3e9a1",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        354.3307,
+        282.6772
+      ],
+      "end": [
+        354.3307,
+        125.9843
+      ],
+      "locked": false
+    },
+    {
+      "id": "a2a5ddf07ee21c10",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        382.6772,
+        283.4646
+      ],
+      "end": [
+        454.3307,
+        211.811
+      ],
+      "locked": false
+    },
+    {
+      "id": "1378f25ca6962f77",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        454.3307,
+        211.811
+      ],
+      "end": [
+        454.3307,
+        125.9843
+      ],
+      "locked": false
+    },
+    {
+      "id": "f70611f06f0f8747",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        529.5276,
+        295.2756
+      ],
+      "end": [
+        529.5276,
+        240.1575
+      ],
+      "locked": false
+    },
+    {
+      "id": "b5f83189c7000633",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        529.5276,
+        240.1575
+      ],
+      "end": [
+        554.3307,
+        215.35429999999997
+      ],
+      "locked": false
+    },
+    {
+      "id": "a906ac5651fe90c1",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        554.3307,
+        215.35429999999997
+      ],
+      "end": [
+        554.3307,
+        125.9843
+      ],
+      "locked": false
+    },
+    {
+      "id": "58965514db09fb59",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        354.3307,
+        125.9843
+      ],
+      "end": [
+        354.3307,
+        64.9606
+      ],
+      "locked": false
+    },
+    {
+      "id": "6bfdb9933796e626",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        354.3307,
+        64.9606
+      ],
+      "end": [
+        374.0157,
+        45.2756
+      ],
+      "locked": false
+    },
+    {
+      "id": "289015c1de5937bb",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        374.0157,
+        45.2756
+      ],
+      "end": [
+        484.6456999999999,
+        45.2756
+      ],
+      "locked": false
+    },
+    {
+      "id": "a0814aeba4d9e542",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        484.6456999999999,
+        45.2756
+      ],
+      "end": [
+        504.3307,
+        64.9606
+      ],
+      "locked": false
+    },
+    {
+      "id": "aa15e24cb6fc91b6",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        504.3307,
+        64.9606
+      ],
+      "end": [
+        504.3307,
+        224.4094
+      ],
+      "locked": false
+    },
+    {
+      "id": "3abc0c2540de4642",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        504.3307,
+        224.4094
+      ],
+      "end": [
+        462.5984,
+        266.1417
+      ],
+      "locked": false
+    },
+    {
+      "id": "f517df7672d8f2e1",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        462.5984,
+        266.1417
+      ],
+      "end": [
+        462.5984,
+        295.2756
+      ],
+      "locked": false
+    }
+  ],
+  "outlineBefore": [
+    {
+      "id": "80bdc45cbf1faf0f",
+      "layer": 11,
+      "net": null,
+      "points": [
+        0,
+        0,
+        "L",
+        0,
+        629.9213,
+        708.6614,
+        629.9213,
+        708.6614,
+        0,
+        0,
+        0
+      ],
+      "width": 5,
+      "locked": false
+    }
+  ],
+  "listBefore": "{\n  \"version\": \"2.0.0\",\n  \"projectId\": \"c5b643f6bf9db037e21c88dcb9af1f4be9e41a77e0dae7eb4935ab73239486ce\",\n  \"components\": {\n    \"lux-U1\": {\n      \"props\": {\n        \"Footprint\": \"42373b796d93555f\",\n        \"Designator\": \"U1\",\n        \"Name\": \"ALS\",\n        \"Unique ID\": \"lux-U1\",\n        \"Add into BOM\": \"yes\",\n        \"Convert to PCB\": \"yes\",\n        \"Channel ID\": \"$1I2\",\n        \"Value\": \"VEML7700-TT\",\n        \"EMR_Fitted\": \"yes\",\n        \"EMR_Revision\": \"LUX-1\",\n        \"Manufacturer\": \"Vishay\",\n        \"Manufacturer Part\": \"VEML7700-TT\",\n        \"DeviceName\": \"VEML7700-TT\",\n        \"FootprintName\": \"LUX-TT-4\",\n        \"Device\": \"3d5ceac2e7bcf806\",\n        \"Group ID\": \"\",\n        \"Reuse Block\": \"\",\n        \"PCB Layer\": \"TopLayer\"\n      },\n      \"footprintAttrKeys\": [],\n      \"pinInfoMap\": {\n        \"1\": {\n          \"name\": \"\",\n          \"number\": \"1\",\n          \"net\": \"SCL\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"2\": {\n          \"name\": \"\",\n          \"number\": \"2\",\n          \"net\": \"V33\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"3\": {\n          \"name\": \"\",\n          \"number\": \"3\",\n          \"net\": \"GND\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"4\": {\n          \"name\": \"\",\n          \"number\": \"4\",\n          \"net\": \"SDA\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        }\n      },\n      \"altLibs\": {}\n    },\n    \"lux-J1\": {\n      \"props\": {\n        \"Footprint\": \"a2fc77bb40c3a39f\",\n        \"Designator\": \"J1\",\n        \"Name\": \"PCB contacts\",\n        \"Unique ID\": \"lux-J1\",\n        \"Add into BOM\": \"no\",\n        \"Convert to PCB\": \"yes\",\n        \"Channel ID\": \"$1I1\",\n        \"Value\": \"Bare pads\",\n        \"EMR_Fitted\": \"no\",\n        \"EMR_Revision\": \"LUX-1\",\n        \"DeviceName\": \"PCB-Contacts\",\n        \"FootprintName\": \"LUX-J-4\",\n        \"Device\": \"3496472694fe20f8\",\n        \"Group ID\": \"\",\n        \"Reuse Block\": \"\",\n        \"PCB Layer\": \"TopLayer\"\n      },\n      \"footprintAttrKeys\": [],\n      \"pinInfoMap\": {\n        \"1\": {\n          \"name\": \"\",\n          \"number\": \"1\",\n          \"net\": \"SCL\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"2\": {\n          \"name\": \"\",\n          \"number\": \"2\",\n          \"net\": \"V33\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"3\": {\n          \"name\": \"\",\n          \"number\": \"3\",\n          \"net\": \"GND\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"4\": {\n          \"name\": \"\",\n          \"number\": \"4\",\n          \"net\": \"SDA\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        }\n      },\n      \"altLibs\": {}\n    },\n    \"lux-R1\": {\n      \"props\": {\n        \"Footprint\": \"fa46a4d759f954e7\",\n        \"Designator\": \"R1\",\n        \"Name\": \"Pull-up\",\n        \"Unique ID\": \"lux-R1\",\n        \"Add into BOM\": \"no\",\n        \"Convert to PCB\": \"yes\",\n        \"Channel ID\": \"$1I4\",\n        \"EMR_Fitted\": \"no\",\n        \"Supplier\": \"\",\n        \"Supplier Part\": \"\",\n        \"Value\": \"4.7k\",\n        \"EMR_Revision\": \"LUX-1\",\n        \"Manufacturer\": \"Yageo\",\n        \"Manufacturer Part\": \"RC0603FR-074K7L\",\n        \"DeviceName\": \"RC0603FR-074K7L\",\n        \"FootprintName\": \"LUX-R0603\",\n        \"Device\": \"7289d7d33b9157cf\",\n        \"Group ID\": \"\",\n        \"Reuse Block\": \"\",\n        \"PCB Layer\": \"TopLayer\"\n      },\n      \"footprintAttrKeys\": [],\n      \"pinInfoMap\": {\n        \"1\": {\n          \"name\": \"\",\n          \"number\": \"1\",\n          \"net\": \"V33\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"2\": {\n          \"name\": \"\",\n          \"number\": \"2\",\n          \"net\": \"SCL\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        }\n      },\n      \"altLibs\": {}\n    },\n    \"lux-R2\": {\n      \"props\": {\n        \"Footprint\": \"fa46a4d759f954e7\",\n        \"Designator\": \"R2\",\n        \"Name\": \"Pull-up\",\n        \"Unique ID\": \"lux-R2\",\n        \"Add into BOM\": \"no\",\n        \"Convert to PCB\": \"yes\",\n        \"Channel ID\": \"$1I5\",\n        \"EMR_Fitted\": \"no\",\n        \"Supplier\": \"\",\n        \"Supplier Part\": \"\",\n        \"Value\": \"4.7k\",\n        \"EMR_Revision\": \"LUX-1\",\n        \"Manufacturer\": \"Yageo\",\n        \"Manufacturer Part\": \"RC0603FR-074K7L\",\n        \"DeviceName\": \"RC0603FR-074K7L\",\n        \"FootprintName\": \"LUX-R0603\",\n        \"Device\": \"7289d7d33b9157cf\",\n        \"Group ID\": \"\",\n        \"Reuse Block\": \"\",\n        \"PCB Layer\": \"TopLayer\"\n      },\n      \"footprintAttrKeys\": [],\n      \"pinInfoMap\": {\n        \"1\": {\n          \"name\": \"\",\n          \"number\": \"1\",\n          \"net\": \"V33\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"2\": {\n          \"name\": \"\",\n          \"number\": \"2\",\n          \"net\": \"SDA\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        }\n      },\n      \"altLibs\": {}\n    },\n    \"lux-C1\": {\n      \"props\": {\n        \"Footprint\": \"9accee18ed195a06\",\n        \"Designator\": \"C1\",\n        \"Name\": \"Bypass\",\n        \"Unique ID\": \"lux-C1\",\n        \"Add into BOM\": \"yes\",\n        \"Convert to PCB\": \"yes\",\n        \"Channel ID\": \"$1I3\",\n        \"Value\": \"100nF\",\n        \"EMR_Fitted\": \"yes\",\n        \"EMR_Revision\": \"LUX-1\",\n        \"Manufacturer\": \"Samsung Electro-Mechanics\",\n        \"Manufacturer Part\": \"CL10B104KB8NNNC\",\n        \"DeviceName\": \"CL10B104KB8NNNC\",\n        \"FootprintName\": \"LUX-C0603\",\n        \"Device\": \"8ed61e1d106754bc\",\n        \"Group ID\": \"\",\n        \"Reuse Block\": \"\",\n        \"PCB Layer\": \"TopLayer\"\n      },\n      \"footprintAttrKeys\": [],\n      \"pinInfoMap\": {\n        \"1\": {\n          \"name\": \"\",\n          \"number\": \"1\",\n          \"net\": \"V33\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"2\": {\n          \"name\": \"\",\n          \"number\": \"2\",\n          \"net\": \"GND\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        }\n      },\n      \"altLibs\": {}\n    }\n  },\n  \"designRule\": {\n    \"trackPhysics\": {\n      \"trackWidth\": {\n        \"name\": \"trackWidth\",\n        \"isDefault\": true,\n        \"unit\": \"mm\",\n        \"strokeValue\": {\n          \"1\": {\n            \"default\": 0.254,\n            \"min\": 0.127,\n            \"max\": 2.54\n          }\n        }\n      }\n    },\n    \"netRule\": {\n      \"SCL\": {\n        \"net\": \"SCL\",\n        \"ruleMap\": {\n          \"TrackPhysics\": \"\"\n        }\n      },\n      \"V33\": {\n        \"net\": \"V33\",\n        \"ruleMap\": {\n          \"TrackPhysics\": \"\"\n        }\n      },\n      \"GND\": {\n        \"net\": \"GND\",\n        \"ruleMap\": {\n          \"TrackPhysics\": \"\"\n        }\n      },\n      \"SDA\": {\n        \"net\": \"SDA\",\n        \"ruleMap\": {\n          \"TrackPhysics\": \"\"\n        }\n      }\n    }\n  },\n  \"netClass\": {},\n  \"equalLengthNetGroup\": {},\n  \"differentialPair\": {},\n  \"differentialPairGroups\": {}\n}",
+  "imported": null,
+  "postImportSilk": null,
+  "schDrc": [],
+  "schStrict": true,
+  "pcbStrict": true,
+  "notes": [
+    {
+      "id": "bab2567af163b070",
+      "layer": 3,
+      "text": "LUX",
+      "x": 582.6772,
+      "y": 527.5591,
+      "angle": 0,
+      "height": 31.4961,
+      "width": 5.5118,
+      "align": 5,
+      "locked": false
+    },
+    {
+      "id": "81f621e42174c96a",
+      "layer": 3,
+      "text": "1",
+      "x": 183.0709,
+      "y": 433.07090000000005,
+      "angle": 0,
+      "height": 29.5276,
+      "width": 5.5118,
+      "align": 5,
+      "locked": false
+    },
+    {
+      "id": "32ace98935b8f0d9",
+      "layer": 3,
+      "text": "1",
+      "x": 187.0079,
+      "y": 125.9843,
+      "angle": 0,
+      "height": 29.5276,
+      "width": 5.5118,
+      "align": 5,
+      "locked": false
+    }
+  ],
+  "marks": [],
+  "viaCount": 0,
+  "pcbSaved": null,
+  "paste": null,
+  "placement": null,
+  "after": [
+    {
+      "ref": "C1",
+      "id": "73e2f23bfa0a56c4",
+      "name": "Bypass",
+      "mpn": "CL10B104KB8NNNC",
+      "bom": true,
+      "locked": false,
+      "device": {
+        "name": "CL10B104KB8NNNC",
+        "source": "",
+        "uuid": "8ed61e1d106754bc"
+      },
+      "fp": "9accee18ed195a06",
+      "pads": [
+        "1",
+        "2"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "V33"
+        },
+        {
+          "padNumber": "2",
+          "net": "GND"
+        }
+      ],
+      "position": [
+        1,
+        354.3307,
+        358.2677,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-C0603",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I3",
+        "Value": "100nF",
+        "EMR_Fitted": "yes",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "J1",
+      "id": "4758ece6fedb22fd",
+      "name": "PCB contacts",
+      "bom": false,
+      "locked": false,
+      "device": {
+        "name": "PCB-Contacts",
+        "source": "",
+        "uuid": "3496472694fe20f8"
+      },
+      "fp": "a2fc77bb40c3a39f",
+      "pads": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "SCL"
+        },
+        {
+          "padNumber": "2",
+          "net": "V33"
+        },
+        {
+          "padNumber": "3",
+          "net": "GND"
+        },
+        {
+          "padNumber": "4",
+          "net": "SDA"
+        }
+      ],
+      "position": [
+        1,
+        404.3307,
+        125.9843,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-J-4",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I1",
+        "Value": "Bare pads",
+        "EMR_Fitted": "no",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "R1",
+      "id": "c2b8fe3ed966c746",
+      "name": "Pull-up",
+      "mpn": "RC0603FR-074K7L",
+      "supplier": "",
+      "bom": false,
+      "locked": false,
+      "device": {
+        "name": "RC0603FR-074K7L",
+        "source": "",
+        "uuid": "7289d7d33b9157cf"
+      },
+      "fp": "fa46a4d759f954e7",
+      "pads": [
+        "1",
+        "2"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "V33"
+        },
+        {
+          "padNumber": "2",
+          "net": "SCL"
+        }
+      ],
+      "position": [
+        1,
+        212.5984,
+        295.2756,
+        180
+      ],
+      "other": {
+        "Footprint": "LUX-R0603",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I4",
+        "EMR_Fitted": "no",
+        "Value": "4.7k",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "R2",
+      "id": "c56732a89120a420",
+      "name": "Pull-up",
+      "mpn": "RC0603FR-074K7L",
+      "supplier": "",
+      "bom": false,
+      "locked": false,
+      "device": {
+        "name": "RC0603FR-074K7L",
+        "source": "",
+        "uuid": "7289d7d33b9157cf"
+      },
+      "fp": "fa46a4d759f954e7",
+      "pads": [
+        "1",
+        "2"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "V33"
+        },
+        {
+          "padNumber": "2",
+          "net": "SDA"
+        }
+      ],
+      "position": [
+        1,
+        496.063,
+        295.2756,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-R0603",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I5",
+        "EMR_Fitted": "no",
+        "Value": "4.7k",
+        "EMR_Revision": "LUX-1"
+      }
+    },
+    {
+      "ref": "U1",
+      "id": "22048b602420040b",
+      "name": "ALS",
+      "mpn": "VEML7700-TT",
+      "bom": true,
+      "locked": true,
+      "device": {
+        "name": "VEML7700-TT",
+        "source": "",
+        "uuid": "3d5ceac2e7bcf806"
+      },
+      "fp": "42373b796d93555f",
+      "pads": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "padNets": [
+        {
+          "padNumber": "1",
+          "net": "SCL"
+        },
+        {
+          "padNumber": "2",
+          "net": "V33"
+        },
+        {
+          "padNumber": "3",
+          "net": "GND"
+        },
+        {
+          "padNumber": "4",
+          "net": "SDA"
+        }
+      ],
+      "position": [
+        1,
+        354.3307,
+        433.07090000000005,
+        0
+      ],
+      "other": {
+        "Footprint": "LUX-TT-4",
+        "Convert to PCB": "yes",
+        "Channel ID": "$1I2",
+        "Value": "VEML7700-TT",
+        "EMR_Fitted": "yes",
+        "EMR_Revision": "LUX-1"
+      }
+    }
+  ],
+  "silk": [
+    {
+      "ref": "C1",
+      "id": "73e2f23bfa0a56c4fbe6c5",
+      "text": "C1",
+      "visible": true,
+      "x": 354.3307,
+      "y": 289.3701,
+      "rotation": 0,
+      "align": 5,
+      "height": 31.4961,
+      "width": 5.5118,
+      "layer": 3,
+      "locked": false
+    },
+    {
+      "ref": "J1",
+      "id": "4758ece6fedb22fdf03b66",
+      "text": "J1",
+      "visible": true,
+      "x": 645.2756,
+      "y": 125.9843,
+      "rotation": 0,
+      "align": 5,
+      "height": 31.4961,
+      "width": 5.5118,
+      "layer": 3,
+      "locked": false
+    },
+    {
+      "ref": "R1",
+      "id": "c2b8fe3ed966c746bdb1e6",
+      "text": "R1",
+      "visible": true,
+      "x": 86.6142,
+      "y": 295.2756,
+      "rotation": 0,
+      "align": 5,
+      "height": 31.4961,
+      "width": 5.5118,
+      "layer": 3,
+      "locked": false
+    },
+    {
+      "ref": "R2",
+      "id": "c56732a89120a420d4fe24",
+      "text": "R2",
+      "visible": true,
+      "x": 622.0472,
+      "y": 295.2756,
+      "rotation": 0,
+      "align": 5,
+      "height": 31.4961,
+      "width": 5.5118,
+      "layer": 3,
+      "locked": false
+    },
+    {
+      "ref": "U1",
+      "id": "22048b602420040bc69f14",
+      "text": "U1",
+      "visible": true,
+      "x": 137.7953,
+      "y": 527.5591,
+      "rotation": 0,
+      "align": 5,
+      "height": 31.4961,
+      "width": 5.5118,
+      "layer": 3,
+      "locked": false
+    }
+  ],
+  "lines": [
+    {
+      "id": "05f409970dc1d258",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        329.3307,
+        433.07090000000005
+      ],
+      "end": [
+        329.3307,
+        395.6693
+      ],
+      "locked": false
+    },
+    {
+      "id": "3d85fda649df03cc",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        329.3307,
+        395.6693
+      ],
+      "end": [
+        325.9843,
+        392.3228
+      ],
+      "locked": false
+    },
+    {
+      "id": "3af2e7af20454005",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        325.9843,
+        392.3228
+      ],
+      "end": [
+        325.9843,
+        358.2677
+      ],
+      "locked": false
+    },
+    {
+      "id": "126bd4b2882e3e52",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        379.3307,
+        433.07090000000005
+      ],
+      "end": [
+        379.3307,
+        395.6693
+      ],
+      "locked": false
+    },
+    {
+      "id": "535a30bc225fb5a2",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        379.3307,
+        395.6693
+      ],
+      "end": [
+        382.6772,
+        392.3228
+      ],
+      "locked": false
+    },
+    {
+      "id": "9e816d8707d2bc6f",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        382.6772,
+        392.3228
+      ],
+      "end": [
+        382.6772,
+        358.2677
+      ],
+      "locked": false
+    },
+    {
+      "id": "52baefcd17222e6c",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        246.063,
+        295.2756
+      ],
+      "end": [
+        309.0551,
+        358.2677
+      ],
+      "locked": false
+    },
+    {
+      "id": "e2fa0ebd6506124b",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        309.0551,
+        358.2677
+      ],
+      "end": [
+        325.9843,
+        358.2677
+      ],
+      "locked": false
+    },
+    {
+      "id": "6b3c965b96f4e28a",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        279.3307,
+        433.07090000000005
+      ],
+      "end": [
+        279.3307,
+        389.7638
+      ],
+      "locked": false
+    },
+    {
+      "id": "bc784761c07346f6",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        279.3307,
+        389.7638
+      ],
+      "end": [
+        232.08660000000003,
+        342.5197
+      ],
+      "locked": false
+    },
+    {
+      "id": "0a10249b941c16ce",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        232.08660000000003,
+        342.5197
+      ],
+      "end": [
+        208.6614,
+        342.5197
+      ],
+      "locked": false
+    },
+    {
+      "id": "b02ccf4a0425ee65",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        208.6614,
+        342.5197
+      ],
+      "end": [
+        179.13389999999998,
+        312.9921
+      ],
+      "locked": false
+    },
+    {
+      "id": "3e42a270aacd1022",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        179.13389999999998,
+        312.9921
+      ],
+      "end": [
+        179.13389999999998,
+        295.2756
+      ],
+      "locked": false
+    },
+    {
+      "id": "d98ad7337621464d",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        429.3307,
+        433.07090000000005
+      ],
+      "end": [
+        429.3307,
+        389.7638
+      ],
+      "locked": false
+    },
+    {
+      "id": "511298f3c5892e60",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        429.3307,
+        389.7638
+      ],
+      "end": [
+        476.5748,
+        342.5197
+      ],
+      "locked": false
+    },
+    {
+      "id": "d1d48802e8ae829f",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        476.5748,
+        342.5197
+      ],
+      "end": [
+        500,
+        342.5197
+      ],
+      "locked": false
+    },
+    {
+      "id": "d917757e9f53f9eb",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        500,
+        342.5197
+      ],
+      "end": [
+        529.5276,
+        312.9921
+      ],
+      "locked": false
+    },
+    {
+      "id": "32f0aa6176ca182b",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        529.5276,
+        312.9921
+      ],
+      "end": [
+        529.5276,
+        295.2756
+      ],
+      "locked": false
+    },
+    {
+      "id": "46bba6c438196ed0",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        325.9843,
+        358.2677
+      ],
+      "end": [
+        325.9843,
+        311.0236
+      ],
+      "locked": false
+    },
+    {
+      "id": "1bc8bcb68afcaf2a",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        382.6772,
+        358.2677
+      ],
+      "end": [
+        382.6772,
+        283.4646
+      ],
+      "locked": false
+    },
+    {
+      "id": "f387fb7379c0766b",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        179.13389999999998,
+        295.2756
+      ],
+      "end": [
+        179.13389999999998,
+        283.4646
+      ],
+      "locked": false
+    },
+    {
+      "id": "f79fce8204e80e5c",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        179.13389999999998,
+        283.4646
+      ],
+      "end": [
+        254.3307,
+        208.2677
+      ],
+      "locked": false
+    },
+    {
+      "id": "6945506fc043d2dc",
+      "net": "SCL",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        254.3307,
+        208.2677
+      ],
+      "end": [
+        254.3307,
+        125.9843
+      ],
+      "locked": false
+    },
+    {
+      "id": "31353bc1a1cbaf13",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        325.9843,
+        311.0236
+      ],
+      "end": [
+        354.3307,
+        282.6772
+      ],
+      "locked": false
+    },
+    {
+      "id": "9f566e2059d3e9a1",
+      "net": "V33",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        354.3307,
+        282.6772
+      ],
+      "end": [
+        354.3307,
+        125.9843
+      ],
+      "locked": false
+    },
+    {
+      "id": "a2a5ddf07ee21c10",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        382.6772,
+        283.4646
+      ],
+      "end": [
+        454.3307,
+        211.811
+      ],
+      "locked": false
+    },
+    {
+      "id": "1378f25ca6962f77",
+      "net": "GND",
+      "layer": 1,
+      "width": 13.7795,
+      "start": [
+        454.3307,
+        211.811
+      ],
+      "end": [
+        454.3307,
+        125.9843
+      ],
+      "locked": false
+    },
+    {
+      "id": "f70611f06f0f8747",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        529.5276,
+        295.2756
+      ],
+      "end": [
+        529.5276,
+        240.1575
+      ],
+      "locked": false
+    },
+    {
+      "id": "b5f83189c7000633",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        529.5276,
+        240.1575
+      ],
+      "end": [
+        554.3307,
+        215.35429999999997
+      ],
+      "locked": false
+    },
+    {
+      "id": "a906ac5651fe90c1",
+      "net": "SDA",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        554.3307,
+        215.35429999999997
+      ],
+      "end": [
+        554.3307,
+        125.9843
+      ],
+      "locked": false
+    },
+    {
+      "id": "58965514db09fb59",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        354.3307,
+        125.9843
+      ],
+      "end": [
+        354.3307,
+        64.9606
+      ],
+      "locked": false
+    },
+    {
+      "id": "6bfdb9933796e626",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        354.3307,
+        64.9606
+      ],
+      "end": [
+        374.0157,
+        45.2756
+      ],
+      "locked": false
+    },
+    {
+      "id": "289015c1de5937bb",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        374.0157,
+        45.2756
+      ],
+      "end": [
+        484.6456999999999,
+        45.2756
+      ],
+      "locked": false
+    },
+    {
+      "id": "a0814aeba4d9e542",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        484.6456999999999,
+        45.2756
+      ],
+      "end": [
+        504.3307,
+        64.9606
+      ],
+      "locked": false
+    },
+    {
+      "id": "aa15e24cb6fc91b6",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        504.3307,
+        64.9606
+      ],
+      "end": [
+        504.3307,
+        224.4094
+      ],
+      "locked": false
+    },
+    {
+      "id": "3abc0c2540de4642",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        504.3307,
+        224.4094
+      ],
+      "end": [
+        462.5984,
+        266.1417
+      ],
+      "locked": false
+    },
+    {
+      "id": "f517df7672d8f2e1",
+      "net": "V33",
+      "layer": 1,
+      "width": 11.811,
+      "start": [
+        462.5984,
+        266.1417
+      ],
+      "end": [
+        462.5984,
+        295.2756
+      ],
+      "locked": false
+    }
+  ],
+  "outline": [
+    {
+      "id": "80bdc45cbf1faf0f",
+      "layer": 11,
+      "net": null,
+      "points": [
+        0,
+        0,
+        "L",
+        0,
+        629.9213,
+        708.6614,
+        629.9213,
+        708.6614,
+        0,
+        0,
+        0
+      ],
+      "width": 5,
+      "locked": false
+    }
+  ],
+  "pcbList": "{\n  \"version\": \"2.0.0\",\n  \"projectId\": \"c5b643f6bf9db037e21c88dcb9af1f4be9e41a77e0dae7eb4935ab73239486ce\",\n  \"components\": {\n    \"lux-U1\": {\n      \"props\": {\n        \"Footprint\": \"42373b796d93555f\",\n        \"Designator\": \"U1\",\n        \"Name\": \"ALS\",\n        \"Unique ID\": \"lux-U1\",\n        \"Add into BOM\": \"yes\",\n        \"Convert to PCB\": \"yes\",\n        \"Channel ID\": \"$1I2\",\n        \"Value\": \"VEML7700-TT\",\n        \"EMR_Fitted\": \"yes\",\n        \"EMR_Revision\": \"LUX-1\",\n        \"Manufacturer\": \"Vishay\",\n        \"Manufacturer Part\": \"VEML7700-TT\",\n        \"DeviceName\": \"VEML7700-TT\",\n        \"FootprintName\": \"LUX-TT-4\",\n        \"Device\": \"3d5ceac2e7bcf806\",\n        \"Group ID\": \"\",\n        \"Reuse Block\": \"\",\n        \"PCB Layer\": \"TopLayer\"\n      },\n      \"footprintAttrKeys\": [],\n      \"pinInfoMap\": {\n        \"1\": {\n          \"name\": \"\",\n          \"number\": \"1\",\n          \"net\": \"SCL\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"2\": {\n          \"name\": \"\",\n          \"number\": \"2\",\n          \"net\": \"V33\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"3\": {\n          \"name\": \"\",\n          \"number\": \"3\",\n          \"net\": \"GND\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"4\": {\n          \"name\": \"\",\n          \"number\": \"4\",\n          \"net\": \"SDA\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        }\n      },\n      \"altLibs\": {}\n    },\n    \"lux-J1\": {\n      \"props\": {\n        \"Footprint\": \"a2fc77bb40c3a39f\",\n        \"Designator\": \"J1\",\n        \"Name\": \"PCB contacts\",\n        \"Unique ID\": \"lux-J1\",\n        \"Add into BOM\": \"no\",\n        \"Convert to PCB\": \"yes\",\n        \"Channel ID\": \"$1I1\",\n        \"Value\": \"Bare pads\",\n        \"EMR_Fitted\": \"no\",\n        \"EMR_Revision\": \"LUX-1\",\n        \"DeviceName\": \"PCB-Contacts\",\n        \"FootprintName\": \"LUX-J-4\",\n        \"Device\": \"3496472694fe20f8\",\n        \"Group ID\": \"\",\n        \"Reuse Block\": \"\",\n        \"PCB Layer\": \"TopLayer\"\n      },\n      \"footprintAttrKeys\": [],\n      \"pinInfoMap\": {\n        \"1\": {\n          \"name\": \"\",\n          \"number\": \"1\",\n          \"net\": \"SCL\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"2\": {\n          \"name\": \"\",\n          \"number\": \"2\",\n          \"net\": \"V33\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"3\": {\n          \"name\": \"\",\n          \"number\": \"3\",\n          \"net\": \"GND\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"4\": {\n          \"name\": \"\",\n          \"number\": \"4\",\n          \"net\": \"SDA\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        }\n      },\n      \"altLibs\": {}\n    },\n    \"lux-R1\": {\n      \"props\": {\n        \"Footprint\": \"fa46a4d759f954e7\",\n        \"Designator\": \"R1\",\n        \"Name\": \"Pull-up\",\n        \"Unique ID\": \"lux-R1\",\n        \"Add into BOM\": \"no\",\n        \"Convert to PCB\": \"yes\",\n        \"Channel ID\": \"$1I4\",\n        \"EMR_Fitted\": \"no\",\n        \"Supplier\": \"\",\n        \"Supplier Part\": \"\",\n        \"Value\": \"4.7k\",\n        \"EMR_Revision\": \"LUX-1\",\n        \"Manufacturer\": \"Yageo\",\n        \"Manufacturer Part\": \"RC0603FR-074K7L\",\n        \"DeviceName\": \"RC0603FR-074K7L\",\n        \"FootprintName\": \"LUX-R0603\",\n        \"Device\": \"7289d7d33b9157cf\",\n        \"Group ID\": \"\",\n        \"Reuse Block\": \"\",\n        \"PCB Layer\": \"TopLayer\"\n      },\n      \"footprintAttrKeys\": [],\n      \"pinInfoMap\": {\n        \"1\": {\n          \"name\": \"\",\n          \"number\": \"1\",\n          \"net\": \"V33\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"2\": {\n          \"name\": \"\",\n          \"number\": \"2\",\n          \"net\": \"SCL\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        }\n      },\n      \"altLibs\": {}\n    },\n    \"lux-R2\": {\n      \"props\": {\n        \"Footprint\": \"fa46a4d759f954e7\",\n        \"Designator\": \"R2\",\n        \"Name\": \"Pull-up\",\n        \"Unique ID\": \"lux-R2\",\n        \"Add into BOM\": \"no\",\n        \"Convert to PCB\": \"yes\",\n        \"Channel ID\": \"$1I5\",\n        \"EMR_Fitted\": \"no\",\n        \"Supplier\": \"\",\n        \"Supplier Part\": \"\",\n        \"Value\": \"4.7k\",\n        \"EMR_Revision\": \"LUX-1\",\n        \"Manufacturer\": \"Yageo\",\n        \"Manufacturer Part\": \"RC0603FR-074K7L\",\n        \"DeviceName\": \"RC0603FR-074K7L\",\n        \"FootprintName\": \"LUX-R0603\",\n        \"Device\": \"7289d7d33b9157cf\",\n        \"Group ID\": \"\",\n        \"Reuse Block\": \"\",\n        \"PCB Layer\": \"TopLayer\"\n      },\n      \"footprintAttrKeys\": [],\n      \"pinInfoMap\": {\n        \"1\": {\n          \"name\": \"\",\n          \"number\": \"1\",\n          \"net\": \"V33\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"2\": {\n          \"name\": \"\",\n          \"number\": \"2\",\n          \"net\": \"SDA\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        }\n      },\n      \"altLibs\": {}\n    },\n    \"lux-C1\": {\n      \"props\": {\n        \"Footprint\": \"9accee18ed195a06\",\n        \"Designator\": \"C1\",\n        \"Name\": \"Bypass\",\n        \"Unique ID\": \"lux-C1\",\n        \"Add into BOM\": \"yes\",\n        \"Convert to PCB\": \"yes\",\n        \"Channel ID\": \"$1I3\",\n        \"Value\": \"100nF\",\n        \"EMR_Fitted\": \"yes\",\n        \"EMR_Revision\": \"LUX-1\",\n        \"Manufacturer\": \"Samsung Electro-Mechanics\",\n        \"Manufacturer Part\": \"CL10B104KB8NNNC\",\n        \"DeviceName\": \"CL10B104KB8NNNC\",\n        \"FootprintName\": \"LUX-C0603\",\n        \"Device\": \"8ed61e1d106754bc\",\n        \"Group ID\": \"\",\n        \"Reuse Block\": \"\",\n        \"PCB Layer\": \"TopLayer\"\n      },\n      \"footprintAttrKeys\": [],\n      \"pinInfoMap\": {\n        \"1\": {\n          \"name\": \"\",\n          \"number\": \"1\",\n          \"net\": \"V33\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        },\n        \"2\": {\n          \"name\": \"\",\n          \"number\": \"2\",\n          \"net\": \"GND\",\n          \"pinClass\": \"\",\n          \"pinDifferentialPairClass\": \"\"\n        }\n      },\n      \"altLibs\": {}\n    }\n  },\n  \"designRule\": {\n    \"trackPhysics\": {\n      \"trackWidth\": {\n        \"name\": \"trackWidth\",\n        \"isDefault\": true,\n        \"unit\": \"mm\",\n        \"strokeValue\": {\n          \"1\": {\n            \"default\": 0.254,\n            \"min\": 0.127,\n            \"max\": 2.54\n          }\n        }\n      }\n    },\n    \"netRule\": {\n      \"SCL\": {\n        \"net\": \"SCL\",\n        \"ruleMap\": {\n          \"TrackPhysics\": \"\"\n        }\n      },\n      \"V33\": {\n        \"net\": \"V33\",\n        \"ruleMap\": {\n          \"TrackPhysics\": \"\"\n        }\n      },\n      \"GND\": {\n        \"net\": \"GND\",\n        \"ruleMap\": {\n          \"TrackPhysics\": \"\"\n        }\n      },\n      \"SDA\": {\n        \"net\": \"SDA\",\n        \"ruleMap\": {\n          \"TrackPhysics\": \"\"\n        }\n      }\n    }\n  },\n  \"netClass\": {},\n  \"equalLengthNetGroup\": {},\n  \"differentialPair\": {},\n  \"differentialPairGroups\": {}\n}",
+  "detail": [
+    {
+      "ref": "C1",
+      "id": "73e2f23bfa0a56c4042b8eddf84248ad",
+      "number": "1",
+      "layer": 1,
+      "center": [
+        326,
+        358.3
+      ],
+      "net": "V33",
+      "shape": [
+        "RECT",
+        29.9,
+        33.5,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": 0,
+        "bottomPasteMask": 0
+      }
+    },
+    {
+      "ref": "C1",
+      "id": "73e2f23bfa0a56c418012b14802554e5",
+      "number": "2",
+      "layer": 1,
+      "center": [
+        382.7,
+        358.3
+      ],
+      "net": "GND",
+      "shape": [
+        "RECT",
+        29.9,
+        33.5,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": 0,
+        "bottomPasteMask": 0
+      }
+    },
+    {
+      "ref": "J1",
+      "id": "4758ece6fedb22fd0cd13729e92e77ce",
+      "number": "1",
+      "layer": 1,
+      "center": [
+        254.3,
+        126
+      ],
+      "net": "SCL",
+      "shape": [
+        "RECT",
+        63,
+        94.5,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": -32,
+        "bottomPasteMask": -32
+      }
+    },
+    {
+      "ref": "J1",
+      "id": "4758ece6fedb22fd44fe232f267113fa",
+      "number": "2",
+      "layer": 1,
+      "center": [
+        354.3,
+        126
+      ],
+      "net": "V33",
+      "shape": [
+        "RECT",
+        63,
+        94.5,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": -32,
+        "bottomPasteMask": -32
+      }
+    },
+    {
+      "ref": "J1",
+      "id": "4758ece6fedb22fd37d41f4540a1b890",
+      "number": "3",
+      "layer": 1,
+      "center": [
+        454.3,
+        126
+      ],
+      "net": "GND",
+      "shape": [
+        "RECT",
+        63,
+        94.5,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": -32,
+        "bottomPasteMask": -32
+      }
+    },
+    {
+      "ref": "J1",
+      "id": "4758ece6fedb22fdf86f5a3cb1ff7a36",
+      "number": "4",
+      "layer": 1,
+      "center": [
+        554.3,
+        126
+      ],
+      "net": "SDA",
+      "shape": [
+        "RECT",
+        63,
+        94.5,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": -32,
+        "bottomPasteMask": -32
+      }
+    },
+    {
+      "ref": "R1",
+      "id": "c2b8fe3ed966c746561c7da8d23781b8",
+      "number": "1",
+      "layer": 1,
+      "center": [
+        246.1,
+        295.3
+      ],
+      "net": "V33",
+      "shape": [
+        "RECT",
+        35.4,
+        31.5,
+        0
+      ],
+      "rotation": 180,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": -18,
+        "bottomPasteMask": -18
+      }
+    },
+    {
+      "ref": "R1",
+      "id": "c2b8fe3ed966c746b2694d86cd46631a",
+      "number": "2",
+      "layer": 1,
+      "center": [
+        179.1,
+        295.3
+      ],
+      "net": "SCL",
+      "shape": [
+        "RECT",
+        35.4,
+        31.5,
+        0
+      ],
+      "rotation": 180,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": -18,
+        "bottomPasteMask": -18
+      }
+    },
+    {
+      "ref": "R2",
+      "id": "c56732a89120a420561c7da8d23781b8",
+      "number": "1",
+      "layer": 1,
+      "center": [
+        462.6,
+        295.3
+      ],
+      "net": "V33",
+      "shape": [
+        "RECT",
+        35.4,
+        31.5,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": -18,
+        "bottomPasteMask": -18
+      }
+    },
+    {
+      "ref": "R2",
+      "id": "c56732a89120a420b2694d86cd46631a",
+      "number": "2",
+      "layer": 1,
+      "center": [
+        529.5,
+        295.3
+      ],
+      "net": "SDA",
+      "shape": [
+        "RECT",
+        35.4,
+        31.5,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": -18,
+        "bottomPasteMask": -18
+      }
+    },
+    {
+      "ref": "U1",
+      "id": "22048b602420040bd9e7827d2ebd1b89",
+      "number": "1",
+      "layer": 1,
+      "center": [
+        279.3,
+        433.1
+      ],
+      "net": "SCL",
+      "shape": [
+        "RECT",
+        27.6,
+        63,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": 0,
+        "bottomPasteMask": 0
+      }
+    },
+    {
+      "ref": "U1",
+      "id": "22048b602420040b0c42292701c2f6de",
+      "number": "2",
+      "layer": 1,
+      "center": [
+        329.3,
+        433.1
+      ],
+      "net": "V33",
+      "shape": [
+        "RECT",
+        27.6,
+        63,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": 0,
+        "bottomPasteMask": 0
+      }
+    },
+    {
+      "ref": "U1",
+      "id": "22048b602420040b9d40f7d649dd1126",
+      "number": "3",
+      "layer": 1,
+      "center": [
+        379.3,
+        433.1
+      ],
+      "net": "GND",
+      "shape": [
+        "RECT",
+        27.6,
+        63,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": 0,
+        "bottomPasteMask": 0
+      }
+    },
+    {
+      "ref": "U1",
+      "id": "22048b602420040bfb37829b9075bd30",
+      "number": "4",
+      "layer": 1,
+      "center": [
+        429.3,
+        433.1
+      ],
+      "net": "SDA",
+      "shape": [
+        "RECT",
+        27.6,
+        63,
+        0
+      ],
+      "rotation": 0,
+      "expansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": 0,
+        "bottomPasteMask": 0
+      }
+    }
+  ],
+  "drc": [],
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "files": [
+    {
+      "key": "JLCEDA",
+      "name": "nets.enet",
+      "type": "text/plain",
+      "size": 11327,
+      "sha256": "dd49620ca8d68bbff71503fc9bb452c60ff0f2692d0a9b0a95f6acb0ecd6bc90",
+      "prefix": "7b0a202020202276"
+    },
+    {
+      "key": "Protel2",
+      "name": "nets.net",
+      "type": "text/plain",
+      "size": 2446,
+      "sha256": "04ea87745feb11336b280e117b2d1e936f10601b792a33867c6ae816c4d9f252",
+      "prefix": "50524f54454c204e"
+    },
+    {
+      "key": "default",
+      "name": "default.csv",
+      "type": "text/csv",
+      "size": 460,
+      "sha256": "cca83ace9338837aadfeac28e15ef279e13112e049b1774b8a9b6c430544d1ab",
+      "prefix": "fffe4e006f002e00"
+    },
+    {
+      "key": "bom",
+      "name": "bom.csv",
+      "type": "text/csv",
+      "size": 422,
+      "sha256": "40fb10a900f2a8d6fc181cff4d29719452183f99fef797c69498b2e532a68710",
+      "prefix": "fffe4e006f002e00"
+    },
+    {
+      "key": "pnp",
+      "name": "pnp.csv",
+      "type": "text/csv",
+      "size": 1550,
+      "sha256": "683c12ec345b4e6272ae5999d4d6c1e3796f08bfadd533d1201c864b3f05a625",
+      "prefix": "fffe440065007300"
+    },
+    {
+      "key": "mil",
+      "name": "mil.csv",
+      "type": "text/csv",
+      "size": 1710,
+      "sha256": "5f971dd83afcf7cf75c1eb1df7331036dfd93c6bccc7234f02e51cb6dbf626ec",
+      "prefix": "fffe440065007300"
+    },
+    {
+      "key": "gerber",
+      "name": "gerber.zip",
+      "type": "application/zip",
+      "size": 6078,
+      "sha256": "03aa31d3bf8a39b89af20aee83e1efa3ed69c1e4677f3a1a70a1cced18ba4057",
+      "prefix": "504b030414000000"
+    }
+  ]
+}

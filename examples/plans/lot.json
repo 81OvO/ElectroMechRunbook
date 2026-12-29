@@ -1,0 +1,107 @@
+{
+  "schema": "plan-v2",
+  "revision": "SHARED",
+  "as_of": "2026-04-16",
+  "source": "离线合成假设，非实价、实物或实测。四位共料。乙店已确认合单不增加运费。",
+  "boards": 3,
+  "assemblies": 3,
+  "process": "贴装",
+  "max_lead_days": 7,
+  "bom": {
+    "R1": "FOUR",
+    "R2": "FOUR",
+    "R3": "FOUR",
+    "R4": "FOUR"
+  },
+  "extras": {},
+  "pullups": {},
+  "requirements": {
+    "FOUR": {
+      "function": "偏置",
+      "pins": "1-2",
+      "footprint": "F2",
+      "protection": [],
+      "locked": true,
+      "alternatives": [],
+      "bounds": {}
+    }
+  },
+  "parts": {
+    "FOUR": {
+      "function": "偏置",
+      "pins": "1-2",
+      "footprint": "F2",
+      "protection": [],
+      "process": "贴装",
+      "fault_ok": true,
+      "ratings": {},
+      "spare": 0,
+      "stock": [
+        {
+          "lot": "COUNTED-01",
+          "state": "counted",
+          "qty": 3,
+          "reserved": 2,
+          "loss": 0,
+          "process": "贴装"
+        }
+      ],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "甲",
+          "source": "合成价表 A-01",
+          "sku": "A-01",
+          "package": "整包",
+          "state": "orderable",
+          "quoted_on": "2026-04-16",
+          "valid_until": "2026-04-30",
+          "available": 500,
+          "lead_days": 3,
+          "moq": 10,
+          "pack": 5,
+          "tiers": [
+            [
+              1,
+              30
+            ],
+            [
+              15,
+              25
+            ]
+          ]
+        },
+        {
+          "store": "乙",
+          "source": "合成价表 B-01",
+          "sku": "B-01",
+          "package": "散件",
+          "state": "orderable",
+          "quoted_on": "2026-04-16",
+          "valid_until": "2026-04-30",
+          "available": 500,
+          "lead_days": 3,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              40
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "shipping_fen": {
+    "甲": 600,
+    "乙": 0
+  },
+  "assembly_fen": 0,
+  "tooling_fen": 0,
+  "board_fen": 0,
+  "limits": {
+    "unit_fen": 600,
+    "first_fen": 3400
+  }
+}

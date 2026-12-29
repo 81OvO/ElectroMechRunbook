@@ -1,0 +1,20 @@
+{
+  "schema": "fit-v1",
+  "unit": "mm",
+  "description": "合成侧插模型。J8 移位，侧窗随之调整",
+  "frame": {"origin": [40, 4, 3.5], "rotation": 90},
+  "opening": {
+    "ref": "J8",
+    "panel": "右侧壁",
+    "direction": "-Y",
+    "normal": "+X",
+    "before": [8.1, 1, 2.5],
+    "after": [9.6, 1, 2.5],
+    "envelope": [8.2, 3.4],
+    "size": [10, 4.6],
+    "old_window": [12.1, 6],
+    "window": [13.6, 6],
+    "tolerance": 0.25,
+    "clearance": 0.4
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "fit-v1",
+  "unit": "mm",
+  "description": "回读裸触点中心，假设直插检具与矩形顶窗",
+  "frame": {
+    "origin": [
+      2,
+      3,
+      1.6
+    ],
+    "rotation": 0
+  },
+  "opening": {
+    "ref": "J1",
+    "panel": "检具顶板",
+    "native": {
+      "before": {
+        "case": "A",
+        "path": "../A/native",
+        "sha256": "50c45d958bf60685f3ae7083649b090ba173f6be0e2ec59d3539c6a55756017a"
+      },
+      "after": {
+        "case": "M",
+        "path": "../M/native",
+        "sha256": "b2c964549c2685350a7c535fc1b2025382bd464cc9e6645850ceade73c109bf8"
+      }
+    },
+    "direction": "+Z",
+    "normal": "+Z",
+    "envelope": [
+      9.2,
+      2.4
+    ],
+    "size": [
+      10.4,
+      3.6
+    ],
+    "old_window": [
+      9.73,
+      6.2
+    ],
+    "window": [
+      12.27,
+      6.2
+    ],
+    "tolerance": 0.2,
+    "clearance": 0.4
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "project",
+  "content": "LUX-1 local verification only",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "profile": {
+    "boards": {
+      "7201a28bbcdf99c4": {
+        "uuid": "7201a28bbcdf99c4",
+        "title": "LightMeter",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "3c4089a61c434ce8": {
+        "uuid": "3c4089a61c434ce8",
+        "name": "LightMeter",
+        "board": "7201a28bbcdf99c4",
+        "source": "",
+        "version": "1798517616768",
+        "updateTime": 1798517616768
+      }
+    },
+    "sheets": {
+      "ee59e31eacc7a76a": {
+        "uuid": "ee59e31eacc7a76a",
+        "title": "Sensor",
+        "schematic_uuid": "3c4089a61c434ce8",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798448700000",
+        "updateTime": 1798448700000
+      }
+    },
+    "pcbs": {
+      "be775166c320b369": {
+        "uuid": "be775166c320b369",
+        "title": "LuxTop",
+        "board": "7201a28bbcdf99c4",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798517674485",
+        "updateTime": 1798517674485
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

@@ -1,0 +1,231 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+J1
+FOOTPRINT
+LUX-J-4
+PARTTYPE
+PCB-Contacts
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+J1
+Device
+PCB-Contacts
+PCB Layer
+Default
+Symbol
+Lux-J
+Name
+PCB contacts
+Value
+Bare pads
+EMR_Fitted
+no
+EMR_Revision
+LUX-1
+Unique ID
+lux-J1
+
+*
+]
+[
+DESIGNATOR
+U1
+FOOTPRINT
+LUX-TT-4
+PARTTYPE
+VEML7700-TT
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+U1
+Device
+VEML7700-TT
+PCB Layer
+Default
+Symbol
+Lux-U
+Name
+ALS
+Value
+VEML7700-TT
+EMR_Fitted
+yes
+EMR_Revision
+LUX-1
+Manufacturer
+Vishay
+Manufacturer Part
+VEML7700-TT
+Unique ID
+lux-U1
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+LUX-C0603
+PARTTYPE
+CL10B104KB8NNNC
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C1
+Device
+CL10B104KB8NNNC
+PCB Layer
+Default
+Symbol
+Lux-C
+Name
+Bypass
+Value
+100nF
+EMR_Fitted
+yes
+EMR_Revision
+LUX-1
+Manufacturer
+Samsung Electro-Mechanics
+Manufacturer Part
+CL10B104KB8NNNC
+Unique ID
+lux-C1
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+LUX-R0603
+PARTTYPE
+RC0603FR-074K7L
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+R1
+Device
+RC0603FR-074K7L
+PCB Layer
+Default
+Symbol
+Lux-R
+Name
+Pull-up
+Value
+4.7k
+EMR_Fitted
+no
+EMR_Revision
+LUX-1
+Manufacturer
+Yageo
+Manufacturer Part
+RC0603FR-074K7L
+Unique ID
+lux-R1
+Supplier
+
+Supplier Part
+
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+LUX-R0603
+PARTTYPE
+RC0603FR-074K7L
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+R2
+Device
+RC0603FR-074K7L
+PCB Layer
+Default
+Symbol
+Lux-R
+Name
+Pull-up
+Value
+4.7k
+EMR_Fitted
+no
+EMR_Revision
+LUX-1
+Manufacturer
+Yageo
+Manufacturer Part
+RC0603FR-074K7L
+Unique ID
+lux-R2
+Supplier
+
+Supplier Part
+
+
+*
+]
+(
+SCL 
+J1-1 PCB-Contacts-SCL Passive 
+U1-1 VEML7700-TT-SCL Input   
+R1-2 RC0603FR-074K7L-2 Passive 
+)
+(
+V33 
+J1-2 PCB-Contacts-V33 Passive 
+U1-2 VEML7700-TT-VDD Passive 
+C1-1 CL10B104KB8NNNC-1 Passive 
+R1-1 RC0603FR-074K7L-1 Passive 
+R2-1 RC0603FR-074K7L-1 Passive 
+)
+(
+GND 
+J1-3 PCB-Contacts-GND Passive 
+U1-3 VEML7700-TT-GND Passive 
+C1-2 CL10B104KB8NNNC-2 Passive 
+)
+(
+SDA 
+J1-4 PCB-Contacts-SDA Passive 
+U1-4 VEML7700-TT-SDA Passive 
+R2-2 RC0603FR-074K7L-2 Passive 
+)

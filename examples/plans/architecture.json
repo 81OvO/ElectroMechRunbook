@@ -1,0 +1,201 @@
+{
+  "schema": "plan-v2",
+  "revision": "DISPLAY",
+  "as_of": "2026-04-16",
+  "source": "离线合成假设，非实价、实物或实测。同等功能和保护。比较原显示模块、低价十件起订件和可单买的同接口件。",
+  "boards": 5,
+  "assemblies": 3,
+  "process": "贴装",
+  "max_lead_days": 7,
+  "bom": {
+    "U1": "CORE",
+    "D1": "MODULE"
+  },
+  "extras": {},
+  "pullups": {},
+  "requirements": {
+    "CORE": {
+      "function": "主控",
+      "pins": "1-2",
+      "footprint": "F2",
+      "protection": [
+        "限流"
+      ],
+      "locked": true,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "MODULE": {
+      "function": "显示",
+      "pins": "1-2",
+      "footprint": "F2",
+      "protection": [
+        "限流"
+      ],
+      "locked": false,
+      "alternatives": [
+        "PACK",
+        "SINGLE"
+      ],
+      "bounds": {}
+    }
+  },
+  "parts": {
+    "CORE": {
+      "function": "主控",
+      "pins": "1-2",
+      "footprint": "F2",
+      "protection": [
+        "限流"
+      ],
+      "process": "贴装",
+      "fault_ok": true,
+      "ratings": {},
+      "spare": 0,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "甲",
+          "source": "合成价表 CORE",
+          "sku": "CORE",
+          "package": "散件",
+          "state": "orderable",
+          "quoted_on": "2026-04-16",
+          "valid_until": "2026-04-30",
+          "available": 500,
+          "lead_days": 3,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              600
+            ]
+          ]
+        }
+      ]
+    },
+    "MODULE": {
+      "function": "显示",
+      "pins": "1-2",
+      "footprint": "F2",
+      "protection": [
+        "限流"
+      ],
+      "process": "贴装",
+      "fault_ok": true,
+      "ratings": {},
+      "spare": 0,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "甲",
+          "source": "合成价表 MODULE",
+          "sku": "MODULE",
+          "package": "散件",
+          "state": "orderable",
+          "quoted_on": "2026-04-16",
+          "valid_until": "2026-04-30",
+          "available": 500,
+          "lead_days": 3,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              900
+            ]
+          ]
+        }
+      ]
+    },
+    "PACK": {
+      "function": "显示",
+      "pins": "1-2",
+      "footprint": "F2",
+      "protection": [
+        "限流"
+      ],
+      "process": "贴装",
+      "fault_ok": true,
+      "ratings": {},
+      "spare": 0,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "甲",
+          "source": "合成价表 PACK",
+          "sku": "PACK",
+          "package": "散件",
+          "state": "orderable",
+          "quoted_on": "2026-04-16",
+          "valid_until": "2026-04-30",
+          "available": 500,
+          "lead_days": 3,
+          "moq": 10,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              400
+            ]
+          ]
+        }
+      ]
+    },
+    "SINGLE": {
+      "function": "显示",
+      "pins": "1-2",
+      "footprint": "F2",
+      "protection": [
+        "限流"
+      ],
+      "process": "贴装",
+      "fault_ok": true,
+      "ratings": {},
+      "spare": 0,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "甲",
+          "source": "合成价表 SINGLE",
+          "sku": "SINGLE",
+          "package": "散件",
+          "state": "orderable",
+          "quoted_on": "2026-04-16",
+          "valid_until": "2026-04-30",
+          "available": 500,
+          "lead_days": 3,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              400
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "shipping_fen": {
+    "甲": 400
+  },
+  "assembly_fen": 600,
+  "tooling_fen": 0,
+  "board_fen": 800,
+  "limits": null,
+  "suggested": {
+    "unit_fen": 1200,
+    "first_fen": 5600
+  },
+  "baseline": {
+    "revision": "DISPLAY-0",
+    "unit_fen": 1500,
+    "first_fen": 5500
+  }
+}

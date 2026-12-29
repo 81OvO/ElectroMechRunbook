@@ -1,0 +1,136 @@
+{
+  "schema": "plan-v2",
+  "revision": "SENSOR-STRICT",
+  "as_of": "2026-04-16",
+  "source": "离线合成假设，非实价、实物或实测。虚拟探头，0 至 1000 lx。附加误差上限 1000 mlx，额定电压另留 165 mV。",
+  "boards": 1,
+  "assemblies": 1,
+  "process": "贴装",
+  "max_lead_days": 7,
+  "bom": {
+    "U1": "DEMO-PRO"
+  },
+  "extras": {},
+  "pullups": {},
+  "requirements": {
+    "DEMO-PRO": {
+      "function": "采光",
+      "pins": "P1-P4",
+      "footprint": "TOP4",
+      "protection": [
+        "独立限流"
+      ],
+      "locked": false,
+      "alternatives": [
+        "DEMO-STD"
+      ],
+      "bounds": {
+        "误差_mlx": {
+          "kind": "max",
+          "limit": 3000,
+          "allowance": 1000
+        },
+        "量程上限_lx": {
+          "kind": "min",
+          "limit": 1000,
+          "allowance": 0
+        },
+        "耐压_mV": {
+          "kind": "min",
+          "limit": 3300,
+          "allowance": 165
+        }
+      }
+    }
+  },
+  "parts": {
+    "DEMO-STD": {
+      "function": "采光",
+      "pins": "P1-P4",
+      "footprint": "TOP4",
+      "protection": [
+        "独立限流"
+      ],
+      "process": "贴装",
+      "fault_ok": true,
+      "ratings": {
+        "误差_mlx": 4000,
+        "量程上限_lx": 1000,
+        "耐压_mV": 3600
+      },
+      "spare": 0,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "甲",
+          "source": "合成价表 DEMO-STD",
+          "sku": "DEMO-STD",
+          "package": "散件",
+          "state": "orderable",
+          "quoted_on": "2026-04-16",
+          "valid_until": "2026-04-30",
+          "available": 500,
+          "lead_days": 3,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              260
+            ]
+          ]
+        }
+      ]
+    },
+    "DEMO-PRO": {
+      "function": "采光",
+      "pins": "P1-P4",
+      "footprint": "TOP4",
+      "protection": [
+        "独立限流"
+      ],
+      "process": "贴装",
+      "fault_ok": true,
+      "ratings": {
+        "误差_mlx": 1500,
+        "量程上限_lx": 1000,
+        "耐压_mV": 3600
+      },
+      "spare": 0,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "甲",
+          "source": "合成价表 DEMO-PRO",
+          "sku": "DEMO-PRO",
+          "package": "散件",
+          "state": "orderable",
+          "quoted_on": "2026-04-16",
+          "valid_until": "2026-04-30",
+          "available": 500,
+          "lead_days": 3,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              410
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "shipping_fen": {
+    "甲": 100
+  },
+  "assembly_fen": 0,
+  "tooling_fen": 0,
+  "board_fen": 0,
+  "limits": {
+    "unit_fen": 600,
+    "first_fen": 3400
+  }
+}

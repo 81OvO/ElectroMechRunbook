@@ -1,0 +1,231 @@
+{
+  "schema": "guard-v1",
+  "baseline": "../A/native/project",
+  "current": "simulated-drift/project",
+  "candidate": "../M/native/project",
+  "rollback": "snapshot/project",
+  "baseline_files": {
+    "pcb/LuxTop.epcb2": "445aaadd9ef503fd19cb87c39ca1c317b5fe863da4f2aba689f61aeebce813f8",
+    "project.eprj3": "b9bbfed9da863b93fb29e17792df082254a5c9b122be16951826a202f88ca280",
+    "sch/LightMeter/LightMeter.ecfg": "e4d586c9d3f3a594c46b57ae65774f363b4c9f3a5eea1931bdc3c164bdc02a88",
+    "sch/LightMeter/Sensor.esch2": "f5f51322c5df32008e8457c1ec3d060f68474f7e64a9df7ace2031e3a90b2aef"
+  },
+  "candidate_files": {
+    "pcb/LuxTop.epcb2": "6a31cdac068c9b08679dc4159162467f944a7aaf78056ccd002668f1d2166372",
+    "project.eprj3": "43f078bb6fc9b8da6b7af7fbbd136c2d348b89ca64a3f4f42ba9ce24dd1ddd4f",
+    "sch/LightMeter/LightMeter.ecfg": "e4d586c9d3f3a594c46b57ae65774f363b4c9f3a5eea1931bdc3c164bdc02a88",
+    "sch/LightMeter/Sensor.esch2": "f5f51322c5df32008e8457c1ec3d060f68474f7e64a9df7ace2031e3a90b2aef"
+  },
+  "request": {
+    "ref": "J1",
+    "pin_mark": "32ace98935b8f0d9",
+    "delta_mm": [
+      2.54,
+      0
+    ],
+    "edge_mm": 0.5,
+    "locked_refs": [
+      "U1"
+    ],
+    "manual_lines": [
+      "05f409970dc1d258",
+      "3d85fda649df03cc",
+      "3af2e7af20454005",
+      "126bd4b2882e3e52",
+      "535a30bc225fb5a2",
+      "9e816d8707d2bc6f",
+      "52baefcd17222e6c",
+      "e2fa0ebd6506124b",
+      "6b3c965b96f4e28a",
+      "bc784761c07346f6",
+      "0a10249b941c16ce",
+      "b02ccf4a0425ee65",
+      "3e42a270aacd1022",
+      "d98ad7337621464d",
+      "511298f3c5892e60",
+      "d1d48802e8ae829f",
+      "d917757e9f53f9eb",
+      "32f0aa6176ca182b",
+      "46bba6c438196ed0",
+      "1bc8bcb68afcaf2a"
+    ],
+    "manual_text": [
+      "81f621e42174c96a",
+      "bab2567af163b070"
+    ],
+    "remove": [
+      "6aaed8df52c2a467",
+      "2c03dfb908cfe175",
+      "c14191ae03c2cb95",
+      "8e743e1bed9bdc42",
+      "bd24a67aeff18b15",
+      "e3caa84f71867650",
+      "7e285f81524cd0df",
+      "94b2366059a74b76",
+      "cb1cce4eebc4002a",
+      "34350dd364968167",
+      "b84d6ba48506bc79",
+      "18377bfed8d49c1f",
+      "5233bef6512b5259",
+      "a9a4d8cf5aca08b9",
+      "3b466b2b07b7a17c",
+      "a7742c2c994eaddb",
+      "d1502454e0bd53cb"
+    ],
+    "add": [
+      [
+        "SCL",
+        1,
+        0.3,
+        4.55,
+        7.5,
+        4.55,
+        7.2
+      ],
+      [
+        "SCL",
+        1,
+        0.3,
+        4.55,
+        7.2,
+        6.46,
+        5.29
+      ],
+      [
+        "SCL",
+        1,
+        0.3,
+        6.46,
+        5.29,
+        6.46,
+        3.2
+      ],
+      [
+        "V33",
+        1,
+        0.35,
+        8.28,
+        7.9,
+        9,
+        7.18
+      ],
+      [
+        "V33",
+        1,
+        0.35,
+        9,
+        7.18,
+        9,
+        3.2
+      ],
+      [
+        "GND",
+        1,
+        0.35,
+        9.72,
+        7.2,
+        11.54,
+        5.38
+      ],
+      [
+        "GND",
+        1,
+        0.35,
+        11.54,
+        5.38,
+        11.54,
+        3.2
+      ],
+      [
+        "SDA",
+        1,
+        0.3,
+        13.45,
+        7.5,
+        13.45,
+        6.1
+      ],
+      [
+        "SDA",
+        1,
+        0.3,
+        13.45,
+        6.1,
+        14.08,
+        5.47
+      ],
+      [
+        "SDA",
+        1,
+        0.3,
+        14.08,
+        5.47,
+        14.08,
+        3.2
+      ],
+      [
+        "V33",
+        1,
+        0.3,
+        9,
+        3.2,
+        9,
+        1.65
+      ],
+      [
+        "V33",
+        1,
+        0.3,
+        9,
+        1.65,
+        9.5,
+        1.15
+      ],
+      [
+        "V33",
+        1,
+        0.3,
+        9.5,
+        1.15,
+        12.31,
+        1.15
+      ],
+      [
+        "V33",
+        1,
+        0.3,
+        12.31,
+        1.15,
+        12.81,
+        1.65
+      ],
+      [
+        "V33",
+        1,
+        0.3,
+        12.81,
+        1.65,
+        12.81,
+        5.7
+      ],
+      [
+        "V33",
+        1,
+        0.3,
+        12.81,
+        5.7,
+        11.75,
+        6.76
+      ],
+      [
+        "V33",
+        1,
+        0.3,
+        11.75,
+        6.76,
+        11.75,
+        7.5
+      ]
+    ]
+  }
+}

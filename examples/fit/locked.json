@@ -1,0 +1,18 @@
+{
+  "schema": "fit-v1",
+  "unit": "mm",
+  "description": "合成孔柱模型。P1 随 H1 同移并对齐，违反锁定",
+  "frame": {"origin": [40, 4, 3.5], "rotation": 90},
+  "mounts": {
+    "reference": {
+      "path": "reference/mounts.json",
+      "sha256": "fbf903d62b022581392fecc297e925d949de0211d68473e8cb3b629227a8de88"
+    },
+    "pairs": [
+      {"hole": "H1", "post": "P1", "xy": [3.3, 4.4], "post_xy": [35.6, 7.3]},
+      {"hole": "H2", "post": "P2", "xy": [25, 4], "post_xy": [36, 29]},
+      {"hole": "H3", "post": "P3", "xy": [3.6, 20], "post_xy": [20, 7.6]},
+      {"hole": "H4", "post": "P4", "xy": [25, 20], "post_xy": [20, 29]}
+    ]
+  }
+}

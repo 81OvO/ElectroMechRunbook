@@ -1,0 +1,30 @@
+{
+  "schema": "inspect-v1",
+  "board": "M4",
+  "units": "mm",
+  "native": "native",
+  "revision": "M4",
+  "profile": {
+    "assembly": {
+      "non_bom_features": [
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6",
+        "J7",
+        "J9"
+      ]
+    },
+    "signals": {
+      "ground_net": "GND",
+      "ground_layers": [
+        2,
+        3
+      ],
+      "via_radius_mm": 2.5
+    }
+  },
+  "options": {},
+  "proof_sha256": "b3fd82c1d4f22913ed8a852012d81eedd6cdc241a95fd283f1ab9d00e34d9d39"
+}

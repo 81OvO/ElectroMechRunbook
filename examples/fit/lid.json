@@ -1,0 +1,14 @@
+{
+  "schema": "fit-v1",
+  "unit": "mm",
+  "description": "合成平盖模型。各器件高度取假设的装配上界",
+  "frame": {"origin": [40, 4, 3.5], "rotation": 90},
+  "lid": {
+    "z": 15,
+    "clearance": 0.8,
+    "parts": [
+      {"ref": "C7", "xy": [5, 10], "height": 10.3},
+      {"ref": "U3", "xy": [12, 8], "height": 6.25}
+    ]
+  }
+}

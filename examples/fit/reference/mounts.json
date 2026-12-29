@@ -1,0 +1,11 @@
+{
+  "schema": "mount-reference-v1",
+  "unit": "mm",
+  "frame": {"origin": [40, 4, 3.5], "rotation": 90},
+  "pairs": [
+    {"hole": "H1", "post": "P1", "xy": [3, 4], "post_xy": [36, 7], "tolerance": 0.2, "locked": true},
+    {"hole": "H2", "post": "P2", "xy": [25, 4], "post_xy": [36, 29], "tolerance": 0.2, "locked": true},
+    {"hole": "H3", "post": "P3", "xy": [3, 20], "post_xy": [20, 7], "tolerance": 0.2, "locked": false},
+    {"hole": "H4", "post": "P4", "xy": [25, 20], "post_xy": [20, 29], "tolerance": 0.2, "locked": false}
+  ]
+}

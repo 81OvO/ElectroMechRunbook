@@ -1,0 +1,347 @@
+{
+    "version": "2.0.0",
+    "projectId": "c2f220e921de9620c73156375aefaa61908293aeef2afb4ae344894e2ade0116",
+    "components": {
+        "lux-J1": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J1",
+                "Device": "3496472694fe20f8",
+                "Footprint": "a2fc77bb40c3a39f",
+                "PCB Layer": "Default",
+                "Symbol": "3ae2168b0f38435a",
+                "Name": "PCB contacts",
+                "Value": "Bare pads",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "LUX-1",
+                "Unique ID": "lux-J1",
+                "Group ID": "",
+                "Channel ID": "$1I1",
+                "Reuse Block": "",
+                "DeviceName": "PCB-Contacts",
+                "FootprintName": "LUX-J-4"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "SCL",
+                    "number": "1",
+                    "net": "SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "V33",
+                    "number": "2",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "GND",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "SDA",
+                    "number": "4",
+                    "net": "SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "lux-U1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "U1",
+                "Device": "3d5ceac2e7bcf806",
+                "Footprint": "42373b796d93555f",
+                "PCB Layer": "Default",
+                "Symbol": "d2493cc30011db64",
+                "Name": "ALS",
+                "Value": "VEML7700-TT",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "LUX-1",
+                "Manufacturer": "Vishay",
+                "Manufacturer Part": "VEML7700-TT",
+                "Unique ID": "lux-U1",
+                "Group ID": "",
+                "Channel ID": "$1I2",
+                "Reuse Block": "",
+                "DeviceName": "VEML7700-TT",
+                "FootprintName": "LUX-TT-4"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "SCL",
+                    "number": "1",
+                    "net": "SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "VDD",
+                    "number": "2",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "GND",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "SDA",
+                    "number": "4",
+                    "net": "SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "lux-C1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C1",
+                "Device": "8ed61e1d106754bc",
+                "Footprint": "9accee18ed195a06",
+                "PCB Layer": "Default",
+                "Symbol": "9f2e36b4f3775245",
+                "Name": "Bypass",
+                "Value": "100nF",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "LUX-1",
+                "Manufacturer": "Samsung Electro-Mechanics",
+                "Manufacturer Part": "CL10B104KB8NNNC",
+                "Unique ID": "lux-C1",
+                "Group ID": "",
+                "Channel ID": "$1I3",
+                "Reuse Block": "",
+                "DeviceName": "CL10B104KB8NNNC",
+                "FootprintName": "LUX-C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "lux-R1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R1",
+                "Device": "7289d7d33b9157cf",
+                "Footprint": "fa46a4d759f954e7",
+                "PCB Layer": "Default",
+                "Symbol": "126e82b4aa243082",
+                "Name": "Pull-up",
+                "Value": "4.7k",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "LUX-1",
+                "Manufacturer": "Yageo",
+                "Manufacturer Part": "RC0603FR-074K7L",
+                "Unique ID": "lux-R1",
+                "Group ID": "",
+                "Channel ID": "$1I4",
+                "Reuse Block": "",
+                "DeviceName": "RC0603FR-074K7L",
+                "FootprintName": "LUX-R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "lux-R2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R2",
+                "Device": "7289d7d33b9157cf",
+                "Footprint": "fa46a4d759f954e7",
+                "PCB Layer": "Default",
+                "Symbol": "126e82b4aa243082",
+                "Name": "Pull-up",
+                "Value": "4.7k",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "LUX-1",
+                "Manufacturer": "Yageo",
+                "Manufacturer Part": "RC0603FR-074K7L",
+                "Unique ID": "lux-R2",
+                "Group ID": "",
+                "Channel ID": "$1I5",
+                "Reuse Block": "",
+                "DeviceName": "RC0603FR-074K7L",
+                "FootprintName": "LUX-R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        }
+    },
+    "designRule": {
+        "trackPhysics": {
+            "copperThickness1oz": {
+                "name": "copperThickness1oz",
+                "isDefault": true,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.127,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            },
+            "copperThickness2oz": {
+                "name": "copperThickness2oz",
+                "isDefault": false,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.203,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            }
+        },
+        "netRule": {
+            "SCL": {
+                "net": "SCL",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "V33": {
+                "net": "V33",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "SDA": {
+                "net": "SDA",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            }
+        }
+    },
+    "differentialPair": {},
+    "netClass": {},
+    "equalLengthNetGroup": {},
+    "differentialPairGroups": {}
+}

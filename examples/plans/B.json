@@ -1,0 +1,153 @@
+{
+  "schema": "plan-v2",
+  "revision": "B",
+  "as_of": "2026-04-16",
+  "source": "离线合成假设，非实价、实物或实测。同机内部受保护 3.3 V 主控，断电装配，向上采光，100 kHz 短接。主控、治具已具备。两线只在一侧各提供一只 4.7 kΩ 上拉。J1 是裸触点。",
+  "boards": 5,
+  "assemblies": 3,
+  "process": "贴装",
+  "max_lead_days": 7,
+  "bom": {
+    "C1": "CL10B104KB8NNNC",
+    "U1": "VEML7700-TT"
+  },
+  "extras": {},
+  "pullups": {
+    "SCL": {
+      "host": true,
+      "ref": "R1",
+      "mpn": "RC0603FR-074K7L"
+    },
+    "SDA": {
+      "host": true,
+      "ref": "R2",
+      "mpn": "RC0603FR-074K7L"
+    }
+  },
+  "requirements": {
+    "VEML7700-TT": {
+      "function": "向上测光",
+      "pins": "SCL-V33-GND-SDA",
+      "footprint": "LUX-TT-4",
+      "protection": [
+        "主控稳压及限流",
+        "断电装配"
+      ],
+      "locked": true,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "CL10B104KB8NNNC": {
+      "function": "去耦",
+      "pins": "V33-GND",
+      "footprint": "LUX-C0603",
+      "protection": [],
+      "locked": true,
+      "alternatives": [],
+      "bounds": {}
+    }
+  },
+  "parts": {
+    "VEML7700-TT": {
+      "function": "向上测光",
+      "pins": "SCL-V33-GND-SDA",
+      "footprint": "LUX-TT-4",
+      "protection": [
+        "主控稳压及限流",
+        "断电装配"
+      ],
+      "process": "贴装",
+      "fault_ok": true,
+      "ratings": {},
+      "spare": 0,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "蓝店",
+          "source": "合成价表 BL-001",
+          "sku": "BL-001",
+          "package": "散件",
+          "state": "orderable",
+          "quoted_on": "2026-04-16",
+          "valid_until": "2026-04-30",
+          "available": 500,
+          "lead_days": 3,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              480
+            ],
+            [
+              50,
+              460
+            ]
+          ]
+        }
+      ]
+    },
+    "CL10B104KB8NNNC": {
+      "function": "去耦",
+      "pins": "V33-GND",
+      "footprint": "LUX-C0603",
+      "protection": [],
+      "process": "贴装",
+      "fault_ok": true,
+      "ratings": {},
+      "spare": 0,
+      "stock": [
+        {
+          "lot": "C-01",
+          "state": "counted",
+          "qty": 2,
+          "reserved": 1,
+          "loss": 0,
+          "process": "贴装"
+        }
+      ],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "蓝店",
+          "source": "合成价表 BL-002",
+          "sku": "BL-002",
+          "package": "散件",
+          "state": "orderable",
+          "quoted_on": "2026-04-16",
+          "valid_until": "2026-04-30",
+          "available": 500,
+          "lead_days": 3,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              15
+            ],
+            [
+              50,
+              12
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "shipping_fen": {
+    "蓝店": 300
+  },
+  "assembly_fen": 600,
+  "tooling_fen": 100,
+  "board_fen": 800,
+  "limits": {
+    "unit_fen": 600,
+    "first_fen": 3400
+  },
+  "baseline": {
+    "revision": "M",
+    "unit_fen": 505,
+    "first_fen": 2520
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "native-v1",
+  "case": "A",
+  "version": "4.1.128.eafc08c8",
+  "parent": null,
+  "parent_project": null,
+  "save": {
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "action": "place",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/LuxTop.epcb2": "445aaadd9ef503fd19cb87c39ca1c317b5fe863da4f2aba689f61aeebce813f8",
+      "project.eprj3": "b9bbfed9da863b93fb29e17792df082254a5c9b122be16951826a202f88ca280",
+      "sch/LightMeter/LightMeter.ecfg": "e4d586c9d3f3a594c46b57ae65774f363b4c9f3a5eea1931bdc3c164bdc02a88",
+      "sch/LightMeter/Sensor.esch2": "f5f51322c5df32008e8457c1ec3d060f68474f7e64a9df7ace2031e3a90b2aef"
+    },
+    "input_project": {
+      "pcb/LuxTop.epcb2": "d864e727dfc838a3b167084e50019121c6c4b3dcf91ae387be7aa79f0543d19a",
+      "project.eprj3": "6b0d3b7006c149b389fdc5ba72098c49a2d1e4165da1237d2791cc0c53b9c0d1",
+      "sch/LightMeter/LightMeter.ecfg": "e4d586c9d3f3a594c46b57ae65774f363b4c9f3a5eea1931bdc3c164bdc02a88",
+      "sch/LightMeter/Sensor.esch2": "f5f51322c5df32008e8457c1ec3d060f68474f7e64a9df7ace2031e3a90b2aef"
+    },
+    "utc": "2026-12-29T04:14:00.457786+00:00",
+    "closed": true,
+    "schSaved": null,
+    "pcbSaved": true,
+    "imported": null,
+    "operation": "evidence/save.js",
+    "args": "evidence/save-args.json"
+  },
+  "reopen": {
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "action": "capture",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/LuxTop.epcb2": "445aaadd9ef503fd19cb87c39ca1c317b5fe863da4f2aba689f61aeebce813f8",
+      "project.eprj3": "b9bbfed9da863b93fb29e17792df082254a5c9b122be16951826a202f88ca280",
+      "sch/LightMeter/LightMeter.ecfg": "e4d586c9d3f3a594c46b57ae65774f363b4c9f3a5eea1931bdc3c164bdc02a88",
+      "sch/LightMeter/Sensor.esch2": "f5f51322c5df32008e8457c1ec3d060f68474f7e64a9df7ace2031e3a90b2aef"
+    },
+    "input_project": {
+      "pcb/LuxTop.epcb2": "445aaadd9ef503fd19cb87c39ca1c317b5fe863da4f2aba689f61aeebce813f8",
+      "project.eprj3": "b9bbfed9da863b93fb29e17792df082254a5c9b122be16951826a202f88ca280",
+      "sch/LightMeter/LightMeter.ecfg": "e4d586c9d3f3a594c46b57ae65774f363b4c9f3a5eea1931bdc3c164bdc02a88",
+      "sch/LightMeter/Sensor.esch2": "f5f51322c5df32008e8457c1ec3d060f68474f7e64a9df7ace2031e3a90b2aef"
+    },
+    "utc": "2026-12-29T04:14:17.208574+00:00",
+    "closed": true,
+    "schSaved": null,
+    "pcbSaved": null,
+    "imported": null,
+    "operation": "evidence/reopen.js",
+    "args": "evidence/reopen-args.json"
+  },
+  "files": {
+    "JLCEDA.net": "097416141a4f73bc8f2cf4910f86e812d6f850ca78204952a2615e4bfb4a717c",
+    "Protel2.net": "e32c2f885b9644a957cfe4992dd075688e9cdd6ae0d45f850af039a1e1eb3015",
+    "bom.csv": "c890207af012a3799b36a6c0c68596d8a6d7f402dcb9c6803569c87bf12c7512",
+    "default.csv": "639ddd43d4111d3743d1a4530ee01e103d085ed2b37c39c80abd7c36bcec369f",
+    "evidence/reopen-args.json": "4ba8b94b4973713cb859c9f63ce30fbbad0ac94d9566834c81919629548339bb",
+    "evidence/reopen.js": "4251fde6fe8e75aade6373fc634f8112e9bd902c7088ed9908204b71cbc0b972",
+    "evidence/save-args.json": "069f48cc7c3d5429bc214611081a36852500f6bd073eeee5bfb8512481e45fe4",
+    "evidence/save.js": "43bb92a897011265e3dab02a88c9dc563c7a5d9de8809f135f9eb20b9b7db2d4",
+    "evidence/save.json": "8ba95d40ad540fa39df9b87eaf644b539240918f61c9405cf3263d0f002b5aed",
+    "gerber.zip": "182565325ea21659e29b67529cdf4210c2609a9d9bd301243e413c72b7027646",
+    "mil.csv": "4f18f45132cfbec72e2415cfe06a619246a54de00f937df388cd340890528680",
+    "plan.json": "966e4cf2bdba2374040a9b5fe66d54f97bce95b08352bf33212f05c26f8d5d83",
+    "pnp.csv": "b5a6e4d8a732d9db0bb42d96f7a1fedaefd0e296700e64cc0e5066035aabe296",
+    "project/pcb/LuxTop.epcb2": "445aaadd9ef503fd19cb87c39ca1c317b5fe863da4f2aba689f61aeebce813f8",
+    "project/project.eprj3": "b9bbfed9da863b93fb29e17792df082254a5c9b122be16951826a202f88ca280",
+    "project/sch/LightMeter/LightMeter.ecfg": "e4d586c9d3f3a594c46b57ae65774f363b4c9f3a5eea1931bdc3c164bdc02a88",
+    "project/sch/LightMeter/Sensor.esch2": "f5f51322c5df32008e8457c1ec3d060f68474f7e64a9df7ace2031e3a90b2aef",
+    "readback.json": "844c49ec6a0422c3eb9adc4298b016c9d9bed6da681a56f62cc2621e2d13173d"
+  },
+  "release": false
+}

@@ -1,0 +1,20 @@
+{
+  "project": "project/project.eprj3",
+  "pcb": "be775166c320b369",
+  "title": "LuxTop",
+  "revision": "LUX-1",
+  "action": "capture",
+  "variant": "A",
+  "fitted": true,
+  "sch": "3c4089a61c434ce8",
+  "page": "ee59e31eacc7a76a",
+  "board": "7201a28bbcdf99c4",
+  "schematicIds": {
+    "C1": "ffb5e9b9d24ac2da",
+    "J1": "d34e28d77f1b7e17",
+    "R1": "9d14cfbac0bdfbb4",
+    "R2": "c56274065d887cb5",
+    "U1": "4303358de90fb480"
+  },
+  "hostPullups": null
+}
