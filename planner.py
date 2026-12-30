@@ -8,6 +8,14 @@ from math import prod
 from cost import _fields, _group_parts, _label, _mapping, _measure, _number, _tier, _total
 
 
+class ShippingChannelError(ValueError):
+    """只输出固定修复指引，不回显用户输入的渠道。"""
+
+    def __init__(self):
+        super().__init__("运费表含未列出的渠道。shipping_fen 只填现有 offers 中的店名 store。"
+                         "全部报价为空时先用 {}，导入后再据实补运费，未知保留 null。")
+
+
 def _day(value, name):
     try:
         if date.fromisoformat(_label(value, name)).isoformat() == value:
@@ -149,7 +157,7 @@ def _validate(data):
     _distinct(lots, "库存批号")
     _distinct(stores, "店名")
     if shops.keys() - stores:
-        raise ValueError("运费表含未列出的渠道")
+        raise ShippingChannelError()
     return groups
 
 
@@ -413,6 +421,8 @@ def evaluate(data: dict) -> dict:
     for key, label in (("unit_fen", "单套限额"), ("first_fen", "首次支出限额")):
         if caps.get(key) is None:
             best["待核"].append(f"{label}未设，仅比较")
+            notes.append(f"缺少 limits.{key}（{label}，单位为分）。两项限额须分别核对，"
+                         "即使另一项通过，费用仍受阻。请核实预算，未知时保留未设。")
     blockers = interface + hard + best["待核"] + best["超限"]
     report = {
         "费用状态": "未通过" if blockers else "通过", "阻塞": blockers, "版本": data["revision"],

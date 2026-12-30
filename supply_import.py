@@ -322,9 +322,11 @@ def _draft(quotes):
 
 
 def _verify(plan):
-    from planner import evaluate
+    from planner import ShippingChannelError, evaluate
     try:
         return evaluate(plan)
+    except ShippingChannelError:
+        raise
     except (ValueError, KeyError, IndexError, TypeError, ArithmeticError, RecursionError):
         raise ValueError("计划未通过 plan-v2 输入检查，请单独运行 plan 核对格式、渠道及组合数") from None
 

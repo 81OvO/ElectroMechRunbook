@@ -1,20 +1,16 @@
 # ElectroMechRunbook · PCB 选料、改版与制造复核
 
-#嘉立创EDA AI生态热身赛 · AI Agent 赛道 · v0.4.0 预发行版
+#嘉立创EDA AI生态热身赛 · AI Agent 赛道 · v0.5.0 预发行版
+
+第一次使用可先跑[中文离线演练](docs/QUICKSTART.md)，从选料和整包费用到改版、禁印和 HTML 报告。
 
 **四层板撤了两件，为什么还要拒收？** [双机位触发转换板](docs/TRIGGER.md)保留了两份实装清单相同、顶膏相差四窗的样本。先看[三态同尺度图](docs/trigger-a.svg)，再按[演示](docs/DEMO.md)核 J4 移位、两路交叉的参考地和暗室禁印。旧治具停用，原始贴装坐标含裸触点，不能直接送机。
 
-本版的原创四层板从 AP 首板改到 AM，J4 右移 3 mm。暗室版 AD 再撤下 R5 和 HL1，顶膏窗从 38 减到 34。反例 AU 也只装 14 件，却仍有 38 窗。检查会拦截多出的 4 窗。制造工艺、真实核价与首件均未放行。
+公开可运行基线为 v0.5.0。本版提供国内立创官方 MCP 只读查询、替代料检索和小批价试算的离线适配，保留早期样例和命令入口。
 
-先读下方“第一次运行”，用 `doctor --no-eda` 自检。安装[几何依赖](requirements-geometry.txt)后，在包根选一个尚不存在的输出目录运行以下命令。
+**验证范围**　v0.5.0 仅通过离线合成验证。国内立创官方 MCP 的小批价试算导出和替代料查询两项实连均退出 2，均未通过。在线核价、实际库存和交期仍未核实，制造和首件均未放行。
 
-```sh
-python -B -X utf8 trigger_demo.py trigger-run
-```
-
-打开 `trigger-run/AD.html` 和 `trigger-run/AU.html` 对照。演示退出 0 表示重现了预期拦截，四份报告仍保留费用缺口。也可用 [`report` 汇总已有结果](docs/report.md)，或按[国内供货示例](docs/supply.md)离线筛选候选、导入模拟报价并试算支出。离线核算不能确认可订或到货。
-
-[开发进度](docs/progress/README.md)记录各版本的公开范围。早期样例仍可运行，各案例独立使用各自的计划、回执和原件。
+以下各案例独立使用各自的计划、回执和原件。
 
 **给工作台做一块记住光线的小板。要是第二路先不贴，哪些盘还要留铜，哪些窗必须从钢网上撤掉？**
 
@@ -26,7 +22,7 @@ python -B -X utf8 trigger_demo.py trigger-run
 |---|---|
 | [自然语言入口](skills/electromech-runbook/SKILL.md) · [补光灯工作单](docs/WORKLIGHT.md) | 先分清已知条件、会改变选择的缺口、只允许验证的内容和改动范围。按同一次保存及重开记录核对 |
 | [三版同尺度图](examples/worklight/cam/worklight.svg) · [制造复算](examples/worklight/cam/README.md) · [费用与治具](examples/worklight/costfit/README.md) | 核对触点位移、两类错窗和实导阻焊偏差。按撤装前后的实装位号核算，区分原型情景与真实核价 |
-| [国内立创商城 · 离线核价与逐料询价](docs/supply.md) | 选料时用 `supply suggest` 找候选，按 `cn_url` 单页核价，无需整表。零 Key 离线用 `supply import` 导入国内快照、`plan` 算整批费用。国内 `supply live` 默认停在本机，只有本人显式选择 `--authorize` 并在官方页面授权后才逐个 C 编号查详情。库存状态不能代替件数。国际站须另选 `--market international`，不自动切换，不混入国内核价 |
+| [国内立创商城 · 从选料到小批核价](docs/supply.md) | 默认离线。先用 `supply suggest` 筛候选，再用 `supply import` 和 `plan` 复算国内快照。本人授权后，`supply live` 一次可查 1 至 10 个指定 C 编号的详情，可选发货时效。`supply alternatives` 只提供替代线索。仅国内 `--authorize --quote` 同时启用才按购买倍数试算原价和折扣价，可用 `--export` 写新 JSON 或 CSV。库存状态不等于件数，试算不证明可订或受理。国际站须另选 `--market international`，不自动切换 |
 | [小批备料](docs/plan.md) · [良率与返工](docs/delivery.md) | 区分单套净用、首次整批支出、合格件期望和交足概率。实收另看逐件证据 |
 | [原生层号](docs/layers.md) · [混合装配缩样](docs/geometry-extension.md) | 定位记录头与正文冲突，分清镀槽、定位孔、裸测盘、补焊和禁印实例 |
 | [四层例](docs/native.md) · [单孔分流](docs/current.md) | 先查逐层实铜和供回，再按给定工况看删去一个孔后哪一支超限 |

@@ -69,7 +69,9 @@ def _entry(number):
 def _check_errors(obj):
     if not isinstance(obj, dict):
         raise ValueError(_INVALID)
-    if ("success" in obj and _flag(obj["success"]) not in (True, "yes", "true", "1", "Y")
+    if (obj.get("ok", True) is not True
+            or ("code" in obj and obj["code"] not in (200, "200", 0, "0"))
+            or "success" in obj and _flag(obj["success"]) not in (True, "yes", "true", "1", "Y")
             or obj.get("isError", False) is not False
             or obj.get("error") not in (None, False, "")
             or obj.get("errors") not in (None, [])
@@ -218,14 +220,34 @@ def normalize(payload, number, qty, queried_at):
     """只接受指定商品的单条 CallToolResult，拒绝外层响应和工具错误。"""
     day = _request(number, qty, queried_at)
     result = _result(payload)
+    return project(result, number, qty, queried_at, day)
+
+
+def _brand(value):
+    if (isinstance(value, str) and value == value.strip()
+            and re.fullmatch(r"[A-Za-z0-9一-鿿][A-Za-z0-9一-鿿 ()（）&+.,®·_-]{0,95}", value)
+            and ".." not in value):
+        return value
+    return None
+
+
+def _url(value):
+    if isinstance(value, str) and re.fullmatch(r"https://item\.szlcsc\.com/[0-9]+\.html", value):
+        return value
+    return None
+
+
+def project(result, number, qty, queried_at, day):
+    _check_errors(result)
     item = result["productRecord"]
+    _check_errors(item)
     if item.get("productCode") != number:
         raise ValueError("国内商品编号不完全一致，拒绝采用详情。")
     stock = result.get("stockStatus")
-    if stock not in ("充足", "有货"):
+    if stock not in ("充足", "有货", "无货"):
         stock = None
     facts = {name: _quantity(item.get(name)) for name in (
-        "theRatio", "minBuyNumber", "minOrderQuantity", "productMinEncapsulationNumber")}
+        "theRatio", "convesionRatio", "minBuyNumber", "minOrderQuantity", "productMinEncapsulationNumber")}
     unit = item.get("productUnit")
     packing = item.get("productMinEncapsulationUnit")
     visible = _flag(item.get("isShowPrice"))
@@ -235,7 +257,7 @@ def normalize(payload, number, qty, queried_at):
     package = _identifier(item.get("encapsulationModel"))
     warnings = [
         "库存状态不代表可售件数，未确认交期、可订或到货。",
-        "数量字段按原名分列。未证起购与销售倍数口径，不能按比例或整盘量推算应购件数。",
+        "数量字段按原名分列。只读详情不试算，整盘量不能替代购买倍数。",
         "未证币种、计价单位及含税口径，价档仅供核对，不计算整批金额或更新计划。",
         "请用正常浏览器打开 cn_url，按 cn_query 核对国内官方单页的编号、型号、封装、现货、"
         "起订、购买数量和各档最新价格，分列原价、折扣价、运费、渠道与核价时间。禁止程序抓取，"
@@ -251,10 +273,19 @@ def normalize(payload, number, qty, queried_at):
         warnings.append("所需数量低于首档起点，不能套用高量报价，请另核小量价格。")
     else:
         warnings.append("实际应购量待核，未选定适用价格。")
+    hot = result.get("isHot")
+    sales = result.get("recentlySalesCount")
+    label = item.get("smtLabel")
+    url = _url(result.get("productUrl"))
     return dict(
+        brand=_brand(item.get("productGradePlateName")),
+        smtLabel=label if label in ("SMT基础库", "SMT扩展库", "SMT优选库") else None,
+        recentlySalesCount=_count(sales, 0) if sales is not None else None,
+        isHot=hot if type(hot) is bool else None,
+        deliveryDate=None, channelType=None, productUrl=url,
         source_status="live", market="domestic", store="立创商城", lcsc=number,
         queried_at=queried_at, quoted_on=day, requested=qty,
-        mpn=model, package=package, cn_url=_entry(number), cn_query=number,
+        mpn=model, package=package, cn_url=url or _entry(number), cn_query=number,
         stock_status=stock, available=None, currency=None, moq=None, pack=None, buy_qty=None,
         shortfall=None, unit_price=None, subtotal=None, tiers=tiers, warnings=warnings,
         productUnit=unit if unit == "个" else None,

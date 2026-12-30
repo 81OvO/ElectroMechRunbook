@@ -20,14 +20,17 @@ _BAD = "LCSC 响应无效，请核对接口版本或改用 supply import 导入�
 
 
 def add_parser(commands):
-    parser = commands.add_parser("live", allow_abbrev=False, help="单料核价，默认国内立创商城",
+    parser = commands.add_parser("live", allow_abbrev=False, help="供货核对，默认国内立创商城",
                                  description="国内默认离线。仅显式选择国际站才读取 LCSC_API_KEY 和 LCSC_API_SECRET。")
     parser.add_argument("--authorize", action="count", default=0,
-                        help="仅国内，在 Windows 本机打开浏览器由本人授权一次单料查询，约 10 分钟内完成，可 Ctrl+C 取消")
+                        help="仅国内，在 Windows 本机打开浏览器由本人授权本次查询，约 10 分钟内完成，可 Ctrl+C 取消")
     parser.add_argument("--market", action="append", choices=("domestic", "international"),
                         help="默认 domestic，international 仅供独立查询海外 LCSC，不作国内核价")
-    parser.add_argument("--lcsc", action="append", required=True, help="精确编号，C 加数字，保留前导零")
-    parser.add_argument("--qty", action="append", help="所需件数，默认为 1")
+    parser.add_argument("--lcsc", action="append", required=True, help="国内可重复 1–10 个精确 C 号，保留前导零")
+    parser.add_argument("--qty", action="append", help="每料所需件数，默认为 1")
+    parser.add_argument("--delivery", action="count", default=0, help="国内授权后另核同号发货信息")
+    parser.add_argument("--quote", action="count", default=0, help="国内授权后另行发起指定量试算，未下单")
+    parser.add_argument("--export", action="append", help="仅试算，可写入新的国内 .json 或 .csv 快照")
 
 
 def _target(number):
@@ -160,8 +163,14 @@ def _prices(rows, buy):
 
 
 def run(args):
-    if len(args.lcsc) != 1 or not re.fullmatch(r"C[0-9]{1,32}", args.lcsc[0]):
-        raise ValueError("--lcsc 仅接受一个大写 C 加 1 至 32 位数字的完整编号")
+    from supply_mcp import validate_codes, export_target, export_rows
+    validate_codes(args.lcsc)
+    if args.quote > 1 or args.delivery > 1 or len(args.export or []) > 1:
+        raise ValueError("请勿重复指定试算、时效或导出")
+    if args.export and not args.quote:
+        raise ValueError("--export 须配合 --quote")
+    if (args.quote or args.delivery or len(args.lcsc) > 1) and not args.authorize:
+        raise ValueError("批量、时效与试算仅限国内 --authorize，未联网")
     number = args.lcsc[0]
     qty = args.qty or ["1"]
     if len(qty) != 1 or not re.fullmatch(r"[1-9][0-9]{0,9}", qty[0]) or int(qty[0]) > _MAX:
@@ -171,7 +180,13 @@ def run(args):
     if args.market is None or args.market == ["domestic"]:
         if args.authorize:
             from supply_oauth import lookup
-            return lookup(number, int(qty[0]))
+            if len(args.lcsc) == 1 and not args.quote and not args.delivery:
+                return lookup(number, int(qty[0]))
+            target = export_target(args.export[0]) if args.export else None
+            result = lookup(args.lcsc, int(qty[0]), delivery=bool(args.delivery), quote=bool(args.quote))
+            if target:
+                export_rows(target, result)
+            return result
         raise ValueError("国内立创商城默认离线，未联网、未查价。"
                          "请本人按 https://www.szlcsc.com/lc_agent.html 核对官方 Agent 服务并用 --authorize 授权，"
                          "或用 supply import 导入国内核价快照。不会自动转至国际站。")

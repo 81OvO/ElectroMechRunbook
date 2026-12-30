@@ -1,4 +1,10 @@
-# 0.4.0 目标、证据与未覆盖项
+# 0.5.0 目标、证据与未覆盖项
+
+## 国内供货离线复验
+
+在工具根运行 `python -B -S -m unittest discover -s tests -p "test_supply*.py"`。合成响应覆盖详情、试算、替代料与快照衔接，详见[供货说明](supply.md)。实际价格、订单受理、交期和到货仍须另核。
+
+## 既有工程证据
 
 [运行入口](../README.md) · [补光灯工作单](WORKLIGHT.md) · [Agent Skill](../skills/electromech-runbook/SKILL.md) · [照度板选择](DECISIONS.md) · [照度板与四层工程](native.md)
 

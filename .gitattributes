@@ -2,15 +2,16 @@
 *.epcb2 -text !eol
 examples/** -text !eol
 *.zip -text !eol
-
-# Preserve original bytes in the release archive.
+/docs/QUICKSTART.md -text !eol
 /docs/TRIGGER.md -text !eol
 /docs/trigger-a.svg -text !eol
 /emrgeo/trigger.py -text !eol
-/supply_detail.py -text !eol
+/supply_alternatives.py -text !eol
 /supply_import.py -text !eol
 /tests/test_intake_board.py -text !eol
+/tests/test_offline_hints.py -text !eol
 /tests/test_supply_detail.py -text !eol
 /tests/test_supply_import.py -text !eol
+/tests/test_supply_mcp.py -text !eol
 /tests/test_trigger.py -text !eol
 /tests/test_trigger_cam.py -text !eol

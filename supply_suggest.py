@@ -259,6 +259,14 @@ def run(args):
              "只接收经确认的国内人民币表，未标市场按国内处理。"
              "报价由输入声明，不证明可订或到货。单行试算未含运费，请另用 plan 核算。"
              if market == "domestic" else "仅供国际装配库参考，不能推断国内库别或供货。")
+    if not hits:
+        if args.lcsc is not None:
+            retry = "请核对精确 C 编号及前导零，或改用 --query 查型号。"
+        elif args.group is not None:
+            retry = "请用 --query 查关键词，再从结果复制完整 group 名。"
+        else:
+            retry = "多个关键词须全部命中，请减少关键词或换用通用名，例如 --query LED。"
+        scope = "本地目录无匹配，不能据此判断市场缺货。" + retry + scope
     return {
         "market": market,
         "scope": scope + "限本地高频目录。关键词仅作检索，同组非直接替换，须复核脚位、额定值、保护与工艺。",

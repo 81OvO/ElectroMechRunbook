@@ -1,6 +1,7 @@
-"""国内单件查价。授权只在本次调用中有效，不缓存或自动扩权。"""
+"""国内供货查询。授权只在本次调用中有效，不缓存或自动扩权。"""
 
 import base64
+import supply_mcp as mcp
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -25,7 +26,6 @@ _ISSUER = "https://" + _AUTH
 _RESOURCE = "https://" + _AGENT + "/mcp"
 _SCOPE = "mcp:invoke"
 _VERSION = "2025-11-25"
-_TOOL = "get_component_detail"
 _DISCOVERY = "/.well-known/oauth-authorization-server"
 _MAX_BYTES = 2_000_000
 _WAIT = 600
@@ -54,19 +54,32 @@ def _reject(_):
     raise _Invalid()
 
 
-def _decode(raw):
-    data = json.loads(raw.decode("utf-8"), parse_float=Decimal, parse_constant=_reject,
-                      object_pairs_hook=_unique)
+def _decode(raw, quote=False):
+    try:
+        data = json.loads(raw.decode("utf-8"), parse_float=Decimal, parse_constant=_reject,
+                          object_pairs_hook=_unique)
+    except (ValueError, RecursionError, ArithmeticError):
+        data = None
     _check(isinstance(data, dict))
+    if quote:
+        # 试算在传输解析层投影。错误、附加字段及 URL 不随响应返回。
+        if "id" not in data:
+            _check(data.get("jsonrpc") == "2.0" and "method" in data)
+            return {"jsonrpc": "2.0", "method": "progress"}
+        _check(data.get("jsonrpc") == "2.0" and type(data["id"]) is int)
+        _check("error" not in data and "method" not in data and "result" in data)
+        projected = mcp.parse_quote(data["result"])
+        mcp.safe_projection(projected, data)
+        return {"jsonrpc": "2.0", "id": data["id"], "result": projected}
     return data
 
 
-def _receive(response, request_id):
+def _receive(response, request_id, quote=False):
     kind = response.headers.get_content_type()
     if kind == "application/json":
         raw = response.read(_MAX_BYTES + 1)
         _check(len(raw) <= _MAX_BYTES and response.length in (None, 0))
-        return _decode(raw)
+        return _decode(raw, quote)
     _check(request_id is not None and kind == "text/event-stream")
     remaining, parts = _MAX_BYTES, []
     deadline = time.monotonic() + 25
@@ -79,7 +92,7 @@ def _receive(response, request_id):
             parts.append(line[5:].lstrip(b" "))
         elif not line and parts:
             if any(parts):
-                data = _decode(b"\n".join(parts))
+                data = _decode(b"\n".join(parts), quote)
                 # 忽略无 id 的进度通知，绝不执行服务器发来的请求。
                 if "id" in data:
                     return data
@@ -117,10 +130,13 @@ def _exchange(path, payload=None, *, headers=None):
                 _check(200 <= response.status < 300)
                 return None, None
             _check(response.status == 200 or (path == "/oauth/register" and response.status == 201))
-            obj = _receive(response, payload.get("id") if agent else None)
+            quote = agent and payload.get("method") == "tools/call" and payload["params"]["name"] == mcp.QUOTE
+            obj = _receive(response, payload.get("id") if agent else None, quote)
             sid = response.getheader("Mcp-Session-Id") if agent else None
             if sid is not None:
                 _check(re.fullmatch(r"[!-~]{1,1024}", sid))
+                if quote:
+                    _check(sid == headers.get("Mcp-Session-Id"))
             return obj, sid
     finally:
         conn.close()
@@ -274,7 +290,7 @@ def _authorize():
     with _Loopback(("127.0.0.1", 0), _Return) as gate:
         gate.host = "127.0.0.1:" + str(gate.server_address[1])
         redirect = "http://" + gate.host + "/callback"
-        registration = dict(client_name="EMR single component lookup", scope=_SCOPE,
+        registration = dict(client_name="EMR component lookup", scope=_SCOPE,
                             redirect_uris=[redirect], token_endpoint_auth_method="none",
                             grant_types=["authorization_code"], response_types=["code"])
         client, _ = _exchange("/oauth/register", registration)
@@ -299,7 +315,7 @@ def _authorize():
             yield response["access_token"]
 
 
-def _detail(access, number):
+def _query(access, codes, qty, delivery, quote, alternatives, limit):
     headers = {"Authorization": "Bearer " + access}
     seq = 0
 
@@ -319,21 +335,33 @@ def _detail(access, number):
                 _check(session == headers.get("Mcp-Session-Id"))
         _check(obj.get("jsonrpc") == "2.0" and type(obj.get("id")) is int and obj["id"] == seq)
         _check("method" not in obj and "error" not in obj and isinstance(obj.get("result"), dict))
-        return obj["result"]
+        result = obj["result"]
+        if method == "tools/call" and params["name"] == mcp.QUOTE and not isinstance(result, mcp.QuoteRows):
+            # 传输替身也必须经相同的安全投影。
+            result = mcp.parse_quote(result)
+            mcp.safe_projection(result, obj)
+        return result
 
     info = request("initialize", dict(protocolVersion=_VERSION, capabilities={},
-                                      clientInfo={"name": "EMR", "version": "0.4.0"}))
-    _check(info.get("protocolVersion") == _VERSION)
-    headers["MCP-Protocol-Version"] = _VERSION
+                                      clientInfo={"name": "EMR", "version": "0.5.0"}))
+    _check(info.get("protocolVersion") in ("2025-06-18", _VERSION))
+    headers["MCP-Protocol-Version"] = info["protocolVersion"]
     request("notifications/initialized", {})
-    params, cursors, selected = {}, set(), None
+    details = mcp.DETAIL if len(codes) == 1 else mcp.BATCH
+    needed = {mcp.ALTS if alternatives else details}
+    if delivery:
+        needed.add(mcp.MATCH)
+    if quote:
+        needed.add(mcp.QUOTE)
+    params, cursors, selected = {}, set(), set()
     for _ in range(5):
         page = request("tools/list", params)
         _check(isinstance(page.get("tools"), list))
         for spec in page["tools"]:
-            if spec.get("name") == _TOOL:
-                _check(selected is None)
-                selected = spec
+            if spec.get("name") in needed:
+                _check(spec["name"] not in selected)
+                mcp.check_tool(spec, limit)
+                selected.add(spec["name"])
         cursor = page.get("nextCursor")
         if cursor is None or cursor == "":
             break
@@ -342,31 +370,68 @@ def _detail(access, number):
         params = {"cursor": cursor}
     else:
         raise _Invalid()
-    _check(selected is not None)
-    hints = selected["annotations"]
-    _check(hints.get("readOnlyHint") is True and hints.get("destructiveHint", False) is False)
-    schema = selected["inputSchema"]
-    _check(schema.get("type") == "object" and schema.get("required") == ["product_code"])
-    _check(schema["properties"]["product_code"].get("type") == "string")
-    payload = request("tools/call", {"name": _TOOL, "arguments": {"product_code": number}})
-    _check(payload.get("isError", False) is False)
-    return payload, headers.get("Mcp-Session-Id")
+    _check(selected == needed)
+
+    def call(name, arguments):
+        _check(name in selected)
+        selected.remove(name)
+        payload = request("tools/call", {"name": name, "arguments": arguments})
+        if name != mcp.QUOTE:
+            _check(payload.get("isError", False) is False)
+        return payload
+
+    def now():
+        return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    sid = headers.get("Mcp-Session-Id")
+    if alternatives:
+        args = {"product_code": codes[0]}
+        if limit is not None:
+            args["limit"] = limit
+        payload = call(mcp.ALTS, args)
+        report = mcp.alternatives(payload, codes[0], now())
+        mcp.safe_projection(report, payload)
+        return report, sid
+
+    if details == mcp.DETAIL:
+        from supply_detail import normalize
+        payload = call(details, {"product_code": codes[0]})
+        rows = [normalize(payload, codes[0], qty, now())]
+    else:
+        payload = call(details, {"product_codes": codes})
+        rows = mcp.batch(payload, codes, qty, now())
+    mcp.safe_projection(rows, payload)
+    for row, code in zip(rows, codes, strict=True):
+        mcp.check(row.get("market") == "domestic" and row.get("lcsc") == code
+                  and row.get("source_status") == "live", "国内编号或来源不匹配")
+    if delivery:
+        payload = call(mcp.MATCH, {"querys": codes})
+        mcp.delivery(payload, rows)
+        mcp.safe_projection(rows, payload)
+    if quote:
+        with mcp.protect_rows(rows):
+            prices = call(mcp.QUOTE, mcp.spot(rows))
+        mcp.apply_quote(prices, rows)
+        stamp = now()
+        for row in rows:
+            row.update(queried_at=stamp, quoted_on=stamp[:10])
+    return (rows[0] if len(rows) == 1 else dict(market="domestic", source_status="live", items=rows)), sid
 
 
-def lookup(number, qty):
-    """只返回详情模块投影后的公开字段，任何外部错误均不复述原文。"""
-    if not isinstance(number, str) or not re.fullmatch("C[0-9]{1,32}", number) or type(qty) is not int or not 1 <= qty <= 2147483647:
-        raise ValueError("请核对国内单料编号和件数")
+def lookup(number, qty, *, delivery=False, quote=False, alternatives=False, limit=None):
+    """校验本次选择，仅返回投影结果。捕获外部错误后在异常处理器之外生成中文原因。"""
+    codes = [number] if type(number) is str else number
+    mcp.validate_codes(codes)
+    if (type(qty) is not int or not 1 <= qty <= 2147483647
+            or any(type(value) is not bool for value in (delivery, quote, alternatives))
+            or alternatives and (len(codes) != 1 or quote or delivery)
+            or limit is not None and (not alternatives or type(limit) is not int or not 1 <= limit <= 99)):
+        raise ValueError("请核对国内查询参数")
     if not hasattr(os, "startfile"):
         raise ValueError("本人交互授权仅支持 Windows 本机桌面，请用 supply import 导入国内快照")
     try:
-        from supply_detail import normalize
         with _authorize() as access:
-            payload, sid = _detail(access, number)
-            queried_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        result = normalize(payload, number, qty, queried_at)
-        _check(isinstance(result, dict) and result.get("market") == "domestic"
-               and result.get("lcsc") == number and result.get("source_status") == "live")
+            result, sid = _query(access, codes, qty, delivery, quote, alternatives, limit)
         rendered = json.dumps(result, ensure_ascii=False, allow_nan=False)
         _check(access not in rendered and (not sid or sid not in rendered))
         return result
@@ -376,6 +441,10 @@ def lookup(number, qty):
         reason = "国内授权或查询超时"
     except KeyboardInterrupt:
         reason = "已中止国内授权或查询"
+    except mcp.Rejected as exc:
+        reason = str(exc)
     except Exception:
-        reason = "国内授权、只读工具或商品详情校验失败"
+        reason = "国内授权、工具、商品编号或详情校验失败"
     raise ValueError(reason + "，未采用报价。可用 supply import 导入国内快照")
+
+

@@ -18,7 +18,7 @@ def _supply_parser(parser):
     from importlib import import_module
 
     commands = parser.add_subparsers(dest="supply_action", required=True)
-    for action in ("import", "suggest", "live"):
+    for action in ("import", "suggest", "live", "alternatives"):
         name = "supply_" + action
         if not Path(__file__).with_name(name + ".py").is_file():
             commands.add_parser(action, allow_abbrev=False, help="缺少模块 " + name)
@@ -30,7 +30,7 @@ def _supply_parser(parser):
 
 def _args(argv):
     parser = _Parser(description="先用 doctor --no-eda 自检，再分项检查。report 汇总已保存的 JSON。", allow_abbrev=False)
-    parser.add_argument("--version", action="version", version="%(prog)s 0.4.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.5.0")
     commands = parser.add_subparsers(dest="action", required=True)
     supply = commands.add_parser("supply", help="导入国内核价、筛选常用料或查询供货", allow_abbrev=False,
                                   description="默认国内，国际查询须显式选择。导入仅接收国内人民币核价。")
