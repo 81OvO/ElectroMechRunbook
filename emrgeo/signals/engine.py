@@ -55,6 +55,9 @@ def _run(ctx):
                                    message="缺少差分端点声明，无法区分无差分与漏项。")])
     if not isinstance(board["pairs"], list):
         raise ValueError("Expected a list of signal pairs")
+    if board.get("geometry_check", {}).get("trigger"):
+        from ..trigger import references
+        return references(ctx)
     if not board["pairs"]:
         return dict(status="pass", summary=dict(applicable=False, pairs=0, signal_legs=0),
                     applicability="not_applicable", scope="本设计声明无差分，差分与对应回流筛查不适用。",

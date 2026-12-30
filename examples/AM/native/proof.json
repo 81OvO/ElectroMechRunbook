@@ -1,0 +1,116 @@
+{
+  "schema": "native-v1",
+  "release": false,
+  "case": "AM",
+  "version": "4.1.128.eafc08c8",
+  "parent": "AP",
+  "parent_project": {
+    "pcb/Trigger.epcb2": "ce470f09e11bf39eb552c04136b71f08876a438df0a76470329012dbd91d7dba",
+    "project.eprj3": "d79feccf92af1c1184754542a5a35ed4abfa9895be706df99b03396e49cec743",
+    "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+    "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+  },
+  "save": {
+    "tag": "AM04-save",
+    "action": "save",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/Trigger.epcb2": "c7258e19bdc520e75e023520e3e4d87e73069ad87d2034174fe26ee8eb9ae12a",
+      "project.eprj3": "3961f25f669703ff89c2330c1df1985b462e7388f55647b8e4c9b757d2a2f6ba",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "input_project": {
+      "pcb/Trigger.epcb2": "ce470f09e11bf39eb552c04136b71f08876a438df0a76470329012dbd91d7dba",
+      "project.eprj3": "d79feccf92af1c1184754542a5a35ed4abfa9895be706df99b03396e49cec743",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "source_project": {
+      "pcb/Trigger.epcb2": "ce470f09e11bf39eb552c04136b71f08876a438df0a76470329012dbd91d7dba",
+      "project.eprj3": "d79feccf92af1c1184754542a5a35ed4abfa9895be706df99b03396e49cec743",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "utc": "2026-12-29T11:15:28.556198+00:00",
+    "closed": true,
+    "operation": "evidence/save.js",
+    "args": "evidence/save-args.json",
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "schSaved": true,
+    "pcbSaved": true,
+    "imported": null
+  },
+  "reopen": {
+    "tag": "AM04",
+    "action": "capture",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/Trigger.epcb2": "c7258e19bdc520e75e023520e3e4d87e73069ad87d2034174fe26ee8eb9ae12a",
+      "project.eprj3": "3961f25f669703ff89c2330c1df1985b462e7388f55647b8e4c9b757d2a2f6ba",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "input_project": {
+      "pcb/Trigger.epcb2": "c7258e19bdc520e75e023520e3e4d87e73069ad87d2034174fe26ee8eb9ae12a",
+      "project.eprj3": "3961f25f669703ff89c2330c1df1985b462e7388f55647b8e4c9b757d2a2f6ba",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "source_project": {
+      "pcb/Trigger.epcb2": "c7258e19bdc520e75e023520e3e4d87e73069ad87d2034174fe26ee8eb9ae12a",
+      "project.eprj3": "3961f25f669703ff89c2330c1df1985b462e7388f55647b8e4c9b757d2a2f6ba",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "utc": "2026-12-29T11:15:45.983456+00:00",
+    "closed": true,
+    "operation": "evidence/reopen.js",
+    "args": "evidence/reopen-args.json",
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "schSaved": null,
+    "pcbSaved": null,
+    "imported": null
+  },
+  "pre_save": [],
+  "files": {
+    "JLCEDA.net": "6d71b7f2ebfacafd9e569c70f78f61d7f09234403361b692b287d340ea188139",
+    "Protel2.net": "51c74132689d9b9ca26b880f2876a6027be1a945158846cbacb8ccc09442d791",
+    "bom.csv": "dd6fca181def95fc83a0eb97b3328f19f6e05e4edde9886a7e5d4e1d6da545b1",
+    "default.csv": "c147162a198c017718ab726b1bb64f931cb5ce2af91a5eb6fe25a027f89cfc1d",
+    "evidence/reopen-args.json": "b4a2d763cb04d94d7420770eb18b09a3e8bb48ceb24f1f5b56b22a0d1e7884ec",
+    "evidence/reopen.js": "cd65824db3f552ffa6836d377bb77627a4f3fcbba0b2cad390f747ca33423068",
+    "evidence/save-args.json": "487d4c9fafc20be5a6fcecc95107d245628e395f2ea85deb1a7ce5f200fa2aa1",
+    "evidence/save.js": "dbaf6ef4dad845f6c95341380df4276d85c9ea69c518da9432bc2bb3390537c4",
+    "evidence/save.json": "c60133102ff9c501f3b07d11c3cdf5fe23e4dbca429330dd24c610e225784a00",
+    "gerber.zip": "9edef2f0ac0f80261034f8f85197cf9d47a42d10eb820a4d6e03d57689f7a1ba",
+    "mil.csv": "cbb509d8946bd215c1266b0398c33a6bf564227aab1a638acc7b5d4c5e76a9c1",
+    "plan.json": "fd1fe4c87332e6e11d71bda8d344dfbf6e08a10fcd66051d08e1ab1c5f617cae",
+    "pnp.csv": "5791c5e4503178bb8edcac4fff59936a99d49d5df686eb7d745b87707a3d742a",
+    "project/pcb/Trigger.epcb2": "c7258e19bdc520e75e023520e3e4d87e73069ad87d2034174fe26ee8eb9ae12a",
+    "project/project.eprj3": "3961f25f669703ff89c2330c1df1985b462e7388f55647b8e4c9b757d2a2f6ba",
+    "project/sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+    "project/sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744",
+    "readback.json": "19cc9dc3b023c3839749ba49be2dcb67b904db3e44b57e4c7afab6a6bf2a0317"
+  }
+}

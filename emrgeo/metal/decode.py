@@ -107,7 +107,7 @@ def _bores(data, name, plated):
     for line in lines[2:split]:
         m = re.fullmatch(r"T(\d+)C(\d+\.\d+)", line)
         _check(m and m[1] not in tools and 0 < float(m[2]) < 1000, "bad drill tool " + line)
-        tools[m[1]] = float(m[2])
+        tools[m[1]] = m[2]
     _check(lines[split + 1:split + 3] == ["G05", "G90"], "expected absolute drill coordinates")
     tool = None
     for line in lines[split + 3:-1]:
@@ -120,7 +120,11 @@ def _bores(data, name, plated):
         a = [float(m[1]), float(m[2])]
         b = [float(m[3]), float(m[4])] if m[3] else list(a)
         _check(all(math.isfinite(x) and abs(x) < 10000 for x in a + b), "invalid drill location")
-        yield dict(a=a, b=b, xy=[(x + y) / 2 for x, y in zip(a, b)], d=tool, plated=plated)
+        row = dict(a=a, b=b, xy=[(x + y) / 2 for x, y in zip(a, b)], d=float(tool), plated=plated)
+        if not plated:
+            # Retain metric literals for strict comparisons at a nominal radial limit.
+            row["npth_source"] = (m[1], m[2], tool, m[3] is not None)
+        yield row
 
 
 def _slot_matches(pad, bore):
@@ -688,6 +692,10 @@ def parse(archive, board):
         drills = _drills(z, board, pads + board.get("locators", []))
         via_table = "Drill_PTH_Through_Via.DRL" in z.namelist()
         for ext, (layer, label) in sorted(layers.items(), key=lambda x: x[1][0]):
+            if layer in (2, 3) and board.get("geometry_check", {}).get("trigger"):
+                from ..trigger import plane_operations
+                ops.extend(plane_operations(z.read(copper[ext]).decode("utf-8-sig"), label, layer, board))
+                continue
             ops.extend(_layer(z.read(copper[ext]).decode("utf-8-sig"), label, layer,
                               worklight=board.get("geometry_check", {}).get("worklight", False)))
     tracks = [r for r in ops if r["dark"] and r["kind"] == "track"]

@@ -342,7 +342,8 @@ def _copper(data, board):
 
 def bindings(files, rb, board, issue, *, approval=None):
     """Retain independent findings so one failed table cannot hide the other checks."""
-    if board["geometry_check"].get("worklight"):
+    trigger = board["geometry_check"].get("trigger")
+    if trigger or board["geometry_check"].get("worklight"):
         # The intake has already performed the independent standard-library review
         # using exactly these bytes. Never infer a pass from its mere presence.
         require(isinstance(approval, dict), "缺少同版独立对账结果")
@@ -362,7 +363,8 @@ def bindings(files, rb, board, issue, *, approval=None):
         return dict(geometry_check=board["geometry_check"], placement=dict(
             raw=sorted(approval.get("坐标", {})), fitted=sorted(approval.get("实装", {})),
             dnp=sorted(k for k, c in by_ref.items() if c["assembly"] == "dnp"),
-            contacts=["J2"], hand=hand, machine=placed,
+            contacts=sorted(k for k, c in by_ref.items() if c["assembly"] == "non_bom_feature")
+            if trigger else ["J2"], hand=hand, machine=placed,
             machine_verified=placed == machine and approval.get("对账判定") == "通过"))
     components = index(board["components"], "ref")
     parts = index(rb["after"], "ref")

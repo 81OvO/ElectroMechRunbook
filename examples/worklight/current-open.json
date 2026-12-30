@@ -1,0 +1,78 @@
+{
+  "schema": "current-v1",
+  "board": "WorklightA",
+  "revision": "WM",
+  "proof_sha256": "2f59136ce441065f8cea33cd6bba0f5fbdb04fca76c1390ba405dfc915a47cb7",
+  "archive_sha256": "a72d47f9105dab244aeef1ea2fbad583e2c251922624d1d7fd0de4c6130e47e9",
+  "units": {
+    "length": "mm",
+    "current": "mA",
+    "voltage": "uV",
+    "resistance": "uohm",
+    "temperature": "degC"
+  },
+  "loop": "WM_USB_PORTS",
+  "supply": {
+    "net": "VBUS",
+    "pads": [
+      "J1.A4+B9",
+      "F1.1"
+    ]
+  },
+  "return": {
+    "net": "GND",
+    "pads": [
+      "D1.A",
+      "J1.A1+B12"
+    ]
+  },
+  "bundle": {
+    "path": "return",
+    "at": "D1.A",
+    "bus_layers": [
+      2
+    ],
+    "assume_equipotential": true,
+    "vias": [
+      {
+        "id": "v3",
+        "xy_mm": [
+          21.15,
+          1.85
+        ],
+        "span": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "v4",
+        "xy_mm": [
+          24.65,
+          1.85
+        ],
+        "span": [
+          1,
+          2
+        ]
+      }
+    ],
+    "common_slot": "J1.SH1"
+  },
+  "temperature_degC": 40,
+  "resistance_source": "假设单侧接触，F1.1 与 D1.A 之间仅有假想负载。J1.SH1 镀槽包含于共用回阻，孔阻含独占引线。无实测。",
+  "limit_source": "虚拟算例阈值，未核实镀厚、温升、瞬态、实际负载或任何额定值。",
+  "load_mA": 100,
+  "budget_uV": 1000,
+  "common_uohm": {
+    "supply": 2000,
+    "return": 2000,
+    "contacts": 2000
+  },
+  "via_uohm": {
+    "v3": 2000,
+    "v4": 3000
+  },
+  "limit_each_mA": 80,
+  "drop_one": true
+}

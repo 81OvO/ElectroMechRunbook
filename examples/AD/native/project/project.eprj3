@@ -1,0 +1,65 @@
+{
+  "name": "project",
+  "content": "Trigger A - local prototype verification",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "profile": {
+    "boards": {
+      "ed0a11410b6daae0": {
+        "uuid": "ed0a11410b6daae0",
+        "title": "TriggerA",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "e97b60ef40b5f8a9": {
+        "uuid": "e97b60ef40b5f8a9",
+        "name": "TriggerA",
+        "board": "ed0a11410b6daae0",
+        "source": "",
+        "version": "1798542878299",
+        "updateTime": 1798542878299
+      }
+    },
+    "sheets": {
+      "f2a9dd144d9afb20": {
+        "uuid": "f2a9dd144d9afb20",
+        "title": "Control",
+        "schematic_uuid": "e97b60ef40b5f8a9",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798542450000",
+        "updateTime": 1798542450000
+      }
+    },
+    "pcbs": {
+      "7dcee00c5be57eff": {
+        "uuid": "7dcee00c5be57eff",
+        "title": "Trigger",
+        "board": "ed0a11410b6daae0",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798542963215",
+        "updateTime": 1798542963215
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

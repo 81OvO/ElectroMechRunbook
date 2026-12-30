@@ -635,6 +635,9 @@ def _adapt(plan, rb, spec, profile, pcb_bytes):
         from .wp_geometry import build
         _require(pcb_bytes is not None, "work-light geometry requires a native PCB")
         return build(plan, rb, spec, profile, *_pcb_records(pcb_bytes, rb))
+    if spec["revision"] in ("AP", "AM", "AD", "AU"):
+        from .trigger import build
+        return build(plan, rb, spec, profile, *_pcb_records(pcb_bytes, rb))
     _require(not rb.get("marks"), "unsupported marker primitives")
     pcb, library = _pcb_records(pcb_bytes, rb) if pcb_bytes is not None else (None, None)
     explicit = "geometry" in plan

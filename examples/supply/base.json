@@ -1,0 +1,73 @@
+{
+  "schema": "plan-v2",
+  "revision": "DEMO",
+  "as_of": "2026-04-16",
+  "source": "离线合成的算例，假设费用、料号和工况均非实测。",
+  "boards": 5,
+  "assemblies": 3,
+  "process": "自焊",
+  "max_lead_days": 7,
+  "bom": {
+    "R1": "0603WAF1002T5E",
+    "R2": "0603WAF1002T5E",
+    "R3": "0603WAF1002T5E"
+  },
+  "extras": {},
+  "pullups": {},
+  "requirements": {
+    "0603WAF1002T5E": {
+      "function": "合成阻性负载",
+      "pins": "1-2",
+      "footprint": "DEMO-2",
+      "protection": [],
+      "locked": true,
+      "alternatives": [],
+      "bounds": {}
+    }
+  },
+  "parts": {
+    "0603WAF1002T5E": {
+      "function": "合成阻性负载",
+      "pins": "1-2",
+      "footprint": "DEMO-2",
+      "protection": [],
+      "fault_ok": true,
+      "process": "自焊",
+      "ratings": {},
+      "spare": 0,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "立创商城",
+          "source": "演示旧价，核价失效",
+          "sku": "C25804",
+          "package": "合成散装",
+          "state": "orderable",
+          "quoted_on": "2026-04-01",
+          "valid_until": "2026-04-05",
+          "available": 100,
+          "lead_days": 1,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              12
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "shipping_fen": {
+    "立创商城": 600
+  },
+  "board_fen": 600,
+  "assembly_fen": 0,
+  "tooling_fen": 0,
+  "limits": {
+    "unit_fen": 150,
+    "first_fen": 1200
+  }
+}

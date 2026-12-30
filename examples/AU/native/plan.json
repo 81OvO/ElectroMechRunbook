@@ -1,0 +1,2343 @@
+{
+  "case": "AU",
+  "probe": false,
+  "sites": {
+    "U1": [
+      9.8,
+      24.95,
+      0
+    ],
+    "C1": [
+      9.5,
+      27.13,
+      180
+    ],
+    "R1": [
+      13.25,
+      24.0,
+      0
+    ],
+    "R3": [
+      5.8,
+      24.08,
+      270
+    ],
+    "J1": [
+      2.0,
+      24.95,
+      0
+    ],
+    "D1": [
+      3.7,
+      25.3,
+      90
+    ],
+    "J3": [
+      52,
+      24,
+      180
+    ],
+    "D3": [
+      50.3,
+      24.35,
+      90
+    ],
+    "U2": [
+      27.95,
+      40.8,
+      270
+    ],
+    "C2": [
+      30.13,
+      41.1,
+      90
+    ],
+    "R2": [
+      27.0,
+      37.35,
+      270
+    ],
+    "R4": [
+      27.08,
+      43.85,
+      180
+    ],
+    "J2": [
+      27.95,
+      46.15,
+      270
+    ],
+    "D2": [
+      28.3,
+      44.92,
+      0
+    ],
+    "J4": [
+      30,
+      2,
+      90
+    ],
+    "D4": [
+      30.35,
+      3.7,
+      0
+    ],
+    "J5": [
+      10,
+      45.5,
+      270
+    ],
+    "D5": [
+      10.35,
+      43.8,
+      0
+    ],
+    "C3": [
+      9.13,
+      41.9,
+      180
+    ],
+    "R5": [
+      13.87,
+      39.4,
+      0
+    ],
+    "HL1": [
+      17.87,
+      39.4,
+      0
+    ]
+  },
+  "pads": {
+    "U1.1": {
+      "net": "",
+      "terminal": "NC",
+      "center": [
+        8.5,
+        25.9
+      ],
+      "size": [
+        1.1,
+        0.6
+      ],
+      "shape": "rect"
+    },
+    "U1.2": {
+      "net": "IN1",
+      "terminal": "A",
+      "center": [
+        8.5,
+        24.95
+      ],
+      "size": [
+        1.1,
+        0.6
+      ],
+      "shape": "rect"
+    },
+    "U1.3": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        8.5,
+        24.0
+      ],
+      "size": [
+        1.1,
+        0.6
+      ],
+      "shape": "rect"
+    },
+    "U1.4": {
+      "net": "DRV1",
+      "terminal": "Y",
+      "center": [
+        11.1,
+        24.0
+      ],
+      "size": [
+        1.1,
+        0.6
+      ],
+      "shape": "rect"
+    },
+    "U1.5": {
+      "net": "V3P3",
+      "terminal": "VCC",
+      "center": [
+        11.1,
+        25.9
+      ],
+      "size": [
+        1.1,
+        0.6
+      ],
+      "shape": "rect"
+    },
+    "C1.1": {
+      "net": "V3P3",
+      "terminal": "V",
+      "center": [
+        10.37,
+        27.13
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    },
+    "C1.2": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        8.63,
+        27.13
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    },
+    "R1.1": {
+      "net": "DRV1",
+      "terminal": "Y",
+      "center": [
+        12.38,
+        24.0
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    },
+    "R1.2": {
+      "net": "OUT1",
+      "terminal": "T",
+      "center": [
+        14.12,
+        24.0
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    },
+    "R3.1": {
+      "net": "IN1",
+      "terminal": "A",
+      "center": [
+        5.8,
+        24.95
+      ],
+      "size": [
+        0.85,
+        0.8
+      ],
+      "shape": "rect"
+    },
+    "R3.2": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        5.8,
+        23.21
+      ],
+      "size": [
+        0.85,
+        0.8
+      ],
+      "shape": "rect"
+    },
+    "J1.1": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        2.0,
+        22.45
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "J1.2": {
+      "net": "IN1",
+      "terminal": "IN",
+      "center": [
+        2.0,
+        24.95
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "J1.3": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        2.0,
+        27.45
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "D1.1": {
+      "net": "IN1",
+      "terminal": "IO",
+      "center": [
+        3.7,
+        24.95
+      ],
+      "size": [
+        0.5,
+        0.3
+      ],
+      "shape": "rect"
+    },
+    "D1.2": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        3.7,
+        25.65
+      ],
+      "size": [
+        0.5,
+        0.3
+      ],
+      "shape": "rect"
+    },
+    "J3.1": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        52,
+        26.5
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "J3.2": {
+      "net": "OUT1",
+      "terminal": "OUT",
+      "center": [
+        52,
+        24
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "J3.3": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        52,
+        21.5
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "D3.1": {
+      "net": "OUT1",
+      "terminal": "IO",
+      "center": [
+        50.3,
+        24.0
+      ],
+      "size": [
+        0.5,
+        0.3
+      ],
+      "shape": "rect"
+    },
+    "D3.2": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        50.3,
+        24.7
+      ],
+      "size": [
+        0.5,
+        0.3
+      ],
+      "shape": "rect"
+    },
+    "U2.1": {
+      "net": "",
+      "terminal": "NC",
+      "center": [
+        28.9,
+        42.1
+      ],
+      "size": [
+        0.6,
+        1.1
+      ],
+      "shape": "rect"
+    },
+    "U2.2": {
+      "net": "IN2",
+      "terminal": "A",
+      "center": [
+        27.95,
+        42.1
+      ],
+      "size": [
+        0.6,
+        1.1
+      ],
+      "shape": "rect"
+    },
+    "U2.3": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        27.0,
+        42.1
+      ],
+      "size": [
+        0.6,
+        1.1
+      ],
+      "shape": "rect"
+    },
+    "U2.4": {
+      "net": "DRV2",
+      "terminal": "Y",
+      "center": [
+        27.0,
+        39.5
+      ],
+      "size": [
+        0.6,
+        1.1
+      ],
+      "shape": "rect"
+    },
+    "U2.5": {
+      "net": "V3P3",
+      "terminal": "VCC",
+      "center": [
+        28.9,
+        39.5
+      ],
+      "size": [
+        0.6,
+        1.1
+      ],
+      "shape": "rect"
+    },
+    "C2.1": {
+      "net": "V3P3",
+      "terminal": "V",
+      "center": [
+        30.13,
+        40.23
+      ],
+      "size": [
+        0.85,
+        0.8
+      ],
+      "shape": "rect"
+    },
+    "C2.2": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        30.13,
+        41.97
+      ],
+      "size": [
+        0.85,
+        0.8
+      ],
+      "shape": "rect"
+    },
+    "R2.1": {
+      "net": "DRV2",
+      "terminal": "Y",
+      "center": [
+        27.0,
+        38.22
+      ],
+      "size": [
+        0.85,
+        0.8
+      ],
+      "shape": "rect"
+    },
+    "R2.2": {
+      "net": "OUT2",
+      "terminal": "T",
+      "center": [
+        27.0,
+        36.48
+      ],
+      "size": [
+        0.85,
+        0.8
+      ],
+      "shape": "rect"
+    },
+    "R4.1": {
+      "net": "IN2",
+      "terminal": "A",
+      "center": [
+        27.95,
+        43.85
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    },
+    "R4.2": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        26.21,
+        43.85
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    },
+    "J2.1": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        25.45,
+        46.15
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "J2.2": {
+      "net": "IN2",
+      "terminal": "IN",
+      "center": [
+        27.95,
+        46.15
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "J2.3": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        30.45,
+        46.15
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "D2.1": {
+      "net": "IN2",
+      "terminal": "IO",
+      "center": [
+        27.95,
+        44.92
+      ],
+      "size": [
+        0.3,
+        0.5
+      ],
+      "shape": "rect"
+    },
+    "D2.2": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        28.65,
+        44.92
+      ],
+      "size": [
+        0.3,
+        0.5
+      ],
+      "shape": "rect"
+    },
+    "J4.1": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        32.5,
+        2
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "J4.2": {
+      "net": "OUT2",
+      "terminal": "OUT",
+      "center": [
+        30,
+        2
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "J4.3": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        27.5,
+        2
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "D4.1": {
+      "net": "OUT2",
+      "terminal": "IO",
+      "center": [
+        30.0,
+        3.7
+      ],
+      "size": [
+        0.3,
+        0.5
+      ],
+      "shape": "rect"
+    },
+    "D4.2": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        30.7,
+        3.7
+      ],
+      "size": [
+        0.3,
+        0.5
+      ],
+      "shape": "rect"
+    },
+    "J5.1": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        7.5,
+        45.5
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "J5.2": {
+      "net": "V3P3",
+      "terminal": "3V3",
+      "center": [
+        10,
+        45.5
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "J5.3": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        12.5,
+        45.5
+      ],
+      "size": [
+        1.2,
+        1.2
+      ],
+      "shape": "circle"
+    },
+    "D5.1": {
+      "net": "V3P3",
+      "terminal": "IO",
+      "center": [
+        10.0,
+        43.8
+      ],
+      "size": [
+        0.3,
+        0.5
+      ],
+      "shape": "rect"
+    },
+    "D5.2": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        10.7,
+        43.8
+      ],
+      "size": [
+        0.3,
+        0.5
+      ],
+      "shape": "rect"
+    },
+    "C3.1": {
+      "net": "V3P3",
+      "terminal": "V",
+      "center": [
+        10.0,
+        41.9
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    },
+    "C3.2": {
+      "net": "GND",
+      "terminal": "G",
+      "center": [
+        8.26,
+        41.9
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    },
+    "R5.1": {
+      "net": "V3P3",
+      "terminal": "V",
+      "center": [
+        13.0,
+        39.4
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    },
+    "R5.2": {
+      "net": "LED",
+      "terminal": "A",
+      "center": [
+        14.74,
+        39.4
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    },
+    "HL1.1": {
+      "net": "LED",
+      "terminal": "A",
+      "center": [
+        17.0,
+        39.4
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    },
+    "HL1.2": {
+      "net": "GND",
+      "terminal": "K",
+      "center": [
+        18.74,
+        39.4
+      ],
+      "size": [
+        0.8,
+        0.85
+      ],
+      "shape": "rect"
+    }
+  },
+  "objects": {
+    "POLY/BOARD": {
+      "kind": "POLY",
+      "key": "POLY/BOARD",
+      "lock": true,
+      "layer": 11,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          54,
+          48
+        ],
+        [
+          0,
+          48
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "width": 0.127
+    },
+    "LINE/J1.1:0": {
+      "kind": "LINE",
+      "key": "LINE/J1.1:0",
+      "lock": true,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        2.0,
+        22.45
+      ],
+      "end": [
+        3.15,
+        22.45
+      ]
+    },
+    "VIA/J1.1": {
+      "kind": "VIA",
+      "key": "VIA/J1.1",
+      "lock": true,
+      "x": 3.15,
+      "y": 22.45,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/J1.3:0": {
+      "kind": "LINE",
+      "key": "LINE/J1.3:0",
+      "lock": true,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        2.0,
+        27.45
+      ],
+      "end": [
+        3.15,
+        27.45
+      ]
+    },
+    "VIA/J1.3": {
+      "kind": "VIA",
+      "key": "VIA/J1.3",
+      "lock": true,
+      "x": 3.15,
+      "y": 27.45,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/J3.1:0": {
+      "kind": "LINE",
+      "key": "LINE/J3.1:0",
+      "lock": true,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        52,
+        26.5
+      ],
+      "end": [
+        50.85,
+        26.5
+      ]
+    },
+    "VIA/J3.1": {
+      "kind": "VIA",
+      "key": "VIA/J3.1",
+      "lock": true,
+      "x": 50.85,
+      "y": 26.5,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/J3.3:0": {
+      "kind": "LINE",
+      "key": "LINE/J3.3:0",
+      "lock": true,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        52,
+        21.5
+      ],
+      "end": [
+        50.85,
+        21.5
+      ]
+    },
+    "VIA/J3.3": {
+      "kind": "VIA",
+      "key": "VIA/J3.3",
+      "lock": true,
+      "x": 50.85,
+      "y": 21.5,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/D1.2:0": {
+      "kind": "LINE",
+      "key": "LINE/D1.2:0",
+      "lock": true,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        3.7,
+        25.65
+      ],
+      "end": [
+        3.7,
+        26.45
+      ]
+    },
+    "VIA/D1.2": {
+      "kind": "VIA",
+      "key": "VIA/D1.2",
+      "lock": true,
+      "x": 3.7,
+      "y": 26.45,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/D3.2:0": {
+      "kind": "LINE",
+      "key": "LINE/D3.2:0",
+      "lock": true,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        50.3,
+        24.7
+      ],
+      "end": [
+        50.3,
+        25.5
+      ]
+    },
+    "VIA/D3.2": {
+      "kind": "VIA",
+      "key": "VIA/D3.2",
+      "lock": true,
+      "x": 50.3,
+      "y": 25.5,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/R3.2:0": {
+      "kind": "LINE",
+      "key": "LINE/R3.2:0",
+      "lock": true,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        5.8,
+        23.21
+      ],
+      "end": [
+        5.8,
+        22.24
+      ]
+    },
+    "VIA/R3.2": {
+      "kind": "VIA",
+      "key": "VIA/R3.2",
+      "lock": true,
+      "x": 5.8,
+      "y": 22.24,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/U1.3:0": {
+      "kind": "LINE",
+      "key": "LINE/U1.3:0",
+      "lock": true,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        8.5,
+        24.0
+      ],
+      "end": [
+        9.5,
+        24.3
+      ]
+    },
+    "VIA/U1.3": {
+      "kind": "VIA",
+      "key": "VIA/U1.3",
+      "lock": true,
+      "x": 9.5,
+      "y": 24.3,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/C1.2:0": {
+      "kind": "LINE",
+      "key": "LINE/C1.2:0",
+      "lock": true,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        8.63,
+        27.13
+      ],
+      "end": [
+        9.5,
+        26.63
+      ]
+    },
+    "VIA/C1.2": {
+      "kind": "VIA",
+      "key": "VIA/C1.2",
+      "lock": true,
+      "x": 9.5,
+      "y": 26.63,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/IN1:0": {
+      "kind": "LINE",
+      "key": "LINE/IN1:0",
+      "lock": true,
+      "net": "IN1",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        2.0,
+        24.95
+      ],
+      "end": [
+        3.7,
+        24.95
+      ]
+    },
+    "LINE/IN1:1": {
+      "kind": "LINE",
+      "key": "LINE/IN1:1",
+      "lock": true,
+      "net": "IN1",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        3.7,
+        24.95
+      ],
+      "end": [
+        5.8,
+        24.95
+      ]
+    },
+    "LINE/IN1:2": {
+      "kind": "LINE",
+      "key": "LINE/IN1:2",
+      "lock": true,
+      "net": "IN1",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        5.8,
+        24.95
+      ],
+      "end": [
+        8.5,
+        24.95
+      ]
+    },
+    "LINE/DRIVE1:0": {
+      "kind": "LINE",
+      "key": "LINE/DRIVE1:0",
+      "lock": true,
+      "net": "DRV1",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        11.1,
+        24.0
+      ],
+      "end": [
+        12.38,
+        24.0
+      ]
+    },
+    "LINE/DECOUPLE1:0": {
+      "kind": "LINE",
+      "key": "LINE/DECOUPLE1:0",
+      "lock": true,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        10.37,
+        27.13
+      ],
+      "end": [
+        11.1,
+        26.4
+      ]
+    },
+    "LINE/DECOUPLE1:1": {
+      "kind": "LINE",
+      "key": "LINE/DECOUPLE1:1",
+      "lock": true,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        11.1,
+        26.4
+      ],
+      "end": [
+        11.1,
+        25.9
+      ]
+    },
+    "LINE/J2.1:0": {
+      "kind": "LINE",
+      "key": "LINE/J2.1:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        25.45,
+        46.15
+      ],
+      "end": [
+        25.45,
+        45.0
+      ]
+    },
+    "VIA/J2.1": {
+      "kind": "VIA",
+      "key": "VIA/J2.1",
+      "lock": false,
+      "x": 25.45,
+      "y": 45.0,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/J2.3:0": {
+      "kind": "LINE",
+      "key": "LINE/J2.3:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        30.45,
+        46.15
+      ],
+      "end": [
+        30.45,
+        45.0
+      ]
+    },
+    "VIA/J2.3": {
+      "kind": "VIA",
+      "key": "VIA/J2.3",
+      "lock": false,
+      "x": 30.45,
+      "y": 45.0,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/J4.1:0": {
+      "kind": "LINE",
+      "key": "LINE/J4.1:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        32.5,
+        2
+      ],
+      "end": [
+        32.5,
+        3.15
+      ]
+    },
+    "VIA/J4.1": {
+      "kind": "VIA",
+      "key": "VIA/J4.1",
+      "lock": false,
+      "x": 32.5,
+      "y": 3.15,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/J4.3:0": {
+      "kind": "LINE",
+      "key": "LINE/J4.3:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        27.5,
+        2
+      ],
+      "end": [
+        27.5,
+        3.15
+      ]
+    },
+    "VIA/J4.3": {
+      "kind": "VIA",
+      "key": "VIA/J4.3",
+      "lock": false,
+      "x": 27.5,
+      "y": 3.15,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/D2.2:0": {
+      "kind": "LINE",
+      "key": "LINE/D2.2:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        28.65,
+        44.92
+      ],
+      "end": [
+        29.45,
+        44.92
+      ]
+    },
+    "VIA/D2.2": {
+      "kind": "VIA",
+      "key": "VIA/D2.2",
+      "lock": false,
+      "x": 29.45,
+      "y": 44.92,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/D4.2:0": {
+      "kind": "LINE",
+      "key": "LINE/D4.2:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        30.7,
+        3.7
+      ],
+      "end": [
+        31.5,
+        3.7
+      ]
+    },
+    "VIA/D4.2": {
+      "kind": "VIA",
+      "key": "VIA/D4.2",
+      "lock": false,
+      "x": 31.5,
+      "y": 3.7,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/R4.2:0": {
+      "kind": "LINE",
+      "key": "LINE/R4.2:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        26.21,
+        43.85
+      ],
+      "end": [
+        25.24,
+        43.85
+      ]
+    },
+    "VIA/R4.2": {
+      "kind": "VIA",
+      "key": "VIA/R4.2",
+      "lock": false,
+      "x": 25.24,
+      "y": 43.85,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/U2.3:0": {
+      "kind": "LINE",
+      "key": "LINE/U2.3:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        27.0,
+        42.1
+      ],
+      "end": [
+        27.3,
+        41.1
+      ]
+    },
+    "VIA/U2.3": {
+      "kind": "VIA",
+      "key": "VIA/U2.3",
+      "lock": false,
+      "x": 27.3,
+      "y": 41.1,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/C2.2:0": {
+      "kind": "LINE",
+      "key": "LINE/C2.2:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        30.13,
+        41.97
+      ],
+      "end": [
+        29.63,
+        41.1
+      ]
+    },
+    "VIA/C2.2": {
+      "kind": "VIA",
+      "key": "VIA/C2.2",
+      "lock": false,
+      "x": 29.63,
+      "y": 41.1,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/IN2:0": {
+      "kind": "LINE",
+      "key": "LINE/IN2:0",
+      "lock": false,
+      "net": "IN2",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        27.95,
+        46.15
+      ],
+      "end": [
+        27.95,
+        44.92
+      ]
+    },
+    "LINE/IN2:1": {
+      "kind": "LINE",
+      "key": "LINE/IN2:1",
+      "lock": false,
+      "net": "IN2",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        27.95,
+        44.92
+      ],
+      "end": [
+        27.95,
+        43.85
+      ]
+    },
+    "LINE/IN2:2": {
+      "kind": "LINE",
+      "key": "LINE/IN2:2",
+      "lock": false,
+      "net": "IN2",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        27.95,
+        43.85
+      ],
+      "end": [
+        27.95,
+        42.1
+      ]
+    },
+    "LINE/DRIVE2:0": {
+      "kind": "LINE",
+      "key": "LINE/DRIVE2:0",
+      "lock": false,
+      "net": "DRV2",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        27.0,
+        39.5
+      ],
+      "end": [
+        27.0,
+        38.22
+      ]
+    },
+    "LINE/DECOUPLE2:0": {
+      "kind": "LINE",
+      "key": "LINE/DECOUPLE2:0",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        30.13,
+        40.23
+      ],
+      "end": [
+        29.4,
+        39.5
+      ]
+    },
+    "LINE/DECOUPLE2:1": {
+      "kind": "LINE",
+      "key": "LINE/DECOUPLE2:1",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        29.4,
+        39.5
+      ],
+      "end": [
+        28.9,
+        39.5
+      ]
+    },
+    "LINE/HAND_1:0": {
+      "kind": "LINE",
+      "key": "LINE/HAND_1:0",
+      "lock": true,
+      "net": "OUT1",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        14.12,
+        24.0
+      ],
+      "end": [
+        50.3,
+        24.0
+      ]
+    },
+    "LINE/HAND_1:1": {
+      "kind": "LINE",
+      "key": "LINE/HAND_1:1",
+      "lock": true,
+      "net": "OUT1",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        50.3,
+        24.0
+      ],
+      "end": [
+        52,
+        24
+      ]
+    },
+    "VIA/SIGNAL_N": {
+      "kind": "VIA",
+      "key": "VIA/SIGNAL_N",
+      "lock": false,
+      "x": 27,
+      "y": 35,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "OUT2"
+    },
+    "VIA/RETURN_N": {
+      "kind": "VIA",
+      "key": "VIA/RETURN_N",
+      "lock": false,
+      "x": 26,
+      "y": 35,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "VIA/SIGNAL_S": {
+      "kind": "VIA",
+      "key": "VIA/SIGNAL_S",
+      "lock": false,
+      "x": 27,
+      "y": 11,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "OUT2"
+    },
+    "VIA/RETURN_S": {
+      "kind": "VIA",
+      "key": "VIA/RETURN_S",
+      "lock": false,
+      "x": 26,
+      "y": 11,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/NORTH:0": {
+      "kind": "LINE",
+      "key": "LINE/NORTH:0",
+      "lock": false,
+      "net": "OUT2",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        27.0,
+        36.48
+      ],
+      "end": [
+        27,
+        35
+      ]
+    },
+    "LINE/CROSS:0": {
+      "kind": "LINE",
+      "key": "LINE/CROSS:0",
+      "lock": false,
+      "net": "OUT2",
+      "layer": 2,
+      "width": 0.25,
+      "start": [
+        27,
+        35
+      ],
+      "end": [
+        27,
+        11
+      ]
+    },
+    "LINE/SOUTH:0": {
+      "kind": "LINE",
+      "key": "LINE/SOUTH:0",
+      "lock": false,
+      "net": "OUT2",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        27,
+        11
+      ],
+      "end": [
+        27,
+        9
+      ]
+    },
+    "LINE/SOUTH:1": {
+      "kind": "LINE",
+      "key": "LINE/SOUTH:1",
+      "lock": false,
+      "net": "OUT2",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        27,
+        9
+      ],
+      "end": [
+        30,
+        6
+      ]
+    },
+    "LINE/SOUTH:2": {
+      "kind": "LINE",
+      "key": "LINE/SOUTH:2",
+      "lock": false,
+      "net": "OUT2",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        30,
+        6
+      ],
+      "end": [
+        30.0,
+        3.7
+      ]
+    },
+    "LINE/SOUTH:3": {
+      "kind": "LINE",
+      "key": "LINE/SOUTH:3",
+      "lock": false,
+      "net": "OUT2",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        30.0,
+        3.7
+      ],
+      "end": [
+        30,
+        2
+      ]
+    },
+    "LINE/J5.1:0": {
+      "kind": "LINE",
+      "key": "LINE/J5.1:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        7.5,
+        45.5
+      ],
+      "end": [
+        7.5,
+        44.35
+      ]
+    },
+    "VIA/J5.1": {
+      "kind": "VIA",
+      "key": "VIA/J5.1",
+      "lock": false,
+      "x": 7.5,
+      "y": 44.35,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/J5.3:0": {
+      "kind": "LINE",
+      "key": "LINE/J5.3:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        12.5,
+        45.5
+      ],
+      "end": [
+        12.5,
+        44.35
+      ]
+    },
+    "VIA/J5.3": {
+      "kind": "VIA",
+      "key": "VIA/J5.3",
+      "lock": false,
+      "x": 12.5,
+      "y": 44.35,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/D5.2:0": {
+      "kind": "LINE",
+      "key": "LINE/D5.2:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        10.7,
+        43.8
+      ],
+      "end": [
+        11.5,
+        43.8
+      ]
+    },
+    "VIA/D5.2": {
+      "kind": "VIA",
+      "key": "VIA/D5.2",
+      "lock": false,
+      "x": 11.5,
+      "y": 43.8,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/C3.2:0": {
+      "kind": "LINE",
+      "key": "LINE/C3.2:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        8.26,
+        41.9
+      ],
+      "end": [
+        7.27,
+        41.9
+      ]
+    },
+    "VIA/C3.2": {
+      "kind": "VIA",
+      "key": "VIA/C3.2",
+      "lock": false,
+      "x": 7.27,
+      "y": 41.9,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/HL1.2:0": {
+      "kind": "LINE",
+      "key": "LINE/HL1.2:0",
+      "lock": false,
+      "net": "GND",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        18.74,
+        39.4
+      ],
+      "end": [
+        19.74,
+        39.4
+      ]
+    },
+    "VIA/HL1.2": {
+      "kind": "VIA",
+      "key": "VIA/HL1.2",
+      "lock": false,
+      "x": 19.74,
+      "y": 39.4,
+      "diameter": 0.6,
+      "hole": 0.3,
+      "net": "GND"
+    },
+    "LINE/SUPPLY:0": {
+      "kind": "LINE",
+      "key": "LINE/SUPPLY:0",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.4,
+      "start": [
+        10,
+        45.5
+      ],
+      "end": [
+        10.0,
+        43.8
+      ]
+    },
+    "LINE/SUPPLY:1": {
+      "kind": "LINE",
+      "key": "LINE/SUPPLY:1",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.4,
+      "start": [
+        10.0,
+        43.8
+      ],
+      "end": [
+        10.0,
+        41.9
+      ]
+    },
+    "LINE/WEST:0": {
+      "kind": "LINE",
+      "key": "LINE/WEST:0",
+      "lock": true,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.4,
+      "start": [
+        10.0,
+        41.9
+      ],
+      "end": [
+        10,
+        28
+      ]
+    },
+    "LINE/WEST:1": {
+      "kind": "LINE",
+      "key": "LINE/WEST:1",
+      "lock": true,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.4,
+      "start": [
+        10,
+        28
+      ],
+      "end": [
+        10.37,
+        27.63
+      ]
+    },
+    "LINE/WEST:2": {
+      "kind": "LINE",
+      "key": "LINE/WEST:2",
+      "lock": true,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.4,
+      "start": [
+        10.37,
+        27.63
+      ],
+      "end": [
+        10.37,
+        27.13
+      ]
+    },
+    "LINE/FEED:0": {
+      "kind": "LINE",
+      "key": "LINE/FEED:0",
+      "lock": true,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.4,
+      "start": [
+        10.0,
+        41.9
+      ],
+      "end": [
+        10.5,
+        41.9
+      ]
+    },
+    "LINE/NORTH_BRANCH:0": {
+      "kind": "LINE",
+      "key": "LINE/NORTH_BRANCH:0",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        10.5,
+        41.9
+      ],
+      "end": [
+        13.5,
+        41.9
+      ]
+    },
+    "LINE/NORTH_BRANCH:1": {
+      "kind": "LINE",
+      "key": "LINE/NORTH_BRANCH:1",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        13.5,
+        41.9
+      ],
+      "end": [
+        14.5,
+        42.9
+      ]
+    },
+    "LINE/NORTH_BRANCH:2": {
+      "kind": "LINE",
+      "key": "LINE/NORTH_BRANCH:2",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        14.5,
+        42.9
+      ],
+      "end": [
+        14.5,
+        46
+      ]
+    },
+    "LINE/NORTH_BRANCH:3": {
+      "kind": "LINE",
+      "key": "LINE/NORTH_BRANCH:3",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        14.5,
+        46
+      ],
+      "end": [
+        15.65,
+        47.15
+      ]
+    },
+    "LINE/NORTH_BRANCH:4": {
+      "kind": "LINE",
+      "key": "LINE/NORTH_BRANCH:4",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        15.65,
+        47.15
+      ],
+      "end": [
+        31.25,
+        47.15
+      ]
+    },
+    "LINE/NORTH_BRANCH:5": {
+      "kind": "LINE",
+      "key": "LINE/NORTH_BRANCH:5",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        31.25,
+        47.15
+      ],
+      "end": [
+        32,
+        46.4
+      ]
+    },
+    "LINE/NORTH_BRANCH:6": {
+      "kind": "LINE",
+      "key": "LINE/NORTH_BRANCH:6",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        32,
+        46.4
+      ],
+      "end": [
+        32,
+        41.8
+      ]
+    },
+    "LINE/NORTH_BRANCH:7": {
+      "kind": "LINE",
+      "key": "LINE/NORTH_BRANCH:7",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        32,
+        41.8
+      ],
+      "end": [
+        30.43,
+        40.23
+      ]
+    },
+    "LINE/NORTH_BRANCH:8": {
+      "kind": "LINE",
+      "key": "LINE/NORTH_BRANCH:8",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.35,
+      "start": [
+        30.43,
+        40.23
+      ],
+      "end": [
+        30.13,
+        40.23
+      ]
+    },
+    "LINE/LIGHT:0": {
+      "kind": "LINE",
+      "key": "LINE/LIGHT:0",
+      "lock": false,
+      "net": "V3P3",
+      "layer": 1,
+      "width": 0.3,
+      "start": [
+        10.5,
+        41.9
+      ],
+      "end": [
+        13,
+        39.4
+      ]
+    },
+    "LINE/LED:0": {
+      "kind": "LINE",
+      "key": "LINE/LED:0",
+      "lock": false,
+      "net": "LED",
+      "layer": 1,
+      "width": 0.25,
+      "start": [
+        14.74,
+        39.4
+      ],
+      "end": [
+        17.0,
+        39.4
+      ]
+    },
+    "STRING/J1": {
+      "kind": "STRING",
+      "key": "STRING/J1",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        4.8,
+        29.5
+      ],
+      "text": "J1  IN1",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/J2": {
+      "kind": "STRING",
+      "key": "STRING/J2",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        21,
+        44.5
+      ],
+      "text": "J2  IN2",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/J3": {
+      "kind": "STRING",
+      "key": "STRING/J3",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        49,
+        29
+      ],
+      "text": "J3  OUT1",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/J4": {
+      "kind": "STRING",
+      "key": "STRING/J4",
+      "lock": false,
+      "layer": 3,
+      "center": [
+        30,
+        6.6
+      ],
+      "text": "J4  OUT2",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/J5": {
+      "kind": "STRING",
+      "key": "STRING/J5",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        4,
+        42.6
+      ],
+      "text": "J5  3V3",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/ID": {
+      "kind": "STRING",
+      "key": "STRING/ID",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        43,
+        43
+      ],
+      "text": "TRIGGER   /   A",
+      "height": 1.4,
+      "width": 0.15
+    },
+    "STRING/sub": {
+      "kind": "STRING",
+      "key": "STRING/sub",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        43,
+        40.7
+      ],
+      "text": "TWO CHANNEL   /   3V3",
+      "height": 0.85,
+      "width": 0.15
+    },
+    "STRING/note": {
+      "kind": "STRING",
+      "key": "STRING/note",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        42,
+        4.4
+      ],
+      "text": "NO HOT PLUG",
+      "height": 0.95,
+      "width": 0.15
+    },
+    "STRING/LED": {
+      "kind": "STRING",
+      "key": "STRING/LED",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        16.5,
+        37.6
+      ],
+      "text": "R5    HL1  K",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/opt": {
+      "kind": "STRING",
+      "key": "STRING/opt",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        16.5,
+        36.1
+      ],
+      "text": "DNP IN AD",
+      "height": 0.7,
+      "width": 0.15
+    },
+    "STRING/chan1": {
+      "kind": "STRING",
+      "key": "STRING/chan1",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        8,
+        20
+      ],
+      "text": "D1  R3  U1  R1",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/chan2": {
+      "kind": "STRING",
+      "key": "STRING/chan2",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        33.8,
+        36.5
+      ],
+      "text": "D2  R4  U2  R2",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/C1": {
+      "kind": "STRING",
+      "key": "STRING/C1",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        10,
+        29.1
+      ],
+      "text": "C1",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/C2": {
+      "kind": "STRING",
+      "key": "STRING/C2",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        32,
+        42.8
+      ],
+      "text": "C2",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/C3": {
+      "kind": "STRING",
+      "key": "STRING/C3",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        6.8,
+        40.6
+      ],
+      "text": "C3",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/D3": {
+      "kind": "STRING",
+      "key": "STRING/D3",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        49.5,
+        22.3
+      ],
+      "text": "D3",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/D4": {
+      "kind": "STRING",
+      "key": "STRING/D4",
+      "lock": false,
+      "layer": 3,
+      "center": [
+        34,
+        4
+      ],
+      "text": "D4",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/D5": {
+      "kind": "STRING",
+      "key": "STRING/D5",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        5,
+        44.9
+      ],
+      "text": "D5",
+      "height": 0.8,
+      "width": 0.15
+    },
+    "STRING/P1": {
+      "kind": "STRING",
+      "key": "STRING/P1",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        7.5,
+        26.2
+      ],
+      "text": "*",
+      "height": 0.6,
+      "width": 0.15
+    },
+    "STRING/P2": {
+      "kind": "STRING",
+      "key": "STRING/P2",
+      "lock": true,
+      "layer": 3,
+      "center": [
+        29.4,
+        43.5
+      ],
+      "text": "*",
+      "height": 0.6,
+      "width": 0.15
+    }
+  },
+  "locks": [
+    "U1",
+    "J1",
+    "D1",
+    "D3",
+    "C1",
+    "R1",
+    "R3",
+    "J3"
+  ],
+  "pours": [
+    15,
+    16
+  ],
+  "size": [
+    54,
+    48
+  ],
+  "referenceClearance": 0.15,
+  "step": 3
+}

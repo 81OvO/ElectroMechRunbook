@@ -1,0 +1,1056 @@
+{
+  "schema": "plan-v2",
+  "revision": "WM",
+  "as_of": "2026-12-29",
+  "boards": 5,
+  "assemblies": 3,
+  "process": "顶面机贴，J1 外壳另补焊四脚",
+  "max_lead_days": 7,
+  "source": "仅模拟 WM。按 costfit/simulation.json 中档汇率折为整数分，逐颗四舍五入，最低一分。可供、保护、故障、预算、交期和良率均是假设。不可用于选料定版或放行。",
+  "bom": {
+    "U1": "STM32C011F6P6TR",
+    "U2": "TPS70933DBVR",
+    "J1": "TYPE-C-31-M-12",
+    "F1": "1812L020PR",
+    "D1": "SMAJ6.0A",
+    "D2": "PESD5V0S2BT,215",
+    "D3": "KT-0603R",
+    "D4": "KT-0603YG",
+    "S1": "TS-1187A-B-A-B",
+    "C1": "CL21B225KOFNNNE",
+    "C2": "CL21B475KAFNNNE",
+    "C3": "CC0603KRX7R9BB104",
+    "C4": "CC0603KRX7R9BB104",
+    "C5": "CC0603KRX7R9BB104",
+    "C7": "CC0603KRX7R9BB104",
+    "R1": "RC0603FR-075K1L",
+    "R2": "RC0603FR-075K1L",
+    "R3": "RC0603FR-071KL",
+    "R4": "RC0603FR-071KL",
+    "R5": "RC0603FR-074K7L",
+    "R8": "RC0603FR-074K7L",
+    "Q1": "TEMT6000X01",
+    "Q2": "TEMT6000X01"
+  },
+  "pullups": {},
+  "extras": {},
+  "requirements": {
+    "STM32C011F6P6TR": {
+      "function": "ST TSSOP20 编带",
+      "pins": "1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 15 / 16 / 17 / 18 / 19 / 20",
+      "footprint": "TSSOP20",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "TPS70933DBVR": {
+      "function": "TI SOT-23-5 3.3V",
+      "pins": "1 / 2 / 3 / 4 / 5",
+      "footprint": "SOT23-5",
+      "protection": [
+        "稳压与限流、热保护"
+      ],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "TYPE-C-31-M-12": {
+      "function": "HRO 16P",
+      "pins": "A1+B12 / A4+B9 / B8 / A5 / B7 / A6 / A7 / B6 / A8 / B5 / B4+A9 / B1+A12 / SH1 / SH2 / SH3 / SH4",
+      "footprint": "HRO16",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "1812L020PR": {
+      "function": "Littelfuse 1812 0.20A",
+      "pins": "1 / 2",
+      "footprint": "1812",
+      "protection": [
+        "入口串联过流保护"
+      ],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "SMAJ6.0A": {
+      "function": "Littelfuse SMA",
+      "pins": "K / A",
+      "footprint": "DO-214AC",
+      "protection": [
+        "V5F 瞬态钳位"
+      ],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "PESD5V0S2BT,215": {
+      "function": "Nexperia SOT-23",
+      "pins": "1 / 2 / 3",
+      "footprint": "SOT23",
+      "protection": [
+        "CC 双路静电防护"
+      ],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "KT-0603R": {
+      "function": "KENTO 0603 红",
+      "pins": "1 / 2",
+      "footprint": "0603LED",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "KT-0603YG": {
+      "function": "KENTO 0603 黄绿",
+      "pins": "1 / 2",
+      "footprint": "0603LED",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "TS-1187A-B-A-B": {
+      "function": "XKB 4 焊盘",
+      "pins": "A / B / C / D",
+      "footprint": "XKB1187A",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "CL21B225KOFNNNE": {
+      "function": "Samsung 0805 X7R 2.2µF 16V",
+      "pins": "1 / 2",
+      "footprint": "0805",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "CL21B475KAFNNNE": {
+      "function": "Samsung 0805 X7R 4.7µF 25V",
+      "pins": "1 / 2",
+      "footprint": "0805",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "CC0603KRX7R9BB104": {
+      "function": "Yageo 0603 X7R 100nF 50V",
+      "pins": "1 / 2",
+      "footprint": "0603",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "RC0603FR-075K1L": {
+      "function": "Yageo 0603 1% 5.1k",
+      "pins": "1 / 2",
+      "footprint": "0603",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "RC0603FR-071KL": {
+      "function": "Yageo 0603 1% 1k",
+      "pins": "1 / 2",
+      "footprint": "0603",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "RC0603FR-074K7L": {
+      "function": "Yageo 0603 1% 4.7k",
+      "pins": "1 / 2",
+      "footprint": "0603",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "TEMT6000X01": {
+      "function": "Vishay 三焊盘 顶视 模拟",
+      "pins": "E1 / E2 / C",
+      "footprint": "81579-E2C",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    }
+  },
+  "parts": {
+    "STM32C011F6P6TR": {
+      "function": "ST TSSOP20 编带",
+      "pins": "1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 15 / 16 / 17 / 18 / 19 / 20",
+      "footprint": "TSSOP20",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C7021404",
+          "package": "Reel 2500",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              1104
+            ],
+            [
+              10,
+              928
+            ],
+            [
+              30,
+              832
+            ],
+            [
+              100,
+              724
+            ],
+            [
+              500,
+              675
+            ],
+            [
+              1000,
+              654
+            ]
+          ]
+        }
+      ]
+    },
+    "TPS70933DBVR": {
+      "function": "TI SOT-23-5 3.3V",
+      "pins": "1 / 2 / 3 / 4 / 5",
+      "footprint": "SOT23-5",
+      "protection": [
+        "稳压与限流、热保护"
+      ],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C89347",
+          "package": "Reel 3000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 5,
+          "pack": 5,
+          "tiers": [
+            [
+              5,
+              239
+            ],
+            [
+              50,
+              188
+            ],
+            [
+              150,
+              164
+            ],
+            [
+              500,
+              142
+            ],
+            [
+              3000,
+              135
+            ],
+            [
+              6000,
+              132
+            ]
+          ]
+        }
+      ]
+    },
+    "TYPE-C-31-M-12": {
+      "function": "HRO 16P",
+      "pins": "A1+B12 / A4+B9 / B8 / A5 / B7 / A6 / A7 / B6 / A8 / B5 / B4+A9 / B1+A12 / SH1 / SH2 / SH3 / SH4",
+      "footprint": "HRO16",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C165948",
+          "package": "Reel 1000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 5,
+          "pack": 5,
+          "tiers": [
+            [
+              5,
+              136
+            ],
+            [
+              50,
+              107
+            ],
+            [
+              150,
+              93
+            ],
+            [
+              1000,
+              76
+            ],
+            [
+              2000,
+              72
+            ],
+            [
+              5000,
+              70
+            ]
+          ]
+        }
+      ]
+    },
+    "1812L020PR": {
+      "function": "Littelfuse 1812 0.20A",
+      "pins": "1 / 2",
+      "footprint": "1812",
+      "protection": [
+        "入口串联过流保护"
+      ],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C151167",
+          "package": "Reel 2000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 10,
+          "pack": 10,
+          "tiers": [
+            [
+              10,
+              47
+            ],
+            [
+              100,
+              37
+            ],
+            [
+              300,
+              32
+            ],
+            [
+              2000,
+              27
+            ],
+            [
+              4000,
+              24
+            ],
+            [
+              10000,
+              23
+            ]
+          ]
+        }
+      ]
+    },
+    "SMAJ6.0A": {
+      "function": "Littelfuse SMA",
+      "pins": "K / A",
+      "footprint": "DO-214AC",
+      "protection": [
+        "V5F 瞬态钳位"
+      ],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C223993",
+          "package": "Reel 5000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 5,
+          "pack": 5,
+          "tiers": [
+            [
+              5,
+              91
+            ],
+            [
+              50,
+              74
+            ],
+            [
+              150,
+              65
+            ],
+            [
+              500,
+              59
+            ],
+            [
+              2500,
+              54
+            ],
+            [
+              5000,
+              51
+            ]
+          ]
+        }
+      ]
+    },
+    "PESD5V0S2BT,215": {
+      "function": "Nexperia SOT-23",
+      "pins": "1 / 2 / 3",
+      "footprint": "SOT23",
+      "protection": [
+        "CC 双路静电防护"
+      ],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C49338",
+          "package": "Reel 3000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 5,
+          "pack": 5,
+          "tiers": [
+            [
+              5,
+              55
+            ],
+            [
+              50,
+              43
+            ],
+            [
+              150,
+              37
+            ],
+            [
+              500,
+              32
+            ],
+            [
+              3000,
+              29
+            ],
+            [
+              6000,
+              27
+            ]
+          ]
+        }
+      ]
+    },
+    "KT-0603R": {
+      "function": "KENTO 0603 红",
+      "pins": "1 / 2",
+      "footprint": "0603LED",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C2286",
+          "package": "Reel 4000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 100,
+          "pack": 100,
+          "tiers": [
+            [
+              100,
+              6
+            ],
+            [
+              1000,
+              4
+            ],
+            [
+              4000,
+              3
+            ],
+            [
+              8000,
+              3
+            ],
+            [
+              48000,
+              3
+            ],
+            [
+              100000,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    "KT-0603YG": {
+      "function": "KENTO 0603 黄绿",
+      "pins": "1 / 2",
+      "footprint": "0603LED",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C2289",
+          "package": "Reel 4000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 50,
+          "pack": 50,
+          "tiers": [
+            [
+              50,
+              8
+            ],
+            [
+              500,
+              6
+            ],
+            [
+              1500,
+              5
+            ],
+            [
+              4000,
+              5
+            ],
+            [
+              24000,
+              4
+            ],
+            [
+              48000,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    "TS-1187A-B-A-B": {
+      "function": "XKB 4 焊盘",
+      "pins": "A / B / C / D",
+      "footprint": "XKB1187A",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C318884",
+          "package": "Reel 4000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 20,
+          "pack": 20,
+          "tiers": [
+            [
+              20,
+              14
+            ],
+            [
+              200,
+              11
+            ],
+            [
+              600,
+              9
+            ],
+            [
+              4000,
+              8
+            ],
+            [
+              8000,
+              8
+            ],
+            [
+              20000,
+              7
+            ]
+          ]
+        }
+      ]
+    },
+    "CL21B225KOFNNNE": {
+      "function": "Samsung 0805 X7R 2.2µF 16V",
+      "pins": "1 / 2",
+      "footprint": "0805",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C28234",
+          "package": "Reel 2000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 10,
+          "pack": 10,
+          "tiers": [
+            [
+              10,
+              16
+            ],
+            [
+              100,
+              13
+            ],
+            [
+              300,
+              12
+            ],
+            [
+              2000,
+              9
+            ],
+            [
+              4000,
+              8
+            ],
+            [
+              10000,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    "CL21B475KAFNNNE": {
+      "function": "Samsung 0805 X7R 4.7µF 25V",
+      "pins": "1 / 2",
+      "footprint": "0805",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C98195",
+          "package": "Reel 2000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 20,
+          "pack": 20,
+          "tiers": [
+            [
+              20,
+              26
+            ],
+            [
+              200,
+              21
+            ],
+            [
+              600,
+              19
+            ],
+            [
+              2000,
+              14
+            ],
+            [
+              10000,
+              13
+            ],
+            [
+              20000,
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    "CC0603KRX7R9BB104": {
+      "function": "Yageo 0603 X7R 100nF 50V",
+      "pins": "1 / 2",
+      "footprint": "0603",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 2,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C14663",
+          "package": "Reel 4000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 100,
+          "pack": 100,
+          "tiers": [
+            [
+              100,
+              3
+            ],
+            [
+              1000,
+              2
+            ],
+            [
+              4000,
+              2
+            ],
+            [
+              8000,
+              2
+            ],
+            [
+              48000,
+              2
+            ],
+            [
+              100000,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "RC0603FR-075K1L": {
+      "function": "Yageo 0603 1% 5.1k",
+      "pins": "1 / 2",
+      "footprint": "0603",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C105580",
+          "package": "Reel 5000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 100,
+          "pack": 100,
+          "tiers": [
+            [
+              100,
+              1
+            ],
+            [
+              1000,
+              1
+            ],
+            [
+              5000,
+              1
+            ],
+            [
+              10000,
+              1
+            ],
+            [
+              50000,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "RC0603FR-071KL": {
+      "function": "Yageo 0603 1% 1k",
+      "pins": "1 / 2",
+      "footprint": "0603",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C22548",
+          "package": "Reel 5000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 100,
+          "pack": 100,
+          "tiers": [
+            [
+              100,
+              1
+            ],
+            [
+              1000,
+              1
+            ],
+            [
+              5000,
+              1
+            ],
+            [
+              10000,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "RC0603FR-074K7L": {
+      "function": "Yageo 0603 1% 4.7k",
+      "pins": "1 / 2",
+      "footprint": "0603",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C99782",
+          "package": "Reel 5000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 100,
+          "pack": 100,
+          "tiers": [
+            [
+              100,
+              1
+            ],
+            [
+              1000,
+              1
+            ],
+            [
+              5000,
+              1
+            ],
+            [
+              10000,
+              1
+            ],
+            [
+              50000,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "TEMT6000X01": {
+      "function": "Vishay 三焊盘 顶视 模拟",
+      "pins": "E1 / E2 / C",
+      "footprint": "81579-E2C",
+      "protection": [],
+      "fault_ok": true,
+      "process": "顶面机贴，J1 外壳另补焊四脚",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "L",
+          "source": "合成假设，非实价或可订凭据。按 simulation.json 中档汇率逐颗取分。",
+          "sku": "C94098",
+          "package": "Reel 3000",
+          "state": "orderable",
+          "quoted_on": "2026-12-29",
+          "valid_until": "2026-12-29",
+          "available": 1000,
+          "lead_days": 7,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              733
+            ],
+            [
+              10,
+              585
+            ],
+            [
+              30,
+              511
+            ],
+            [
+              100,
+              438
+            ],
+            [
+              500,
+              395
+            ],
+            [
+              1000,
+              372
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "shipping_fen": {
+    "L": 2400
+  },
+  "assembly_fen": 1014,
+  "tooling_fen": 6215,
+  "board_fen": 2300,
+  "delivery": {
+    "schema": "delivery-v1",
+    "revision": "WM",
+    "due": 2,
+    "first_pass_bp": 9000,
+    "repair_success_bp": 5000,
+    "test_fen": 200,
+    "repair_fen": 600,
+    "retest_fen": 200,
+    "assume_iid": true,
+    "min_delivery_bp": 9900,
+    "observed": null
+  },
+  "limits": {
+    "unit_fen": 4000,
+    "first_fen": 30000
+  }
+}

@@ -223,6 +223,11 @@ def capture(files, index, proof, plan, saved, rb):
     native = read_native(files[name], active, name=name, revision=proof["case"],
                          metadata=index["profile"]["pcbs"][active], cli=proof["version"])
     try:
+        if proof["case"] in ("AP", "AM", "AD", "AU"):
+            from trigger import stack_view
+            saved, rb = [stack_view(native, row) for row in (saved, rb)]
+            plan = dict(plan, vias=[dict(at=[v["x"], v["y"]], net=v["net"])
+                                    for v in plan["objects"].values() if v["kind"] == "VIA"])
         order = _stack(native.pcb, rb)
         holes = _inventory(native, rb, "reopen")
         _require(_stack(native.pcb, saved) == order and _inventory(native, saved, "save") == holes and

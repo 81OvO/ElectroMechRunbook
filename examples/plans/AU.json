@@ -1,0 +1,172 @@
+{
+  "schema": "plan-v2",
+  "revision": "AU",
+  "as_of": "2026-12-29",
+  "boards": 5,
+  "assemblies": 3,
+  "process": "四层原型，顶面候选机贴，J1 至 J5 为裸触点",
+  "max_lead_days": 0,
+  "source": "国内精确身份供核对。无实价与可订承诺，未核有效期、运费、治具、预算、故障与到货。零天为未设期限的保守占位。模拟账分列。",
+  "bom": {
+    "C1": "CC0603KRX7R9BB104",
+    "C2": "CC0603KRX7R9BB104",
+    "C3": "CL10A106KP8NNNC",
+    "U1": "SN74LVC1G17DBVR",
+    "U2": "SN74LVC1G17DBVR",
+    "R1": "0603WAF330JT5E",
+    "R2": "0603WAF330JT5E",
+    "R3": "0603WAF1002T5E",
+    "R4": "0603WAF1002T5E",
+    "D1": "TPD1E05U06DPYR",
+    "D2": "TPD1E05U06DPYR",
+    "D3": "TPD1E05U06DPYR",
+    "D4": "TPD1E05U06DPYR",
+    "D5": "TPD1E05U06DPYR"
+  },
+  "pullups": {},
+  "extras": {},
+  "requirements": {
+    "CC0603KRX7R9BB104": {
+      "function": "100n C14663",
+      "pins": "1 / 2",
+      "footprint": "TA-C0603",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "CL10A106KP8NNNC": {
+      "function": "10u C19702",
+      "pins": "1 / 2",
+      "footprint": "TA-C0603",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "TPD1E05U06DPYR": {
+      "function": "TPD1 C436349",
+      "pins": "1 / 2",
+      "footprint": "TA-DPY2",
+      "protection": [
+        "入口保护，钳位与故障条件待核"
+      ],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "0603WAF330JT5E": {
+      "function": "33 C23140",
+      "pins": "1 / 2",
+      "footprint": "TA-R0603",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "0603WAF1002T5E": {
+      "function": "10k C25804",
+      "pins": "1 / 2",
+      "footprint": "TA-R0603",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    },
+    "SN74LVC1G17DBVR": {
+      "function": "LVC1G17 C7836",
+      "pins": "1 / 2 / 3 / 4 / 5",
+      "footprint": "TA-DBV5",
+      "protection": [],
+      "locked": false,
+      "alternatives": [],
+      "bounds": {}
+    }
+  },
+  "parts": {
+    "CC0603KRX7R9BB104": {
+      "function": "100n C14663",
+      "pins": "1 / 2",
+      "footprint": "TA-C0603",
+      "protection": [],
+      "fault_ok": null,
+      "process": "四层原型，顶面候选机贴，J1 至 J5 为裸触点",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": []
+    },
+    "CL10A106KP8NNNC": {
+      "function": "10u C19702",
+      "pins": "1 / 2",
+      "footprint": "TA-C0603",
+      "protection": [],
+      "fault_ok": null,
+      "process": "四层原型，顶面候选机贴，J1 至 J5 为裸触点",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": []
+    },
+    "TPD1E05U06DPYR": {
+      "function": "TPD1 C436349",
+      "pins": "1 / 2",
+      "footprint": "TA-DPY2",
+      "protection": [
+        "入口保护，钳位与故障条件待核"
+      ],
+      "fault_ok": null,
+      "process": "四层原型，顶面候选机贴，J1 至 J5 为裸触点",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": []
+    },
+    "0603WAF330JT5E": {
+      "function": "33 C23140",
+      "pins": "1 / 2",
+      "footprint": "TA-R0603",
+      "protection": [],
+      "fault_ok": null,
+      "process": "四层原型，顶面候选机贴，J1 至 J5 为裸触点",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": []
+    },
+    "0603WAF1002T5E": {
+      "function": "10k C25804",
+      "pins": "1 / 2",
+      "footprint": "TA-R0603",
+      "protection": [],
+      "fault_ok": null,
+      "process": "四层原型，顶面候选机贴，J1 至 J5 为裸触点",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": []
+    },
+    "SN74LVC1G17DBVR": {
+      "function": "LVC1G17 C7836",
+      "pins": "1 / 2 / 3 / 4 / 5",
+      "footprint": "TA-DBV5",
+      "protection": [],
+      "fault_ok": null,
+      "process": "四层原型，顶面候选机贴，J1 至 J5 为裸触点",
+      "ratings": {},
+      "spare": 1,
+      "stock": [],
+      "stock_fen": null,
+      "offers": []
+    }
+  },
+  "shipping_fen": {},
+  "assembly_fen": null,
+  "tooling_fen": null,
+  "board_fen": null
+}

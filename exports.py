@@ -254,6 +254,12 @@ def _evidence(files, proof, report, *, wp_issue=None):
         _require(stage["operation"] == f"evidence/{label}.js" and stage["operation"] in files
                  and stage["args"] == f"evidence/{label}-args.json", f"{label} 缺少操作记录")
         args = _json(files[stage["args"]])
+        if proof["case"] == "AP" and label == "save":
+            # attach creates the board group in this call. Its ID must persist
+            # into the saved index, reopen arguments and the reopened group.
+            _require(args["board"] is None and args["action"] == "attach" and _text(state["board"]["uuid"]),
+                     "首存应创建新板组")
+            args = dict(args, board=state["board"]["uuid"])
         variables = {"action", "plan", "change"} if wp_issue is None else {"action", "sync"}
         options.append({key: value for key, value in args.items() if key not in variables})
         _require(args["project"] == "project/project.eprj3" and _text(stage["action"])
@@ -282,7 +288,7 @@ def _evidence(files, proof, report, *, wp_issue=None):
             else:
                 _require(args["refs"] == sorted(s["ref"] for s in state["details"])
                          and args["plan_sha256"] == state["plan_sha256"] == proof["files"]["plan.json"]
-                         and args["action"] == state["action"] and state["mode"] == "worklight",
+                         and args["action"] == state["action"] and state["mode"] == ("trigger" if proof["case"] in ("AP", "AM", "AD", "AU") else "worklight"),
                          f"{label} 选择位号、设计摘要或动作不符")
         else:
             _require(args["plan_sha256"] == state["plan_sha256"] == proof["files"]["plan.json"],
@@ -293,7 +299,12 @@ def _evidence(files, proof, report, *, wp_issue=None):
             _require(args[arg] == state[field]["uuid"] == read[field]["uuid"],
                      f"{label} 的 {arg} ID 与原生回读不符")
         pid = state["project"]
-        _require(_text(pid) and state["current"] == state["active"] == state["board"]["pcb"]
+        current = state["current"]
+        if proof["case"] == "AP" and label == "save":
+            _require("parentBoardName" not in current and state["board"]["name"] == "TriggerA",
+                     "新建板组前的 PCB 归属不符")
+            current = dict(current, parentBoardName=state["board"]["name"])
+        _require(_text(pid) and current == state["active"] == state["board"]["pcb"]
                  and state["active"]["parentProjectUuid"] == state["info"]["parentProjectUuid"] == pid
                  and state["tab"] == f"{args['pcb']}@{pid}" and state["pageTab"] == f"{args['page']}@{pid}",
                  f"{label} 活动文档与工程不符")
@@ -635,6 +646,13 @@ def _reconcile(bom, project):
         report.update({"CLI版本": proof["version"], "证据SHA256": digest, "文件数": len(files),
                        "revision": proof["case"]})
         from wp_contract import PARENTS
+        if proof["case"] in ("AP", "AM", "AD", "AU"):
+            from trigger import verify
+            _require(bom is not None, "四层案例须提供本版计划")
+            from trigger_cost import project_coordinates
+            projections = project_coordinates(project.parent.parent.parent, proof["case"], files)
+            report.update(verify(files, proof, digest, bom=bom), 实装坐标=projections)
+            return report
         if proof["case"] in PARENTS:
             from wp_evidence import verify
             report.update(verify(files, proof, None, bom=bom))

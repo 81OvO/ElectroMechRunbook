@@ -1,0 +1,126 @@
+{
+  "schema": "native-v1",
+  "release": false,
+  "case": "AU",
+  "version": "4.1.128.eafc08c8",
+  "parent": "AM",
+  "parent_project": {
+    "pcb/Trigger.epcb2": "c7258e19bdc520e75e023520e3e4d87e73069ad87d2034174fe26ee8eb9ae12a",
+    "project.eprj3": "3961f25f669703ff89c2330c1df1985b462e7388f55647b8e4c9b757d2a2f6ba",
+    "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+    "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+  },
+  "save": {
+    "tag": "AU04-save",
+    "action": "save",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/Trigger.epcb2": "a87006a3a10cbc6c818fe4487cccee20f05f2ec799b266f057224d25a05e80e6",
+      "project.eprj3": "c9bcfadbd54bd040f52384b3153ee242a58bc97557940cdaed0d19b01181e8eb",
+      "sch/TriggerA/Control.esch2": "666b905e790ba83fe19576083b1738e8a89449a074312e8e077c2724d2277de9",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "input_project": {
+      "pcb/Trigger.epcb2": "7ca0fe827ad69018d800ee4d0b087e96c3648bcd3cb068df4396658e2ff63bf4",
+      "project.eprj3": "3961f25f669703ff89c2330c1df1985b462e7388f55647b8e4c9b757d2a2f6ba",
+      "sch/TriggerA/Control.esch2": "666b905e790ba83fe19576083b1738e8a89449a074312e8e077c2724d2277de9",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "source_project": {
+      "pcb/Trigger.epcb2": "c7258e19bdc520e75e023520e3e4d87e73069ad87d2034174fe26ee8eb9ae12a",
+      "project.eprj3": "3961f25f669703ff89c2330c1df1985b462e7388f55647b8e4c9b757d2a2f6ba",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "utc": "2026-12-29T11:16:43.479496+00:00",
+    "closed": true,
+    "operation": "evidence/save.js",
+    "args": "evidence/save-args.json",
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "schSaved": true,
+    "pcbSaved": true,
+    "imported": null
+  },
+  "reopen": {
+    "tag": "AU04",
+    "action": "capture",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/Trigger.epcb2": "a87006a3a10cbc6c818fe4487cccee20f05f2ec799b266f057224d25a05e80e6",
+      "project.eprj3": "c9bcfadbd54bd040f52384b3153ee242a58bc97557940cdaed0d19b01181e8eb",
+      "sch/TriggerA/Control.esch2": "666b905e790ba83fe19576083b1738e8a89449a074312e8e077c2724d2277de9",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "input_project": {
+      "pcb/Trigger.epcb2": "a87006a3a10cbc6c818fe4487cccee20f05f2ec799b266f057224d25a05e80e6",
+      "project.eprj3": "c9bcfadbd54bd040f52384b3153ee242a58bc97557940cdaed0d19b01181e8eb",
+      "sch/TriggerA/Control.esch2": "666b905e790ba83fe19576083b1738e8a89449a074312e8e077c2724d2277de9",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "source_project": {
+      "pcb/Trigger.epcb2": "a87006a3a10cbc6c818fe4487cccee20f05f2ec799b266f057224d25a05e80e6",
+      "project.eprj3": "c9bcfadbd54bd040f52384b3153ee242a58bc97557940cdaed0d19b01181e8eb",
+      "sch/TriggerA/Control.esch2": "666b905e790ba83fe19576083b1738e8a89449a074312e8e077c2724d2277de9",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "utc": "2026-12-29T11:17:01.773967+00:00",
+    "closed": true,
+    "operation": "evidence/reopen.js",
+    "args": "evidence/reopen-args.json",
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "schSaved": null,
+    "pcbSaved": null,
+    "imported": null
+  },
+  "pre_save": [
+    {
+      "action": "u",
+      "project": {
+        "pcb/Trigger.epcb2": "7ca0fe827ad69018d800ee4d0b087e96c3648bcd3cb068df4396658e2ff63bf4",
+        "project.eprj3": "3961f25f669703ff89c2330c1df1985b462e7388f55647b8e4c9b757d2a2f6ba",
+        "sch/TriggerA/Control.esch2": "666b905e790ba83fe19576083b1738e8a89449a074312e8e077c2724d2277de9",
+        "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+      }
+    }
+  ],
+  "files": {
+    "JLCEDA.net": "5be1931d18fd2c3992921d1f20b1dde16b4ea8da365d0f0b277bb3a2bbdd37fb",
+    "Protel2.net": "139a118ad1f9a7e3a79174ef4a7052c692d1e82b1f0ab2d9c05fe7e751bc777e",
+    "bom.csv": "b14a99202ee2253ab9853b44a38bd6e62d8ca36a0ba4c0a753d335a81c7790c8",
+    "default.csv": "4b395a5a3b948b8fed125ce048cdb8c7566f3d5200caa1f4fe2eb31d1c2a9160",
+    "evidence/reopen-args.json": "378b89e965a3676cfdeb98c8621f4a58a176e760f883c35029776ced70690c1f",
+    "evidence/reopen.js": "cd65824db3f552ffa6836d377bb77627a4f3fcbba0b2cad390f747ca33423068",
+    "evidence/save-args.json": "28f681f012564c60fd0a8bae599eaf30bd697c057a74d9eafb30f89b617a2277",
+    "evidence/save.js": "cd65824db3f552ffa6836d377bb77627a4f3fcbba0b2cad390f747ca33423068",
+    "evidence/save.json": "de82028de47ab4ecc97a69b12e8a9f1db1b682d8113211313be424605b2eb318",
+    "gerber.zip": "099375ac0281980400205d8997a080a3699f7d090d38601062a3d12aaebb1e59",
+    "mil.csv": "cbb509d8946bd215c1266b0398c33a6bf564227aab1a638acc7b5d4c5e76a9c1",
+    "plan.json": "425dcdaf1ddfacf5f209ae18384ea16d9f906d9ef232abf508fd4a640dd24e26",
+    "pnp.csv": "5791c5e4503178bb8edcac4fff59936a99d49d5df686eb7d745b87707a3d742a",
+    "project/pcb/Trigger.epcb2": "a87006a3a10cbc6c818fe4487cccee20f05f2ec799b266f057224d25a05e80e6",
+    "project/project.eprj3": "c9bcfadbd54bd040f52384b3153ee242a58bc97557940cdaed0d19b01181e8eb",
+    "project/sch/TriggerA/Control.esch2": "666b905e790ba83fe19576083b1738e8a89449a074312e8e077c2724d2277de9",
+    "project/sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744",
+    "readback.json": "f0d8ea8614f4db9801e246de8e028a7345cc1474f94aecb4c861d2e6be8beab2"
+  }
+}

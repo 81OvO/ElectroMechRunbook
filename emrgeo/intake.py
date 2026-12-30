@@ -270,8 +270,20 @@ def _load(path):
     hashes = _bind(files, spec, proof, rb, issue)
     raw = _strict(proof, save, rb, issue)
     wp = proof["case"] in ("WP", "WPT", "WM", "WD", "WU")
+    trigger = proof["case"] in ("AP", "AM", "AD", "AU")
     approval = None
-    if wp:
+    if trigger:
+        from trigger import verify
+        approval = verify({k: v for k, v in files.items() if k != "proof.json"}, proof,
+                          hashes["proof.json"], issue=issue)
+        from trigger_cost import project_coordinates
+        try:
+            approval["实装坐标"] = project_coordinates(root, proof["case"], files)
+        except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+            issue("INTAKE_MACHINE", "实装坐标复核失败", kind=type(exc).__name__)
+        if approval["对账判定"] != "通过":
+            issue("INTAKE_CHECK", "四层同版证据、实装或七件导出校验失败", details=approval["问题"])
+    elif wp:
         old_count = len(findings)
         approval = _worklight(files, spec, proof, issue)
         if approval["判定"] != "通过" and len(findings) == old_count:
@@ -291,10 +303,10 @@ def _load(path):
     report = dict(summary=summary, findings=findings, revision=revision, release=False,
                   raw_drc=raw, cli_version=proof["version"], proof_sha256=hashes["proof.json"],
                   archive_sha256=hashes["gerber.zip"])
-    if wp:
+    if wp or trigger:
         report["pcb_detail_counts"] = {stage: _pcb_details(row["drc"]) for stage, row in raw.items()}
         report["assembly_evidence"] = {key: approval[key] for key in
-                                       ("判定", "严格判定", "对账判定", "问题", "版次", "差异", "排除", "逐盘")
+                                       ("判定", "严格判定", "对账判定", "问题", "版次", "差异", "排除", "逐盘", "实装坐标")
                                        if key in approval}
     try:
         resolved, layers = capture(files, loads(files["project/project.eprj3"]), proof, plan, save, rb)
@@ -307,7 +319,7 @@ def _load(path):
         return ctx, dict(report, status="fail")
     try:
         board = adapt(plan, rb, identity, profile, pcb_bytes=files[resolved.name])
-        params = {"approval": approval} if wp else {}
+        params = {"approval": approval} if wp or trigger else {}
         report.update(bindings(files, rb, board, issue, **params), layers=layers)
     except (ValueError, TypeError, KeyError, IndexError, ArithmeticError, BadZipFile) as exc:
         if not wp:

@@ -1,10 +1,11 @@
 """Verify printed WP markings and the complete per-pad mask/paste ledger."""
 from collections import defaultdict
-from math import cos, sin, tau
+from math import cos, pi, sin, tau
 
 import shapely as sh
 
 from wp_contract import marks
+from .assembly.radial import measure
 
 # Bound plotting to the physical 4.5 metric grid. No process allowance here.
 _HALF = .000005 + 1e-11
@@ -106,7 +107,9 @@ def _mask_features(board, cam, windows, ink, findings):
             nominal = board["geometry_check"]["pad_measurements"][label]["native_mm"]
             x, y = nominal
             poly = row["poly"]
-            require_polygon = (row["op"] == "region" and poly.geom_type == "Polygon"
+            drill = holes[label]
+            radial = measure(row, drill)
+            require_polygon = (radial["source"] == "G36_G01" and poly.geom_type == "Polygon"
                                and not poly.interiors and len(poly.exterior.coords) == 513)
             error = None
             if require_polygon:
@@ -117,20 +120,20 @@ def _mask_features(board, cam, windows, ink, findings):
                             for i, (a, b) in enumerate(poly.exterior.coords[:-1]))
             record = dict(uid=label, face=side, op=row["op"], max_axis_error_mm=error,
                           bounds_mm=poly.bounds, line=row["line"], expected_sides=512)
-            drill = holes[label]
             center = sh.Point(drill["xy"])
             segment = sh.shortest_line(center, poly.boundary)
             radius = segment.length if poly.covers(center) else -segment.length
-            actual = radius-drill["d"]/2
             x0, y0, x1, y1 = poly.bounds
             record.update(center_mm=drill["xy"], hole_diameter_mm=drill["d"],
-                          nearest_mm=list(segment.coords[-1]), diameter_bounds_mm=[x1-x0, y1-y0],
-                          actual_mm=actual, rule_mm=.04, margin_mm=actual-.04,
+                          diameter_bounds_mm=[x1-x0, y1-y0], mesh_mm=radius-drill["d"]/2, **radial,
                           vertices=len(poly.exterior.coords)-1 if poly.geom_type == "Polygon" else None)
-            if actual < .04:
+            # These references explain the discrepancy. Neither replaces the plot.
+            record.update(nominal_circle_mm=.04, nominal_shortfall_nm=-1e6*radial["margin_mm"],
+                          ideal_512_sag_nm=1e6*.34*(1-cos(pi/512)))
+            if radial["below_limit"]:
                 findings.append(dict(code="WP_MASK_RADIAL", **record,
                                      message="实导定位孔阻焊最小径向扩量不足 0.04 mm，保留工艺受阻。",
-                                     unverified="以钻表孔心、刀径和阻焊实导全边测量，未计制造补偿与公差。"))
+                                     unverified="按孔心、刀径及开口原语核对，未计制造补偿与公差。"))
             readings[label + ":" + side] = record
             if error is None or error > _HALF + 2*.0254*5e-8:
                 findings.append(dict(code="WP_MASK_LOCATOR", message="定位孔双面阻焊实际轮廓不符", **record))
@@ -151,10 +154,10 @@ def screen(ctx, windows, ink):
     ledger = _pads(ctx["board"], windows, findings)
     marks = _silk(ctx["spec"]["revision"], ink, findings)
     masks = _mask_features(ctx["board"], ctx["cam"], windows, ink, findings)
-    radial = [r["actual_mm"] for r in masks.values() if "actual_mm" in r]
+    radial = [r for r in masks.values() if "actual_mm" in r]
     return dict(status="fail" if findings else "pass", findings=findings,
                 summary=dict(physical_contacts=len(ledger), silk_marks=len(marks), wp_errors=len(findings),
-                             locator_mask_below=sum(x < .04 for x in radial),
-                             min_locator_mask_radial_mm=min(radial, default=None)),
+                             locator_mask_below=sum(r["below_limit"] for r in radial),
+                             min_locator_mask_radial_mm=min((r["actual_mm"] for r in radial), default=None)),
                 pads=ledger, marks=marks, masks=masks,
                 scope="印刷图元按实际轮廓、包络、盘位与网逐项核对。文字仅验字框与原生内容，未作字形识读。")

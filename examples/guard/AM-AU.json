@@ -1,0 +1,28 @@
+{
+  "schema": "guard-trigger-v1",
+  "baseline": "../AM/native/project",
+  "current": "../AM/native/project",
+  "rollback": "../AM/rollback",
+  "candidate": "../AU/native/project",
+  "request": {
+    "parent": "AM",
+    "target": "AU",
+    "move": {},
+    "fixture_j4_mm": [
+      30,
+      2
+    ]
+  },
+  "baseline_files": {
+    "pcb/Trigger.epcb2": "c7258e19bdc520e75e023520e3e4d87e73069ad87d2034174fe26ee8eb9ae12a",
+    "project.eprj3": "3961f25f669703ff89c2330c1df1985b462e7388f55647b8e4c9b757d2a2f6ba",
+    "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+    "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+  },
+  "candidate_files": {
+    "pcb/Trigger.epcb2": "a87006a3a10cbc6c818fe4487cccee20f05f2ec799b266f057224d25a05e80e6",
+    "project.eprj3": "c9bcfadbd54bd040f52384b3153ee242a58bc97557940cdaed0d19b01181e8eb",
+    "sch/TriggerA/Control.esch2": "666b905e790ba83fe19576083b1738e8a89449a074312e8e077c2724d2277de9",
+    "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+  }
+}

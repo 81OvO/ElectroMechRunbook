@@ -252,6 +252,7 @@ def compare(left, right, *, full=False):
     relation = "unverified"
     complete = before["complete"] and after["complete"]
     wp = any(ctx.get("board", {}).get("geometry_check", {}).get("worklight") for ctx in (a, b))
+    trigger = any(ctx.get("board", {}).get("geometry_check", {}).get("trigger") for ctx in (a, b))
     if not complete:
         reasons.append("incomplete")
     for side, report in (("before", before), ("after", after)):
@@ -266,6 +267,10 @@ def compare(left, right, *, full=False):
             relation = _relation(prev, curr)
             if relation == "parent_mismatch":
                 reasons.append("parent_project")
+            elif trigger:
+                from trigger import PARENTS
+                if relation != "direct" or PARENTS.get(curr["case"]) != prev["case"]:
+                    reasons.append("direct_parent")
             elif wp:
                 from wp_contract import PARENTS
                 if relation != "direct" or PARENTS.get(curr["case"]) != prev["case"]:
@@ -288,8 +293,11 @@ def compare(left, right, *, full=False):
     result["changes"] = {"components": _components(a["board"], b["board"]),
                          "tracks": _tracks(a["board"], b["board"]),
                          "metrics": _metrics(before["stages"], after["stages"])}
-    if wp:
-        from .wp_delta import compare_images
+    if wp or trigger:
+        if trigger:
+            from .trigger import compare_images
+        else:
+            from .wp_delta import compare_images
         measured, problems = compare_images(a, b)
         result["changes"]["manufacturing"] = measured
         if problems:

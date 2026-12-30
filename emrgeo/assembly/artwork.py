@@ -100,6 +100,9 @@ def _region(paths):
 def _parse(raw, header):
     """One Gerber statement per line. Preserve unmerged dark ordinals."""
     seen, tools, output = set(), {}, []
+    # Keep source primitives apart from the mesh used in area/intersection tests.
+    circles = {}
+    tick = None
     section, mode, point, tool, paths = "", "1", None, None, None
     multi, macro, done = False, False, False
     max_radial = 0.0
@@ -142,6 +145,8 @@ def _parse(raw, header):
             _check(m and paths is None and m[1] not in tools, f"unsupported/duplicate aperture L{line}")
             args = list(map(float, m[3].split("X")))
             tools[m[1]] = (m[2], args, _image(m[2], args, macro))
+            if m[2] == "C":
+                circles[m[1]] = m[3]
             continue
         if token.startswith(("G54", "D")):
             m = _TOOL.fullmatch(token)
@@ -150,35 +155,40 @@ def _parse(raw, header):
             continue
         if token == "G36*":
             _check(paths is None, "nested G36")
-            paths, first_line = [], line
+            paths, boundaries, first_line = [], [], line
             continue
         if token == "G37*":
             _check(paths is not None, "unexpected G37")
             output.append(dict(op="region", poly=_region(paths), section=section, line=first_line,
-                               end_line=line, tool=None))
+                               end_line=line, tool=None, boundaries=boundaries))
             paths = None
             continue
         m = _COORD.fullmatch(token)
         _check(m, f"unsupported statement L{line}: {token[:90]}")
         interpolation, x, y, i, j, command = m.groups()
         mode = interpolation or mode
-        start, point = point, (int(x) / 100000, int(y) / 100000)
+        prev, tick = tick, (int(x), int(y))
+        start, point = point, (tick[0] / 100000, tick[1] / 100000)
         _check(i is None or command == "1" and mode != "1", f"unexpected center offset L{line}")
         if command == "2":
             if paths is not None:
                 paths.append([point])
+                boundaries.append([])
             continue
         if command == "3":
             _check(tool and paths is None, f"flash without tool or inside region L{line}")
             shape, _, im = tools[tool]
             output.append(dict(op="flash", poly=translate(im, *point), section=section, line=line,
                                tool=tool, shape=shape))
+            if shape == "C":
+                output[-1].update(flash_ticks=tick, diameter_text=circles[tool])
             continue
         _check(start is not None, f"draw without position L{line}")
         if mode == "1":
             if paths is not None:
                 _check(paths, "region missing D02")
                 paths[-1].append(point)
+                boundaries[-1].append((prev, tick, None, None, line))
                 continue
             axis = [start, point]
         else:
@@ -188,6 +198,8 @@ def _parse(raw, header):
             if paths is not None:
                 _check(paths, "region missing D02")
                 paths[-1].extend(axis[1:])
+                center = (prev[0] + int(i), prev[1] + int(j))
+                boundaries[-1].append((prev, tick, center, mode == "3", line))
                 continue
         _check(tool and tools[tool][0] == "C", f"draw requires circular aperture L{line}")
         width = tools[tool][1][0]

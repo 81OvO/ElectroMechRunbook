@@ -97,7 +97,7 @@ def _missing(data):
     ids = set()
     if bundle is not None:
         fields(bundle, ("path", "at", "bus_layers", "assume_equipotential", "vias"),
-               "bundle.", ("common_via",))
+               "bundle.", ("common_via", "common_slot"))
         if bundle.get("path") is not None:
             _check(bundle["path"] in _PATHS, "bundle.path")
         if bundle.get("at") is not None:
@@ -130,6 +130,9 @@ def _missing(data):
         if bundle.get("common_via") is not None:
             _label(bundle["common_via"], "bundle.common_via")
             _check(bundle["common_via"] not in ids, "bundle.common_via 与支路 ID 重复")
+        if "common_slot" in bundle:
+            _label(bundle["common_slot"], "bundle.common_slot")
+            _check("common_via" not in bundle and bundle["common_slot"] not in ids, "bundle.common_slot")
     ohms = data.get("via_uohm")
     if ohms is not None:
         _check(isinstance(ohms, dict), "via_uohm")
@@ -221,6 +224,10 @@ def fixture(path):
     return result, ctx
 
 
+# Fixed port experiment, independent of the sidecar. No physical test or load is implied.
+_WM_LOOP = dict(name="WM_USB_PORTS", power=["J1.A4+B9", "F1.1"], ground=["D1.A", "J1.A1+B12"])
+
+
 def _snapshot(data, ctx, result):
     """Require the inspected proof and the post-drill archive from that same proof."""
     spec, board = ctx["spec"], ctx["board"]
@@ -245,7 +252,19 @@ def _snapshot(data, ctx, result):
     _require(spec["units"] == board["units"] == cam["units"] == "mm"
              and cam["id"] == board["id"] == data["board"] and cam["layers"] == board["layers"],
              "MISMATCH", "board", "板名、单位或层数不符")
-    loops = [item for item in board["loops"] if item["name"] == data["loop"]]
+    planned = board["loops"]
+    if (board["id"], spec["revision"]) == ("WorklightA", "WM"):
+        _require(not synthetic and board["layers"] == 2 and not planned
+                 and board["geometry_check"]["worklight"] and board["geometry_check"]["native_verified"],
+                 "UNKNOWN", "loop", "需要原生 WM 双层实件与独立端口约定")
+        planned = [_WM_LOOP]
+        _require(data["bundle"]["path"] == "return" and data["bundle"]["at"] == "D1.A"
+                 and data["bundle"].get("common_slot") == "J1.SH1",
+                 "MISMATCH", "bundle", "WM 仅核 D1.A 回地孔束及 J1.SH1 共用镀槽")
+    else:
+        _require("common_slot" not in data["bundle"], "OUT_OF_SCOPE", "bundle.common_slot",
+                 "共用镀槽只适用于 WM 端口算例")
+    loops = [item for item in planned if item["name"] == data["loop"]]
     _require(len(loops) == 1 and loops[0]["power"] == data["supply"]["pads"]
              and loops[0]["ground"] == data["return"]["pads"]
              and data["supply"]["net"] != data["return"]["net"],
@@ -260,6 +279,40 @@ def _snapshot(data, ctx, result):
     _require(not cam["ties"] and data["bundle"]["assume_equipotential"],
              "OUT_OF_SCOPE", "bundle", "需要无网络短接器的两等电位节点模型")
     return board, metal, cam
+
+
+def _wm_drills(board, drills, vias):
+    """Bind the four plated slots independently. Never count them as round vias."""
+    from wp_contract import DRILLS
+
+    slots = {p["uid"]: p for part in board["components"] for p in part["pads"]
+             if p["net"] == "GND" and p["drill"]}
+    _require(slots.keys() == {k for k in DRILLS if k.startswith("J1.SH")}
+             and len(drills) == len(vias) + len(slots)
+             and {d["expected"] for d in drills} == vias.keys() | slots.keys(),
+             "MISMATCH", "return", "WM 接地圆孔或四个镀槽的集合不符")
+    for d in drills:
+        tag = d["expected"]
+        _require(d["plated"] is True and (d["lo"], d["hi"]) == (1, 2)
+                 and d["layers"] == [1, 2], "MISMATCH", tag, "WM 接地孔槽未跨两层")
+        if tag in slots:
+            pad = slots[tag]
+            x, y, width, height = DRILLS[tag]
+            dy = (height - width) / 2
+            ends = [[x, round(y-dy, 3)], [x, round(y+dy, 3)]]
+            _require(pad["plated"] and pad["layers"] == [1, 2]
+                     and (pad["x"], pad["y"], pad["drill_w"], pad["drill_h"]) == DRILLS[tag]
+                     and sorted([d["a"], d["b"]]) == ends and d["d"] == width and d["xy"] == [x,y],
+                     "MISMATCH", tag, "镀槽位置或尺寸不符")
+        else:
+            via = vias[tag]
+            # Native WP centres and diameters use a 0.0001 mil grid. Match the
+            # exported drill and the native observation on that same grid.
+            _require((via["lo"], via["hi"]) == (1, 2) and d["a"] == d["b"] == d["xy"]
+                     and all(round(via[key]/.00000254) == round(value/.00000254)
+                             for key, value in zip(("x", "y", "drill"), [*d["xy"], d["d"]])),
+                     "MISMATCH", tag, "WM 实钻与原生过孔不符")
+    return slots
 
 
 def _resolve(path, data, board, metal, cam):
@@ -296,13 +349,15 @@ def _resolve(path, data, board, metal, cam):
     # plate() updates its drill rows. Keep the original CAM snapshot immutable.
     drills = [dict(d) for d in cam["drills"] if d["net"] == name]
     vias = {f"v{i}": v for i, v in enumerate(board["vias"]) if v["net"] == name}
-    _require(len(drills) == len(vias) and {d["expected"] for d in drills} == vias.keys(),
+    wm = board["id"] == "WorklightA" and data["revision"] == "WM" and name == "GND"
+    slots = _wm_drills(board, drills, vias) if wm else {}
+    _require(wm or (len(drills) == len(vias) and {d["expected"] for d in drills} == vias.keys()),
              "OUT_OF_SCOPE", path, "孔表不一致或包含非过孔的跨层连接")
     links = {}
     incidence = defaultdict(set)
     if drills:
         failures = []
-        for d in drills:
+        for d in ([] if wm else drills):
             v = vias[d["expected"]]
             _require(d["plated"] is True and d["a"] == d["b"] == d["xy"]
                      and (d["lo"], d["hi"]) == (v["lo"], v["hi"]) == (1, board["layers"])
@@ -317,6 +372,8 @@ def _resolve(path, data, board, metal, cam):
             links[tag] = dict(id=tag, net=name, xy_mm=d["xy"], span=[d["lo"], d["hi"]],
                               drill_mm=d["d"], cam_drill_index=d["index"],
                               islands={str(copper.pieces[n]["layer"]): n for n in nodes})
+            if tag in slots:
+                links[tag].update(kind="plated_slot", ends_mm=[d["a"], d["b"]])
             for n in nodes:
                 incidence[n].add(tag)
     a, b = (endpoints[uid]["island"] for uid in pads)
@@ -341,7 +398,7 @@ def _bind(data, ctx, result):
     tags = [row["id"] for row in bundle["vias"]]
     for row in bundle["vias"]:
         tag = row["id"]
-        _require(tag in links and row["span"] == links[tag]["span"]
+        _require(tag in links and "kind" not in links[tag] and row["span"] == links[tag]["span"]
                  and all(_number(x, tag, positive=False) == _number(y, tag, positive=False)
                          for x, y in zip(row["xy_mm"], links[tag]["xy_mm"])),
                  "MISMATCH", tag, "孔 ID、孔位、网络或层跨与制造包不符")
@@ -361,7 +418,8 @@ def _bind(data, ctx, result):
             _require((side["net"], int(layer)) in planes
                      and incidence[node] == incidence[next(iter(bus.values()))],
                      "OUT_OF_SCOPE", "bundle.bus_layers", "多层公共面缺少相同孔集或原生平面依据")
-    common = bundle.get("common_via")
+    slot = bundle.get("common_slot")
+    common = slot or bundle.get("common_via")
     if far in bus.values():
         _require(common is None, "MISMATCH", "bundle.common_via", "远端已在公共面，不能另计共用孔")
     else:
@@ -373,9 +431,14 @@ def _bind(data, ctx, result):
     known = {near, far, *bus.values()}
     _require(all(node in known or len(edges) == 1 for node, edges in incidence.items()),
              "OUT_OF_SCOPE", path, "发现额外跨孔节点，需要独立网状求解")
-    return {path: side, other: plain, "loop": data["loop"], "near_pad": at,
+    evidence = {path: side, other: plain, "loop": data["loop"], "near_pad": at,
             "bus_islands": bus, "bundle_path": path, "vias": [links[t] for t in tags],
-            "common_via": links.get(common), "assume_equipotential": True}
+            "common_via": None if slot else links.get(common), "assume_equipotential": True}
+    if slot:
+        evidence.update(common_slot=links[slot], scope=(
+            "仅 WM 的 VBUS 顶层直连与 D1.A 回地双孔。假设独立端口负载、单侧接触，"
+            "J1.SH1 镀槽计入共用回阻。未计算共用槽开路、其他负载或整机载流。"))
+    return evidence
 
 
 def _cases(data, evidence, issues):

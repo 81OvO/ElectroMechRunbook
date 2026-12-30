@@ -1,0 +1,1239 @@
+{
+    "version": "2.0.0",
+    "projectId": "4cff5ca9843c737bc14a70eb0bdaa043c2b942d389ab2c261bb238d32178e210",
+    "components": {
+        "ta-U1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "U1",
+                "Device": "c57b36d6645a1a7f",
+                "Footprint": "8ddd6351a8f3477a",
+                "PCB Layer": "Default",
+                "Symbol": "d4968d7f74449137",
+                "Unique ID": "ta-U1",
+                "Name": "SN74LVC1G17DBVR",
+                "Value": "LVC1G17",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "SN74LVC1G17DBVR",
+                "Manufacturer": "TI",
+                "EMR_CandidateSKU": "C7836",
+                "Group ID": "",
+                "Channel ID": "$1I1",
+                "Reuse Block": "",
+                "DeviceName": "SN74LVC1G17DBVR",
+                "FootprintName": "TA-DBV5"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "NC",
+                    "number": "1",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "A",
+                    "number": "2",
+                    "net": "IN1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "G",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "Y",
+                    "number": "4",
+                    "net": "DRV1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "VCC",
+                    "number": "5",
+                    "net": "V3P3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                }
+            }
+        },
+        "ta-C1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C1",
+                "Device": "61500c94dd71c5f5",
+                "Footprint": "ec0cf856b0739d93",
+                "PCB Layer": "Default",
+                "Symbol": "affff09eb0f978a9",
+                "Unique ID": "ta-C1",
+                "Name": "CC0603KRX7R9BB104",
+                "Value": "100n",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "CC0603KRX7R9BB104",
+                "Manufacturer": "YAGEO",
+                "EMR_CandidateSKU": "C14663",
+                "Group ID": "",
+                "Channel ID": "$1I2",
+                "Reuse Block": "",
+                "DeviceName": "CC0603KRX7R9BB104",
+                "FootprintName": "TA-C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "V",
+                    "number": "1",
+                    "net": "V3P3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "G",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-R1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R1",
+                "Device": "87cd81a879945c2d",
+                "Footprint": "8134105361385dce",
+                "PCB Layer": "Default",
+                "Symbol": "a2e404158257564e",
+                "Unique ID": "ta-R1",
+                "Name": "0603WAF330JT5E",
+                "Value": "33",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "0603WAF330JT5E",
+                "Manufacturer": "UNI-ROYAL",
+                "EMR_CandidateSKU": "C23140",
+                "Group ID": "",
+                "Channel ID": "$1I3",
+                "Reuse Block": "",
+                "DeviceName": "0603WAF330JT5E",
+                "FootprintName": "TA-R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "Y",
+                    "number": "1",
+                    "net": "DRV1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "T",
+                    "number": "2",
+                    "net": "OUT1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-R3": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R3",
+                "Device": "af23233201fa5e4a",
+                "Footprint": "9f059caa139b7209",
+                "PCB Layer": "Default",
+                "Symbol": "c4afe711e56050f8",
+                "Unique ID": "ta-R3",
+                "Name": "0603WAF1002T5E",
+                "Value": "10k",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "0603WAF1002T5E",
+                "Manufacturer": "UNI-ROYAL",
+                "EMR_CandidateSKU": "C25804",
+                "Group ID": "",
+                "Channel ID": "$1I4",
+                "Reuse Block": "",
+                "DeviceName": "0603WAF1002T5E",
+                "FootprintName": "TA-R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "A",
+                    "number": "1",
+                    "net": "IN1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "G",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-J1": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J1",
+                "Device": "1e6fc25533859710",
+                "Footprint": "c2870e277d31f648",
+                "PCB Layer": "Default",
+                "Symbol": "9527d605120870ad",
+                "Unique ID": "ta-J1",
+                "Name": "GSG test port",
+                "Value": "IN1 5V",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "TRIGGER-A",
+                "Group ID": "",
+                "Channel ID": "$1I5",
+                "Reuse Block": "",
+                "DeviceName": "GSG test port",
+                "FootprintName": "TA-GSG3"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "G",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "IN",
+                    "number": "2",
+                    "net": "IN1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "G",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "ta-D1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "D1",
+                "Device": "d421d861c6ed202e",
+                "Footprint": "1e32169d9064f0fe",
+                "PCB Layer": "Default",
+                "Symbol": "1eb30c2898019709",
+                "Unique ID": "ta-D1",
+                "Name": "TPD1E05U06DPYR",
+                "Value": "TPD1",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "TPD1E05U06DPYR",
+                "Manufacturer": "TI",
+                "EMR_CandidateSKU": "C436349",
+                "Group ID": "",
+                "Channel ID": "$1I6",
+                "Reuse Block": "",
+                "DeviceName": "TPD1E05U06DPYR",
+                "FootprintName": "TA-DPY2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "IO",
+                    "number": "1",
+                    "net": "IN1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "G",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-J3": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J3",
+                "Device": "68672087efdb65f2",
+                "Footprint": "fd13f9d257e44cf4",
+                "PCB Layer": "Default",
+                "Symbol": "9b8ed0e537d46070",
+                "Unique ID": "ta-J3",
+                "Name": "GSG test port",
+                "Value": "OUT1 3V3",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "TRIGGER-A",
+                "Group ID": "",
+                "Channel ID": "$1I7",
+                "Reuse Block": "",
+                "DeviceName": "GSG test port",
+                "FootprintName": "TA-GSG3"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "G",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "OUT",
+                    "number": "2",
+                    "net": "OUT1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "G",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "ta-D3": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "D3",
+                "Device": "5855e300798610a2",
+                "Footprint": "b06b8889a8e4aba1",
+                "PCB Layer": "Default",
+                "Symbol": "6e2759eeb1ab5aa5",
+                "Unique ID": "ta-D3",
+                "Name": "TPD1E05U06DPYR",
+                "Value": "TPD1",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "TPD1E05U06DPYR",
+                "Manufacturer": "TI",
+                "EMR_CandidateSKU": "C436349",
+                "Group ID": "",
+                "Channel ID": "$1I8",
+                "Reuse Block": "",
+                "DeviceName": "TPD1E05U06DPYR",
+                "FootprintName": "TA-DPY2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "IO",
+                    "number": "1",
+                    "net": "OUT1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "G",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-U2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "U2",
+                "Device": "dd112254a8299acc",
+                "Footprint": "621c0eaef0796076",
+                "PCB Layer": "Default",
+                "Symbol": "a4f1f02e27fe5c88",
+                "Unique ID": "ta-U2",
+                "Name": "SN74LVC1G17DBVR",
+                "Value": "LVC1G17",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "SN74LVC1G17DBVR",
+                "Manufacturer": "TI",
+                "EMR_CandidateSKU": "C7836",
+                "Group ID": "",
+                "Channel ID": "$1I9",
+                "Reuse Block": "",
+                "DeviceName": "SN74LVC1G17DBVR",
+                "FootprintName": "TA-DBV5"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "NC",
+                    "number": "1",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "A",
+                    "number": "2",
+                    "net": "IN2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "G",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "Y",
+                    "number": "4",
+                    "net": "DRV2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "VCC",
+                    "number": "5",
+                    "net": "V3P3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                }
+            }
+        },
+        "ta-C2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C2",
+                "Device": "013df9c0e5549fa2",
+                "Footprint": "66639752bc3f4352",
+                "PCB Layer": "Default",
+                "Symbol": "6cc12decc0e46d54",
+                "Unique ID": "ta-C2",
+                "Name": "CC0603KRX7R9BB104",
+                "Value": "100n",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "CC0603KRX7R9BB104",
+                "Manufacturer": "YAGEO",
+                "EMR_CandidateSKU": "C14663",
+                "Group ID": "",
+                "Channel ID": "$1I10",
+                "Reuse Block": "",
+                "DeviceName": "CC0603KRX7R9BB104",
+                "FootprintName": "TA-C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "V",
+                    "number": "1",
+                    "net": "V3P3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "G",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-R2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R2",
+                "Device": "8389f258ed1d0bcd",
+                "Footprint": "442d78bc4dc67f5d",
+                "PCB Layer": "Default",
+                "Symbol": "0e02c2fa47a56882",
+                "Unique ID": "ta-R2",
+                "Name": "0603WAF330JT5E",
+                "Value": "33",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "0603WAF330JT5E",
+                "Manufacturer": "UNI-ROYAL",
+                "EMR_CandidateSKU": "C23140",
+                "Group ID": "",
+                "Channel ID": "$1I11",
+                "Reuse Block": "",
+                "DeviceName": "0603WAF330JT5E",
+                "FootprintName": "TA-R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "Y",
+                    "number": "1",
+                    "net": "DRV2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "T",
+                    "number": "2",
+                    "net": "OUT2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-R4": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R4",
+                "Device": "9f9df9a24e20db70",
+                "Footprint": "bcd2b4c8b04bc73c",
+                "PCB Layer": "Default",
+                "Symbol": "4651f5c5bc58c0bc",
+                "Unique ID": "ta-R4",
+                "Name": "0603WAF1002T5E",
+                "Value": "10k",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "0603WAF1002T5E",
+                "Manufacturer": "UNI-ROYAL",
+                "EMR_CandidateSKU": "C25804",
+                "Group ID": "",
+                "Channel ID": "$1I12",
+                "Reuse Block": "",
+                "DeviceName": "0603WAF1002T5E",
+                "FootprintName": "TA-R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "A",
+                    "number": "1",
+                    "net": "IN2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "G",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-J2": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J2",
+                "Device": "b9a6df2ab4517dbf",
+                "Footprint": "1742f760ea68f808",
+                "PCB Layer": "Default",
+                "Symbol": "c4d9f972e2458c25",
+                "Unique ID": "ta-J2",
+                "Name": "GSG test port",
+                "Value": "IN2 5V",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "TRIGGER-A",
+                "Group ID": "",
+                "Channel ID": "$1I13",
+                "Reuse Block": "",
+                "DeviceName": "GSG test port",
+                "FootprintName": "TA-GSG3"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "G",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "IN",
+                    "number": "2",
+                    "net": "IN2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "G",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "ta-D2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "D2",
+                "Device": "7f618af57553d512",
+                "Footprint": "6039e93f43cadd36",
+                "PCB Layer": "Default",
+                "Symbol": "ef222d7eec8f49e9",
+                "Unique ID": "ta-D2",
+                "Name": "TPD1E05U06DPYR",
+                "Value": "TPD1",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "TPD1E05U06DPYR",
+                "Manufacturer": "TI",
+                "EMR_CandidateSKU": "C436349",
+                "Group ID": "",
+                "Channel ID": "$1I14",
+                "Reuse Block": "",
+                "DeviceName": "TPD1E05U06DPYR",
+                "FootprintName": "TA-DPY2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "IO",
+                    "number": "1",
+                    "net": "IN2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "G",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-J4": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J4",
+                "Device": "832ac5a8105a4c77",
+                "Footprint": "bba3eb014baf19a0",
+                "PCB Layer": "Default",
+                "Symbol": "a0f1adb90ab702d2",
+                "Unique ID": "ta-J4",
+                "Name": "GSG test port",
+                "Value": "OUT2 3V3",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "TRIGGER-A",
+                "Group ID": "",
+                "Channel ID": "$1I15",
+                "Reuse Block": "",
+                "DeviceName": "GSG test port",
+                "FootprintName": "TA-GSG3"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "G",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "OUT",
+                    "number": "2",
+                    "net": "OUT2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "G",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "ta-D4": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "D4",
+                "Device": "7ca3088ef3554203",
+                "Footprint": "310142026f7cdc98",
+                "PCB Layer": "Default",
+                "Symbol": "0fac669b1cc2bfca",
+                "Unique ID": "ta-D4",
+                "Name": "TPD1E05U06DPYR",
+                "Value": "TPD1",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "TPD1E05U06DPYR",
+                "Manufacturer": "TI",
+                "EMR_CandidateSKU": "C436349",
+                "Group ID": "",
+                "Channel ID": "$1I16",
+                "Reuse Block": "",
+                "DeviceName": "TPD1E05U06DPYR",
+                "FootprintName": "TA-DPY2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "IO",
+                    "number": "1",
+                    "net": "OUT2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "G",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-J5": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J5",
+                "Device": "9fa5449dcba82e70",
+                "Footprint": "2219e76b7249d2c1",
+                "PCB Layer": "Default",
+                "Symbol": "e2c58014e11cdaeb",
+                "Unique ID": "ta-J5",
+                "Name": "GSG test port",
+                "Value": "3V3 ONLY",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "TRIGGER-A",
+                "Group ID": "",
+                "Channel ID": "$1I17",
+                "Reuse Block": "",
+                "DeviceName": "GSG test port",
+                "FootprintName": "TA-GSG3"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "G",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "3V3",
+                    "number": "2",
+                    "net": "V3P3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "G",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "ta-D5": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "D5",
+                "Device": "3479de16aec3e24c",
+                "Footprint": "711e2490243012ea",
+                "PCB Layer": "Default",
+                "Symbol": "083dc8896c1cd813",
+                "Unique ID": "ta-D5",
+                "Name": "TPD1E05U06DPYR",
+                "Value": "TPD1",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "TPD1E05U06DPYR",
+                "Manufacturer": "TI",
+                "EMR_CandidateSKU": "C436349",
+                "Group ID": "",
+                "Channel ID": "$1I18",
+                "Reuse Block": "",
+                "DeviceName": "TPD1E05U06DPYR",
+                "FootprintName": "TA-DPY2"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "IO",
+                    "number": "1",
+                    "net": "V3P3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "G",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-C3": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C3",
+                "Device": "d85f62b7c6d26a06",
+                "Footprint": "40295a8d069c2e84",
+                "PCB Layer": "Default",
+                "Symbol": "8636d648eaa215bc",
+                "Unique ID": "ta-C3",
+                "Name": "CL10A106KP8NNNC",
+                "Value": "10u",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "CL10A106KP8NNNC",
+                "Manufacturer": "SAMSUNG",
+                "EMR_CandidateSKU": "C19702",
+                "Group ID": "",
+                "Channel ID": "$1I19",
+                "Reuse Block": "",
+                "DeviceName": "CL10A106KP8NNNC",
+                "FootprintName": "TA-C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "V",
+                    "number": "1",
+                    "net": "V3P3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "G",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-R5": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R5",
+                "Device": "bd7cbab18a1dcd7c",
+                "Footprint": "147285a3878d1999",
+                "PCB Layer": "Default",
+                "Symbol": "e589d57240312288",
+                "Unique ID": "ta-R5",
+                "Name": "0603WAF1001T5E",
+                "Value": "1k",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "0603WAF1001T5E",
+                "Manufacturer": "UNI-ROYAL",
+                "EMR_CandidateSKU": "C21190",
+                "Group ID": "",
+                "Channel ID": "$1I20",
+                "Reuse Block": "",
+                "DeviceName": "0603WAF1001T5E",
+                "FootprintName": "TA-R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "V",
+                    "number": "1",
+                    "net": "V3P3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "A",
+                    "number": "2",
+                    "net": "LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "ta-HL1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "HL1",
+                "Device": "6fd33cccca0ca295",
+                "Footprint": "634748283a73af2c",
+                "PCB Layer": "Default",
+                "Symbol": "1e1b8f58e9f785b7",
+                "Unique ID": "ta-HL1",
+                "Name": "KT-0603R",
+                "Value": "RED",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "TRIGGER-A",
+                "Manufacturer Part": "KT-0603R",
+                "Manufacturer": "KENTO",
+                "EMR_CandidateSKU": "C2286",
+                "Group ID": "",
+                "Channel ID": "$1I21",
+                "Reuse Block": "",
+                "DeviceName": "KT-0603R",
+                "FootprintName": "TA-H0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "A",
+                    "number": "1",
+                    "net": "LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "K",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        }
+    },
+    "designRule": {
+        "trackPhysics": {
+            "copperThickness1oz": {
+                "name": "copperThickness1oz",
+                "isDefault": true,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.127,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            },
+            "copperThickness2oz": {
+                "name": "copperThickness2oz",
+                "isDefault": false,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.203,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            }
+        },
+        "netRule": {
+            "IN1": {
+                "net": "IN1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "V3P3": {
+                "net": "V3P3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "DRV1": {
+                "net": "DRV1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "OUT1": {
+                "net": "OUT1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "IN2": {
+                "net": "IN2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "DRV2": {
+                "net": "DRV2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "OUT2": {
+                "net": "OUT2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "LED": {
+                "net": "LED",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            }
+        }
+    },
+    "differentialPair": {},
+    "netClass": {},
+    "equalLengthNetGroup": {},
+    "differentialPairGroups": {}
+}

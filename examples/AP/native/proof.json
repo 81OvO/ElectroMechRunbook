@@ -1,0 +1,111 @@
+{
+  "schema": "native-v1",
+  "release": false,
+  "case": "AP",
+  "version": "4.1.128.eafc08c8",
+  "parent": null,
+  "parent_project": null,
+  "save": {
+    "tag": "AP04-save",
+    "action": "attach",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/Trigger.epcb2": "ce470f09e11bf39eb552c04136b71f08876a438df0a76470329012dbd91d7dba",
+      "project.eprj3": "d79feccf92af1c1184754542a5a35ed4abfa9895be706df99b03396e49cec743",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "input_project": {
+      "pcb/Trigger.epcb2": "9b6b89dc16b8dbde1984c4a6a4531afca8b60a581d12852547cd87f71ad88091",
+      "project.eprj3": "686dfcf89dcaa54d7c9a9ce4a59ace5fe82f91f7504ea59d0a2d1a3a9cb1d1ba",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "01062192b8cef4c93e021cfc8a9f695e6a939e6468ed6bbc7a2c4b24a1bc8540"
+    },
+    "source_project": {
+      "pcb/Trigger.epcb2": "9b6b89dc16b8dbde1984c4a6a4531afca8b60a581d12852547cd87f71ad88091",
+      "project.eprj3": "686dfcf89dcaa54d7c9a9ce4a59ace5fe82f91f7504ea59d0a2d1a3a9cb1d1ba",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "01062192b8cef4c93e021cfc8a9f695e6a939e6468ed6bbc7a2c4b24a1bc8540"
+    },
+    "utc": "2026-12-29T11:14:44.680704+00:00",
+    "closed": true,
+    "operation": "evidence/save.js",
+    "args": "evidence/save-args.json",
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "schSaved": true,
+    "pcbSaved": true,
+    "imported": true
+  },
+  "reopen": {
+    "tag": "AP04",
+    "action": "capture",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/Trigger.epcb2": "ce470f09e11bf39eb552c04136b71f08876a438df0a76470329012dbd91d7dba",
+      "project.eprj3": "d79feccf92af1c1184754542a5a35ed4abfa9895be706df99b03396e49cec743",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "input_project": {
+      "pcb/Trigger.epcb2": "ce470f09e11bf39eb552c04136b71f08876a438df0a76470329012dbd91d7dba",
+      "project.eprj3": "d79feccf92af1c1184754542a5a35ed4abfa9895be706df99b03396e49cec743",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "source_project": {
+      "pcb/Trigger.epcb2": "ce470f09e11bf39eb552c04136b71f08876a438df0a76470329012dbd91d7dba",
+      "project.eprj3": "d79feccf92af1c1184754542a5a35ed4abfa9895be706df99b03396e49cec743",
+      "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+      "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+    },
+    "utc": "2026-12-29T11:15:03.028729+00:00",
+    "closed": true,
+    "operation": "evidence/reopen.js",
+    "args": "evidence/reopen-args.json",
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "schSaved": null,
+    "pcbSaved": null,
+    "imported": null
+  },
+  "pre_save": [],
+  "files": {
+    "JLCEDA.net": "78b4cdad83e99e492f3771ac27e4c9a6c72106f486078fdfd370707bb7acb8fd",
+    "Protel2.net": "51c74132689d9b9ca26b880f2876a6027be1a945158846cbacb8ccc09442d791",
+    "bom.csv": "dd6fca181def95fc83a0eb97b3328f19f6e05e4edde9886a7e5d4e1d6da545b1",
+    "default.csv": "c147162a198c017718ab726b1bb64f931cb5ce2af91a5eb6fe25a027f89cfc1d",
+    "evidence/reopen-args.json": "a73b59bcb36b3ec3dc5313c8f1c5f3e8d97ed912f0feff219188938f7d6f7ff3",
+    "evidence/reopen.js": "d97a712fb28b9e44363d969ec135867a094ed524aa030311d6f2a3d062c3c59f",
+    "evidence/save-args.json": "e8c9f6d13c92897df469f077a4a8d136078d9acfa4f2c9a3a95b15061c44cb45",
+    "evidence/save.js": "82afbabb57f7c923081439253d2c94c1611f2b101043554b73943db9bba29c59",
+    "evidence/save.json": "843027df872114af1c20d7c5ec4302987ef5f71c5364a98405eded1be820df18",
+    "gerber.zip": "3953931ab5736be76abb71adf806c10782c37c26ca75e3a3ca13366b66e68e89",
+    "mil.csv": "4778ef18b5ca6de9e133c1a791f3d318970b53aa9c957bae35edaf40f8fedd84",
+    "plan.json": "4041c330420887037ec0b25a5358fe454fef97be7ce8f8bd7a38358c4153dc71",
+    "pnp.csv": "d10c68eced0c95ad9e4bc2f53216e0da94439481c2935750d09e1940721fa378",
+    "project/pcb/Trigger.epcb2": "ce470f09e11bf39eb552c04136b71f08876a438df0a76470329012dbd91d7dba",
+    "project/project.eprj3": "d79feccf92af1c1184754542a5a35ed4abfa9895be706df99b03396e49cec743",
+    "project/sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+    "project/sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744",
+    "readback.json": "17809ebe568f24591ae899561e2d4ff2941bf660debbfffc673f88b60fd20c4a"
+  }
+}

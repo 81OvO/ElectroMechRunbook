@@ -1,0 +1,931 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+TA-DBV5
+PARTTYPE
+SN74LVC1G17DBVR
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+U1
+Device
+SN74LVC1G17DBVR
+PCB Layer
+Default
+Symbol
+TA-U1
+Unique ID
+ta-U1
+Name
+SN74LVC1G17DBVR
+Value
+LVC1G17
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+SN74LVC1G17DBVR
+Manufacturer
+TI
+EMR_CandidateSKU
+C7836
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+TA-C0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C1
+Device
+CC0603KRX7R9BB104
+PCB Layer
+Default
+Symbol
+TA-C1
+Unique ID
+ta-C1
+Name
+CC0603KRX7R9BB104
+Value
+100n
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+CC0603KRX7R9BB104
+Manufacturer
+YAGEO
+EMR_CandidateSKU
+C14663
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+TA-R0603
+PARTTYPE
+0603WAF330JT5E
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R1
+Device
+0603WAF330JT5E
+PCB Layer
+Default
+Symbol
+TA-R1
+Unique ID
+ta-R1
+Name
+0603WAF330JT5E
+Value
+33
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+0603WAF330JT5E
+Manufacturer
+UNI-ROYAL
+EMR_CandidateSKU
+C23140
+
+*
+]
+[
+DESIGNATOR
+R3
+FOOTPRINT
+TA-R0603
+PARTTYPE
+0603WAF1002T5E
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R3
+Device
+0603WAF1002T5E
+PCB Layer
+Default
+Symbol
+TA-R3
+Unique ID
+ta-R3
+Name
+0603WAF1002T5E
+Value
+10k
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+0603WAF1002T5E
+Manufacturer
+UNI-ROYAL
+EMR_CandidateSKU
+C25804
+
+*
+]
+[
+DESIGNATOR
+J1
+FOOTPRINT
+TA-GSG3
+PARTTYPE
+GSG test port
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+J1
+Device
+GSG test port
+PCB Layer
+Default
+Symbol
+TA-J1
+Unique ID
+ta-J1
+Name
+GSG test port
+Value
+IN1 5V
+EMR_Fitted
+no
+EMR_Revision
+TRIGGER-A
+
+*
+]
+[
+DESIGNATOR
+D1
+FOOTPRINT
+TA-DPY2
+PARTTYPE
+TPD1E05U06DPYR
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D1
+Device
+TPD1E05U06DPYR
+PCB Layer
+Default
+Symbol
+TA-D1
+Unique ID
+ta-D1
+Name
+TPD1E05U06DPYR
+Value
+TPD1
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+TPD1E05U06DPYR
+Manufacturer
+TI
+EMR_CandidateSKU
+C436349
+
+*
+]
+[
+DESIGNATOR
+J3
+FOOTPRINT
+TA-GSG3
+PARTTYPE
+GSG test port
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+J3
+Device
+GSG test port
+PCB Layer
+Default
+Symbol
+TA-J3
+Unique ID
+ta-J3
+Name
+GSG test port
+Value
+OUT1 3V3
+EMR_Fitted
+no
+EMR_Revision
+TRIGGER-A
+
+*
+]
+[
+DESIGNATOR
+D3
+FOOTPRINT
+TA-DPY2
+PARTTYPE
+TPD1E05U06DPYR
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D3
+Device
+TPD1E05U06DPYR
+PCB Layer
+Default
+Symbol
+TA-D3
+Unique ID
+ta-D3
+Name
+TPD1E05U06DPYR
+Value
+TPD1
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+TPD1E05U06DPYR
+Manufacturer
+TI
+EMR_CandidateSKU
+C436349
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+TA-DBV5
+PARTTYPE
+SN74LVC1G17DBVR
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+U2
+Device
+SN74LVC1G17DBVR
+PCB Layer
+Default
+Symbol
+TA-U2
+Unique ID
+ta-U2
+Name
+SN74LVC1G17DBVR
+Value
+LVC1G17
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+SN74LVC1G17DBVR
+Manufacturer
+TI
+EMR_CandidateSKU
+C7836
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+TA-C0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C2
+Device
+CC0603KRX7R9BB104
+PCB Layer
+Default
+Symbol
+TA-C2
+Unique ID
+ta-C2
+Name
+CC0603KRX7R9BB104
+Value
+100n
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+CC0603KRX7R9BB104
+Manufacturer
+YAGEO
+EMR_CandidateSKU
+C14663
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+TA-R0603
+PARTTYPE
+0603WAF330JT5E
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R2
+Device
+0603WAF330JT5E
+PCB Layer
+Default
+Symbol
+TA-R2
+Unique ID
+ta-R2
+Name
+0603WAF330JT5E
+Value
+33
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+0603WAF330JT5E
+Manufacturer
+UNI-ROYAL
+EMR_CandidateSKU
+C23140
+
+*
+]
+[
+DESIGNATOR
+R4
+FOOTPRINT
+TA-R0603
+PARTTYPE
+0603WAF1002T5E
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R4
+Device
+0603WAF1002T5E
+PCB Layer
+Default
+Symbol
+TA-R4
+Unique ID
+ta-R4
+Name
+0603WAF1002T5E
+Value
+10k
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+0603WAF1002T5E
+Manufacturer
+UNI-ROYAL
+EMR_CandidateSKU
+C25804
+
+*
+]
+[
+DESIGNATOR
+J2
+FOOTPRINT
+TA-GSG3
+PARTTYPE
+GSG test port
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+J2
+Device
+GSG test port
+PCB Layer
+Default
+Symbol
+TA-J2
+Unique ID
+ta-J2
+Name
+GSG test port
+Value
+IN2 5V
+EMR_Fitted
+no
+EMR_Revision
+TRIGGER-A
+
+*
+]
+[
+DESIGNATOR
+D2
+FOOTPRINT
+TA-DPY2
+PARTTYPE
+TPD1E05U06DPYR
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D2
+Device
+TPD1E05U06DPYR
+PCB Layer
+Default
+Symbol
+TA-D2
+Unique ID
+ta-D2
+Name
+TPD1E05U06DPYR
+Value
+TPD1
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+TPD1E05U06DPYR
+Manufacturer
+TI
+EMR_CandidateSKU
+C436349
+
+*
+]
+[
+DESIGNATOR
+J4
+FOOTPRINT
+TA-GSG3
+PARTTYPE
+GSG test port
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+J4
+Device
+GSG test port
+PCB Layer
+Default
+Symbol
+TA-J4
+Unique ID
+ta-J4
+Name
+GSG test port
+Value
+OUT2 3V3
+EMR_Fitted
+no
+EMR_Revision
+TRIGGER-A
+
+*
+]
+[
+DESIGNATOR
+D4
+FOOTPRINT
+TA-DPY2
+PARTTYPE
+TPD1E05U06DPYR
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D4
+Device
+TPD1E05U06DPYR
+PCB Layer
+Default
+Symbol
+TA-D4
+Unique ID
+ta-D4
+Name
+TPD1E05U06DPYR
+Value
+TPD1
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+TPD1E05U06DPYR
+Manufacturer
+TI
+EMR_CandidateSKU
+C436349
+
+*
+]
+[
+DESIGNATOR
+J5
+FOOTPRINT
+TA-GSG3
+PARTTYPE
+GSG test port
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+J5
+Device
+GSG test port
+PCB Layer
+Default
+Symbol
+TA-J5
+Unique ID
+ta-J5
+Name
+GSG test port
+Value
+3V3 ONLY
+EMR_Fitted
+no
+EMR_Revision
+TRIGGER-A
+
+*
+]
+[
+DESIGNATOR
+D5
+FOOTPRINT
+TA-DPY2
+PARTTYPE
+TPD1E05U06DPYR
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D5
+Device
+TPD1E05U06DPYR
+PCB Layer
+Default
+Symbol
+TA-D5
+Unique ID
+ta-D5
+Name
+TPD1E05U06DPYR
+Value
+TPD1
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+TPD1E05U06DPYR
+Manufacturer
+TI
+EMR_CandidateSKU
+C436349
+
+*
+]
+[
+DESIGNATOR
+C3
+FOOTPRINT
+TA-C0603
+PARTTYPE
+CL10A106KP8NNNC
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C3
+Device
+CL10A106KP8NNNC
+PCB Layer
+Default
+Symbol
+TA-C3
+Unique ID
+ta-C3
+Name
+CL10A106KP8NNNC
+Value
+10u
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+CL10A106KP8NNNC
+Manufacturer
+SAMSUNG
+EMR_CandidateSKU
+C19702
+
+*
+]
+[
+DESIGNATOR
+R5
+FOOTPRINT
+TA-R0603
+PARTTYPE
+0603WAF1001T5E
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R5
+Device
+0603WAF1001T5E
+PCB Layer
+Default
+Symbol
+TA-R5
+Unique ID
+ta-R5
+Name
+0603WAF1001T5E
+Value
+1k
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+0603WAF1001T5E
+Manufacturer
+UNI-ROYAL
+EMR_CandidateSKU
+C21190
+
+*
+]
+[
+DESIGNATOR
+HL1
+FOOTPRINT
+TA-H0603
+PARTTYPE
+KT-0603R
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+HL1
+Device
+KT-0603R
+PCB Layer
+Default
+Symbol
+TA-HL1
+Unique ID
+ta-HL1
+Name
+KT-0603R
+Value
+RED
+EMR_Fitted
+yes
+EMR_Revision
+TRIGGER-A
+Manufacturer Part
+KT-0603R
+Manufacturer
+KENTO
+EMR_CandidateSKU
+C2286
+
+*
+]
+(
+IN1 
+U1-2 SN74LVC1G17DBVR-A Input   
+R3-1 0603WAF1002T5E-A Passive 
+J1-2 GSG test port-IN Passive 
+D1-1 TPD1E05U06DPYR-IO Passive 
+)
+(
+GND 
+U1-3 SN74LVC1G17DBVR-G Passive 
+C1-2 CC0603KRX7R9BB104-G Passive 
+R3-2 0603WAF1002T5E-G Passive 
+J1-1 GSG test port-G Passive 
+J1-3 GSG test port-G Passive 
+D1-2 TPD1E05U06DPYR-G Passive 
+J3-1 GSG test port-G Passive 
+J3-3 GSG test port-G Passive 
+D3-2 TPD1E05U06DPYR-G Passive 
+U2-3 SN74LVC1G17DBVR-G Passive 
+C2-2 CC0603KRX7R9BB104-G Passive 
+R4-2 0603WAF1002T5E-G Passive 
+J2-1 GSG test port-G Passive 
+J2-3 GSG test port-G Passive 
+D2-2 TPD1E05U06DPYR-G Passive 
+J4-1 GSG test port-G Passive 
+J4-3 GSG test port-G Passive 
+D4-2 TPD1E05U06DPYR-G Passive 
+J5-1 GSG test port-G Passive 
+J5-3 GSG test port-G Passive 
+D5-2 TPD1E05U06DPYR-G Passive 
+C3-2 CL10A106KP8NNNC-G Passive 
+HL1-2 KT-0603R-K Passive 
+)
+(
+V3P3 
+U1-5 SN74LVC1G17DBVR-VCC Passive 
+C1-1 CC0603KRX7R9BB104-V Passive 
+U2-5 SN74LVC1G17DBVR-VCC Passive 
+C2-1 CC0603KRX7R9BB104-V Passive 
+J5-2 GSG test port-3V3 Passive 
+D5-1 TPD1E05U06DPYR-IO Passive 
+C3-1 CL10A106KP8NNNC-V Passive 
+R5-1 0603WAF1001T5E-V Passive 
+)
+(
+DRV1 
+U1-4 SN74LVC1G17DBVR-Y Output  
+R1-1 0603WAF330JT5E-Y Passive 
+)
+(
+OUT1 
+R1-2 0603WAF330JT5E-T Passive 
+J3-2 GSG test port-OUT Passive 
+D3-1 TPD1E05U06DPYR-IO Passive 
+)
+(
+IN2 
+U2-2 SN74LVC1G17DBVR-A Input   
+R4-1 0603WAF1002T5E-A Passive 
+J2-2 GSG test port-IN Passive 
+D2-1 TPD1E05U06DPYR-IO Passive 
+)
+(
+DRV2 
+U2-4 SN74LVC1G17DBVR-Y Output  
+R2-1 0603WAF330JT5E-Y Passive 
+)
+(
+OUT2 
+R2-2 0603WAF330JT5E-T Passive 
+J4-2 GSG test port-OUT Passive 
+D4-1 TPD1E05U06DPYR-IO Passive 
+)
+(
+LED 
+R5-2 0603WAF1001T5E-A Passive 
+HL1-1 KT-0603R-A Passive 
+)

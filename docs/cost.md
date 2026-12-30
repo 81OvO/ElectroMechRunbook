@@ -7,7 +7,7 @@ python -B emr.py plan examples/ready.json
 python -B emr.py check examples/ready.json --pcb examples/demo.epcb2
 ```
 
-`plan` 只读费用快照。`check` 还需嘉立创 EDA 专业版 CLI，可加 `--cli` 指定程序。本版仅在[约定的合成 .epcb2 结构](eda.md)上演示逐位号对账，不能直接读取常规完整 PCB。程序将示例板图与同版清单的完整料号逐项对比，保留订货后缀。报告列出板上缺件、多件、错料以及 CLI 版本和板图 SHA-256。板外件不参与位号核对。
+`plan` 只读费用快照。`check` 还需嘉立创 EDA 专业版 CLI，可加 `--cli` 指定程序。这里的 `--pcb` 仅支持[约定的合成 `.epcb2` 结构](eda.md)，不能直接读取常规完整 PCB。另一个入口 [`--project`](check.md) 只接受规定的工程及同版证据，按离线流程复核。程序将示例板图与同版清单的完整料号逐项对比，保留订货后缀。报告列出板上缺件、多件、错料以及 CLI 版本和板图 SHA-256。板外件不参与位号核对。
 
 ## 输入字段
 

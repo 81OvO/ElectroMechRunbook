@@ -60,7 +60,7 @@ def _manifest(path):
     _require(path.stat().st_size <= 1024 * 1024, "清单过大")
     cfg = _load(path.read_text(encoding="utf-8-sig"))
     _fields(cfg, "schema baseline current candidate rollback baseline_files candidate_files request")
-    _require(cfg["schema"] in ("guard-v1", "guard-wp-v1"), "需要 guard-v1 或 guard-wp-v1 清单")
+    _require(cfg["schema"] in ("guard-v1", "guard-wp-v1", "guard-trigger-v1"), "未知 guard 清单")
     roots = {}
     for role in ROLES:
         value = cfg[role]
@@ -79,6 +79,10 @@ def _manifest(path):
                      for k, v in files.items()), "需登记工程四个文件及各自的 SHA-256")
     _require(cfg["baseline_files"].keys() == cfg["candidate_files"].keys(), "只支持同名文件增量改版")
     r = cfg["request"]
+    if cfg["schema"] == "guard-trigger-v1":
+        from trigger_guard import validate
+        validate(r)
+        return cfg, roots
     if cfg["schema"] == "guard-wp-v1":
         from wp_guard import validate_request
         validate_request(r)
@@ -461,11 +465,17 @@ def run(path: Path) -> dict:
             fail("ORIGINAL_DRIFT" if role == "current" else role.upper() + "_DRIFT",
                  "整目录与登记摘要不符", role=role, files=_changed(expected, index))
     models = {}
+    trigger = cfg["schema"] == "guard-trigger-v1"
     wp = cfg["schema"] == "guard-wp-v1"
     for role in ("baseline", "candidate"):
         try:
             case = cfg["request"]["parent" if role == "baseline" else "target"] if wp else None
-            models[role] = _native(files[role], wp=case)
+            if trigger:
+                from trigger_guard import model
+                models[role] = model(roots[role], files[role],
+                                     cfg["request"]["parent" if role == "baseline" else "target"])
+            else:
+                models[role] = _native(files[role], wp=case)
         except LayerError as exc:
             exc.locate(role=role)
             if exc.exit_code == 2:
@@ -475,7 +485,10 @@ def run(path: Path) -> dict:
             fail("NATIVE_SCOPE", "工程内容、身份或授权范围未通过校验", role=role, reason=str(exc))
     if verified["baseline"] and len(models) == 2:
         try:
-            if wp:
+            if trigger:
+                from trigger_guard import compare
+                compare(models, cfg["request"], details, summary, fail)
+            elif wp:
                 from wp_guard import compare, original_delta
                 if not verified["current"] and files["current"]:
                     original_delta(models["baseline"], files["current"], cfg["request"]["parent"],

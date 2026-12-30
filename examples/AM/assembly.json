@@ -1,0 +1,88 @@
+{
+  "case": "AM",
+  "release": false,
+  "raw_count": 21,
+  "raw_as_fitted": "reject",
+  "reason": "原始坐标含裸触点或减装件。按实装 BOM 精确筛行，保留原始行序及单位，仅供核对。禁作机台输入。",
+  "populated": [
+    "C1",
+    "C2",
+    "C3",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "HL1",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "U1",
+    "U2"
+  ],
+  "bom_sha256": "dd6fca181def95fc83a0eb97b3328f19f6e05e4edde9886a7e5d4e1d6da545b1",
+  "placements": {
+    "machine.csv": {
+      "source": "pnp.csv",
+      "source_sha256": "5791c5e4503178bb8edcac4fff59936a99d49d5df686eb7d745b87707a3d742a",
+      "retained_lines": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17,
+        19,
+        20,
+        21,
+        22
+      ],
+      "sha256": "dadb2fb36dd8b2b6f6c28875dddadc67ece73477519fa483c1142a5257a2cad1",
+      "excluded": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5"
+      ]
+    },
+    "machine-mil.csv": {
+      "source": "mil.csv",
+      "source_sha256": "cbb509d8946bd215c1266b0398c33a6bf564227aab1a638acc7b5d4c5e76a9c1",
+      "retained_lines": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17,
+        19,
+        20,
+        21,
+        22
+      ],
+      "sha256": "bf5226b5bbb99b8c8c336b2b4d138eb436d167910fb3c6a7447865b91fdc0d4e",
+      "excluded": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5"
+      ]
+    }
+  }
+}

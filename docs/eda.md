@@ -6,13 +6,16 @@
 
 ## 复现与调用
 
-从仓库根目录运行，使用 Python 3.10 及以上版本。Windows 下可用以下命令核实 CLI 版本和原始校验结果。
+从仓库根目录运行，使用 Python 3.10 及以上版本。Windows 下可用以下命令核实 CLI 版本和原始校验结果。每段 PowerShell 示例请从首行开始，在独立进程中将控制台输出和管道编码都设为无 BOM UTF-8。默认代码页 936 的无窗口进程也需保留该行，仅看退出码不能发现中文损坏。
 
 ```powershell
+$OutputEncoding=[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 lceda-pro.exe --help | Out-String
 lceda-pro.exe format validate --file examples/demo.epcb2 | Out-String
 python -B emr.py check examples/ready.json --pcb examples/demo.epcb2
 ```
+
+使用随包示例时，以上三条命令均应退出 0，下方七个类型查询也应逐条退出 0。还要逐条核对 JSON、类名、完整字段和中文注释。
 
 程序默认从可执行文件搜索路径查找 `lceda-pro.exe`，非 Windows 环境查找 `lceda-pro`。可用 `--cli` 指定可信的可执行文件路径。程序不打开工程、不调用编辑器会话。要保留原始 CLI 诊断，可单独运行第二条命令，查看 `value.problems` 中的行号、字段和错误码。
 
@@ -59,6 +62,7 @@ print(evidence["parts"], evidence["sha256"], evidence["cli_version"])
 在 Windows 上使用嘉立创 EDA 专业版 `4.1.128.eafc08c8` 和 Python 3.12.16 实跑。格式依据为本机原厂的 `format validate --help` 和 `doc format --class-name` 静态文档。可按需查阅如下类型。
 
 ```powershell
+$OutputEncoding=[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 foreach ($typeName in 'TPcbBase','TDocHead','TCanvas','TMPcb','TMPcbComponent','TPcbAttr','TPadNetWire') {
     lceda-pro.exe doc format --class-name $typeName | Out-String
 }
@@ -79,4 +83,4 @@ foreach ($typeName in 'TPcbBase','TDocHead','TCanvas','TMPcb','TMPcbComponent','
 
 最终示例 SHA-256 为 `925a239b12c936303865a076181067fd0c6fe261a27329eb81fc9fe01f0e66f6`。上面的 `check` 命令实跑退出码为 `0`，板上 4 件，差异为空。换用不存在的 CLI 程序名时退出码为 `2`。
 
-`python -B -m unittest discover -s tests -p test_eda.py` 用模拟进程回包测试读取与拒绝路径，无须安装 EDA。上述实跑仅覆盖静态文件校验和用料核对。尚未验证原生 `.eprj3` 工程保存重开、编辑器 BOM 导出、DRC、制造文件或首件实测。
+`python -B -m unittest discover -s tests -p test_eda.py` 用模拟进程回包测试读取与拒绝路径，无须安装 EDA。上述实跑仅覆盖静态文件校验和用料核对。这份合成文件不验证原生工程的保存重开、编辑器 BOM 导出、DRC 或制造文件。[补光灯五态](worklight-native.md)另有 `.eprj3` 工程、重开记录与同版导出，首件仍未实测。

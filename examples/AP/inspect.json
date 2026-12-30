@@ -1,0 +1,24 @@
+{
+  "schema": "inspect-v1",
+  "units": "mm",
+  "native": "native",
+  "board": "TriggerA",
+  "revision": "AP",
+  "profile": {
+    "assembly": {
+      "non_bom_features": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5"
+      ]
+    },
+    "rules": {
+      "clearance": 0.15,
+      "edge": 0.5
+    }
+  },
+  "options": {},
+  "proof_sha256": "43fe1a0d192a61168df00ec89a738ae8defe0e439c755c928c8de6f64c2a99cf"
+}

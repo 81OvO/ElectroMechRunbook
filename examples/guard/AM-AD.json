@@ -1,0 +1,28 @@
+{
+  "schema": "guard-trigger-v1",
+  "baseline": "../AM/native/project",
+  "current": "../AM/native/project",
+  "rollback": "../AM/rollback",
+  "candidate": "../AD/native/project",
+  "request": {
+    "parent": "AM",
+    "target": "AD",
+    "move": {},
+    "fixture_j4_mm": [
+      30,
+      2
+    ]
+  },
+  "baseline_files": {
+    "pcb/Trigger.epcb2": "c7258e19bdc520e75e023520e3e4d87e73069ad87d2034174fe26ee8eb9ae12a",
+    "project.eprj3": "3961f25f669703ff89c2330c1df1985b462e7388f55647b8e4c9b757d2a2f6ba",
+    "sch/TriggerA/Control.esch2": "ce0be501d40ed595259e1080ccedba1a3a301d283021923b6f5a4fe704fb7259",
+    "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+  },
+  "candidate_files": {
+    "pcb/Trigger.epcb2": "247ac4b7da3e310874adeaaea1b9751a9c0fd43c3ae6e8aaa165acc299cfb919",
+    "project.eprj3": "b3c7759fd791afb6079c7b52ed5208a0d11e17c15eab6f6adc26e1a23d04dbc6",
+    "sch/TriggerA/Control.esch2": "c385d58fc5598a86767f7ddea006536556ba09e752acc68fe3274fa7c97d36c4",
+    "sch/TriggerA/TriggerA.ecfg": "f35f7f68780ce43cc604787a3451f32de234869974d63e4eff9d9a5bd1fb1744"
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "lcsc": "C25804",
+    "mpn": "0603WAF1002T5E",
+    "available": 40,
+    "moq": 5,
+    "pack": 4,
+    "tiers": [
+      [
+        1,
+        30
+      ],
+      [
+        12,
+        24
+      ]
+    ],
+    "source_status": "snapshot",
+    "quoted_on": "2026-04-16",
+    "lead_days": 3,
+    "package": "合成散装",
+    "store": "立创商城",
+    "market": "domestic",
+    "currency": "CNY"
+  }
+]

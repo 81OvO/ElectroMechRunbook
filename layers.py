@@ -29,6 +29,7 @@ _ACCEPTED = {
     "FOOTPRINT": {"CANVAS", "LAYER", "PAD", "META"},
 }
 _VERSION = "4.1.128"
+_TRIGGER = {"AP", "AM", "AD", "AU"}
 _WP = {"WP", "WPT", "WM", "WD", "WU"}
 _VIA_FIELDS = {"partitionId", "groupId", "locked", "netName", "ruleName", "centerX", "centerY",
                "holeDiameter", "viaDiameter", "viaType", "topSolderExpansion", "bottomSolderExpansion",
@@ -222,12 +223,14 @@ def _collect(native, active):
                 section = doc.data["docType"]
                 if section in _ACCEPTED:
                     _demand(kind in _ACCEPTED[section] or
+                            native.revision in _TRIGGER and section == "PCB" and kind in ("POUR", "POURED") or
                             native.revision in _WP and section == "FOOTPRINT" and kind == "FILL", "LAYER_OBJECT",
                             "不支持的原生对象", kind=kind, id=uid)
                 else:
                     _demand("layerId" not in h, "LAYER_OBJECT", "库文档记录头不应有板层号", kind=kind, id=uid)
                 tombstone = section == "PCB" and (
-                    kind == "LINE" or native.revision in ("WM", "WD", "WU") and kind in ("VIA","FILL"))
+                    kind == "LINE" or native.revision in _TRIGGER and kind in ("VIA", "STRING") or
+                    native.revision in ("WM", "WD", "WU") and kind in ("VIA","FILL"))
                 _demand(body is not None or tombstone, "NATIVE_DELETE",
                         "本版 PCB 不支持此类空正文记录", id=uid, kind=kind)
                 if body is not None and "locked" in body:
@@ -279,6 +282,17 @@ def _resolve(native, doc):
                 if "layerId" in h:
                     _typed(h, {})
                 info = dict(layer=None, source="deleted")
+            elif kind == "POUR":
+                pair = _typed(h, body)
+                layer = pair.get("body")
+                _demand(layer in (15, 16) and doc.layers[layer]["use"] and body["netName"] == "GND"
+                        and body["name"] == f"L{layer-13}", "LAYER_ROLE", "四层触发板仅接受两面内层地铜")
+                info = dict(layer=layer, source="body")
+            elif kind == "POURED":
+                tag, parent = _json(uid)
+                _demand(tag == kind and parent in doc.of("POUR") and not _typed(h, body)
+                        and body["pourFill"], "LAYER_ROLE", "重铺地铜需有原生父图元和有效填充")
+                info = dict(layer=doc.of("POUR")[parent]["layerId"], source="parent")
             elif kind in _ROLES or kind == "VIA":
                 info = read_layer(doc.data, kind, uid, h, body, doc.layers,
                                   wp=native.revision in _WP)

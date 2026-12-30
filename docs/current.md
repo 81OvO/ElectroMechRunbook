@@ -30,6 +30,8 @@ python -B -X utf8 emr.py inspect examples/M4/inspect.json --full --current examp
 
 **M4 边界。** 原生计划 `C4_V33` 的供电从 U1.L2 到 C4.1，回流从 C4.2 经 v6 到内层 2、3，再经 v7 至 U1.N2。这里把两内层视为一个等电位节点，v7 计入共用回路。GND 上不同顶层铜岛的孔不能合并为一束。回路名称只定位端点，示例电流、阻值、工作温度与限值均为合成输入，未测量 M4，也未据此给电容回路指定实际直流负载。
 
+**WM 专用端口。** [方案 A 分镜](DEMO.md)与[附表](../examples/worklight/current-ready.json)使用工具预设的 `WM_USB_PORTS`。VBUS 顶层直连，D1.A 的 GND 回路由 v3 和 v4 分流。另一端经 J1.SH1 共用镀槽返回。两种附表的整板检查都应退出 1，保留四处阻焊不足。只降低限值时另报两条单孔超限。
+
 ## 编制 current-v1 附表
 
 用[M4 样例](../examples/current-m4.json)查看完整字段。附表只在 `inspect --full` 后提供一次。使用 UTF-8 JSON，保留数值类型，拒绝重复键、未识别字段、非有限值、布尔型冒充数字和单位混用。
@@ -41,7 +43,8 @@ python -B -X utf8 emr.py inspect examples/M4/inspect.json --full --current examp
 | `loop`、`supply`、`return` | 唯一命中的计划回路。两侧各填网名 `net` 和有序的两个物理盘 ID `pads`，依次匹配计划的 power 和 ground。还要匹配端点归网、单层无孔实铜、完整接入和连通组件 |
 | `bundle.path`、`at`、`bus_layers` | 选择 `supply` 或 `return` 及其一个近端物理盘，列出公共节点所在的板内物理铜层序号，从顶层 1 起严格递增。另一侧须为单层直连 |
 | `bundle.vias` | 每个支路包含唯一 `id`、实钻中心 `xy_mm`、物理层跨 `span`。v0、v1 等是本版板图 vias 顺序从零起算的制造核验 ID。只支持金属化圆形通孔。单次 1 至 64 孔 |
-| `bundle.common_via` | 若另一端盘未直接接到公共节点，须填唯一共用孔 ID 并把它计入该侧共用电阻。不得同时算为孔束支路。直接接入时省略 |
+| `bundle.common_via` | 除下述 WM 专用情景外，若另一端盘未直接接到公共节点，须填唯一共用孔 ID 并把它计入该侧共用电阻。不得同时算为孔束支路。直接接入时省略 |
+| `bundle.common_slot` | 仅 WM 的指定回流情景必填 `J1.SH1`，与 `common_via` 互斥。镀槽计入共用回阻，不算支路，未验证共用槽开路 |
 | `bundle.assume_equipotential` | 只在明确为 true 时计算。假设公共面和近端可各按等电位处理，只有指定负载取流。多层公共面还须有设计平面依据和相同孔集 |
 | `temperature_degC`、`resistance_source`、`limit_source` | 工作温度与非空的阻值、适用限值来源。来源文字由输入方提供，工具没有核实对应的外部试验、规格或温度降额 |
 | `load_mA`、`budget_uV`、`limit_each_mA` | 给定正负载电流、回路压降上限和所有支路共用的单孔电流上限。等于上限算合格 |

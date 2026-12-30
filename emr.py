@@ -8,20 +8,49 @@ import re
 import sys
 from zipfile import BadZipFile
 
-from cost import estimate
-from layers import LayerError
-
 
 class _Parser(argparse.ArgumentParser):
     def error(self, message):
         raise ValueError(f"命令参数错误，{message}")
 
 
+def _supply_parser(parser):
+    from importlib import import_module
+
+    commands = parser.add_subparsers(dest="supply_action", required=True)
+    for action in ("import", "suggest", "live"):
+        name = "supply_" + action
+        if not Path(__file__).with_name(name + ".py").is_file():
+            commands.add_parser(action, allow_abbrev=False, help="缺少模块 " + name)
+            continue
+        module = import_module(name)
+        module.add_parser(commands)
+        commands.choices[action].set_defaults(supply_run=module.run)
+
+
 def _args(argv):
-    parser = _Parser(description="估算费用、核对工程和复查制造文件。", allow_abbrev=False)
-    parser.add_argument("--version", action="version", version="%(prog)s 0.3.0")
+    parser = _Parser(description="先用 doctor --no-eda 自检，再分项检查。report 汇总已保存的 JSON。", allow_abbrev=False)
+    parser.add_argument("--version", action="version", version="%(prog)s 0.4.0")
     commands = parser.add_subparsers(dest="action", required=True)
-    plan = commands.add_parser("plan", help="用候选清单估算费用", allow_abbrev=False)
+    supply = commands.add_parser("supply", help="导入国内核价、筛选常用料或查询供货", allow_abbrev=False,
+                                  description="默认国内，国际查询须显式选择。导入仅接收国内人民币核价。")
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv and argv[0] == "supply":
+        _supply_parser(supply)
+    doctor = commands.add_parser("doctor", help="检查运行环境和命令依赖", allow_abbrev=False)
+    mode = doctor.add_mutually_exclusive_group()
+    mode.add_argument("--no-eda", action="store_true", help="跳过专业版 CLI 探测")
+    mode.add_argument("--cli", help="指定可信的专业版 CLI 可执行文件，仅运行 --help")
+    report = commands.add_parser("report", help="汇总已保存的命令输出为离线 HTML", allow_abbrev=False)
+    for name in ("plan", "guard", "inspect", "compare", "fit"):
+        report.add_argument("--" + name, metavar="JSON", type=Path, action="append",
+                            help=f"{name} 的标准输出，非输入清单。五类至少选一类")
+    report.add_argument("--svg", type=Path, action="append", help="静态同尺度图，可重复")
+    report.add_argument("--output", required=True, type=Path, action="append", metavar="HTML",
+                        help="新建 .html 文件，已有文件不覆盖")
+    plan = commands.add_parser("plan", help="用候选清单估算费用，含板预算须另核", allow_abbrev=False,
+                               description="内建限额只核单套净用、本批首次支出。含板合计及外部约束须另核。")
     check = commands.add_parser("check", help="核价并核对同版原生板图", allow_abbrev=False)
     for sub in (plan, check):
         sub.add_argument("input", type=Path, help="费用计划 JSON，plan-v2 可附 delivery-v1")
@@ -42,7 +71,15 @@ def _args(argv):
         if name == "inspect":
             sub.add_argument("--current", metavar="JSON", type=Path, action="append",
                              help="配合 --full 核对本版并联孔束及逐孔开路工况")
-    args = parser.parse_args(argv)
+    try:
+        args = parser.parse_args(argv)
+    except ValueError:
+        # argparse 会回显无效参数，供货命令只给出用法入口。
+        if argv and argv[0] == "supply":
+            raise ValueError("supply 参数错误，请查 supply --help 及相应子命令帮助") from None
+        raise
+    if args.action == "doctor" and args.cli is not None and not args.cli.strip():
+        parser.error("--cli 不能为空")
     if args.action == "check" and args.project is not None and args.cli is not None:
         parser.error("--project 离线核对，不使用 --cli")
     if args.action == "inspect" and args.current is not None:
@@ -102,6 +139,8 @@ def _reconcile(bom, path, cli):
 
 
 def _cost(args):
+    from cost import estimate
+
     data = json.loads(args.input.read_text(encoding="utf-8-sig"), object_pairs_hook=_object,
                       parse_float=_invalid_number, parse_constant=_invalid_number)
     if isinstance(data, dict) and data.get("schema") == "plan-v2":
@@ -219,14 +258,35 @@ def _verdict(action, result):
     return {**result, "命令": action, "检查结果": labels[status]}, int(status not in ("pass", "warn"))
 
 
+def _dispatch(args):
+    if args.action == "supply":
+        if not hasattr(args, "supply_run"):
+            raise ValueError("供货模块缺失，请检查安装")
+        if args.supply_action == "live" and not hasattr(args, "market"):
+            raise ValueError("旧版查询模块未区分市场，已在本机停止，请用国内快照导入")
+        result = args.supply_run(args)
+        if not isinstance(result, dict):
+            raise ValueError("供货模块返回格式错误")
+        return result, 0
+    if args.action == "doctor":
+        import doctor
+        return doctor.run(args)
+    if args.action == "report":
+        import report
+        return report.run(args)
+
+    from layers import LayerError
+    try:
+        return _cost(args) if args.action in ("plan", "check") else _review(args)
+    except LayerError as exc:
+        return exc.report, exc.exit_code
+
+
 def main(argv=None) -> int:
     try:
         args = _args(argv)
-        output, code = _cost(args) if args.action in ("plan", "check") else _review(args)
+        output, code = _dispatch(args)
         text = json.dumps(output, indent=2, ensure_ascii=False, allow_nan=False)
-    except LayerError as exc:
-        text = json.dumps(exc.report, ensure_ascii=False, allow_nan=False)
-        code = exc.exit_code
     except (OSError, ValueError, ImportError, RecursionError, BadZipFile,
             TypeError, KeyError, IndexError, ArithmeticError) as exc:
         text = json.dumps({"检查结果": "错误", "原因": str(exc) or type(exc).__name__}, ensure_ascii=False)
