@@ -22,7 +22,7 @@ python -B -X utf8 -m unittest discover -s tests -p "test_process*.py" -v
 
 在 M 与 B 的 `changes.metrics.assembly` 中，`paste_windows` 减 4，`dnp_refs` 增 2。B 把 R1、R2 都设为不装且禁印，四个铜盘仍需阻焊开口。J1 是板上触点，不计入禁印件。四层样例也有七组裸触点。遇到未标明用途的非实装位置，需先核实装配意图。
 
-[故障复现](challenges.md)在临时副本上进行。换入 M 的顶膏图层会得到两个 `DNP_PASTE`，分别落在 R1、R2，各两窗。给 U1 第 1 脚加一笔丝印，会同时得到 `silk_mask` 与 `silk_paste`。这两项实验均要求 `inspect` 判失败并退出 1，恢复干净输入后退出 0。复现脚本确认拦截和恢复均符合预期时才退出 0。
+[故障复现](challenges.md)在临时副本上进行。仅将 M 的四个上拉电阻膏窗几何移植到 B 的顶膏图，保留 B 的导出头和批次，会得到两个 `DNP_PASTE`，分别落在 R1、R2，各两窗。给 U1 第 1 脚加一笔丝印，会同时得到 `silk_mask` 与 `silk_paste`。这两项实验均要求 `inspect` 判失败并退出 1，恢复干净输入后退出 0。复现脚本确认拦截和恢复均符合预期时才退出 0。
 
 ### 工艺读数的口径
 

@@ -1,0 +1,111 @@
+{
+  "schema": "native-v1",
+  "release": false,
+  "case": "WP",
+  "version": "4.1.128.eafc08c8",
+  "parent": null,
+  "parent_project": null,
+  "save": {
+    "tag": "WP02-save",
+    "action": "place",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/Worklight.epcb2": "3ca46c2b35f6b76e5162b6e000be377ded3936b820d0341626284a4c32d8d230",
+      "project.eprj3": "9826832e830f76988151f317bb48bbc6a90e91fa4e1f7c41cd02447f68484125",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "input_project": {
+      "pcb/Worklight.epcb2": "f5f01096ff2abe1ab1ad67995229a0588ef45d63f31f3341c0320b426447933d",
+      "project.eprj3": "d9916332c4549853ae5dfacd41a6eee7f097030d81b1fabc915fe0a8c24e08a8",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "source_project": {
+      "pcb/Worklight.epcb2": "f5f01096ff2abe1ab1ad67995229a0588ef45d63f31f3341c0320b426447933d",
+      "project.eprj3": "d9916332c4549853ae5dfacd41a6eee7f097030d81b1fabc915fe0a8c24e08a8",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "utc": "2026-12-29T06:45:05.243970+00:00",
+    "closed": true,
+    "operation": "evidence/save.js",
+    "args": "evidence/save-args.json",
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "schSaved": true,
+    "pcbSaved": true,
+    "imported": null
+  },
+  "reopen": {
+    "tag": "WP02-reopen",
+    "action": "capture",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/Worklight.epcb2": "3ca46c2b35f6b76e5162b6e000be377ded3936b820d0341626284a4c32d8d230",
+      "project.eprj3": "9826832e830f76988151f317bb48bbc6a90e91fa4e1f7c41cd02447f68484125",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "input_project": {
+      "pcb/Worklight.epcb2": "3ca46c2b35f6b76e5162b6e000be377ded3936b820d0341626284a4c32d8d230",
+      "project.eprj3": "9826832e830f76988151f317bb48bbc6a90e91fa4e1f7c41cd02447f68484125",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "source_project": {
+      "pcb/Worklight.epcb2": "3ca46c2b35f6b76e5162b6e000be377ded3936b820d0341626284a4c32d8d230",
+      "project.eprj3": "9826832e830f76988151f317bb48bbc6a90e91fa4e1f7c41cd02447f68484125",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "utc": "2026-12-29T06:45:23.021702+00:00",
+    "closed": true,
+    "operation": "evidence/reopen.js",
+    "args": "evidence/reopen-args.json",
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "schSaved": null,
+    "pcbSaved": null,
+    "imported": null
+  },
+  "pre_save": [],
+  "files": {
+    "JLCEDA.net": "ffcb639084839227c0e8c5d57a5b033ed55d930eba1487def470d8b5d82c2745",
+    "Protel2.net": "ee43c86e9a5b82d6d379c0382cfd8f9207cf40b1438c577430bcc2f7be030d45",
+    "bom.csv": "ce79f3886e6dff1faed5c16a8f967774479bddf4cb4ad0b8e599d3513abacff6",
+    "default.csv": "16be3a1e6b898e4638ce8b0af04717a8d48f1796be03ec0be86794c5bf34eeb8",
+    "evidence/reopen-args.json": "efdcd12143356f3a2d0ebf90e8d0439138d19e4eaf55f5f8311860739e8c4fe6",
+    "evidence/reopen.js": "9e91c422beb35925a96cc2e08ebbf209fe614a57104d500b3ebbcee84a6e0238",
+    "evidence/save-args.json": "47b6bbe4852507d04d404cc228726f0f1d59c9647ec8d8a5334cb7f8e957dce9",
+    "evidence/save.js": "fdf3647dad3d42771460515bfe200e820ae53b8c46ebaef39bc6b4eaa8377f3f",
+    "evidence/save.json": "ad42f4ee63727c29200e593e22c0f5827bd7f22da79324ddf5a194d0a3f1274f",
+    "gerber.zip": "7c811604dbd8083901479a02d025ce55bd5f66460a3de828dd26f13f77c03c61",
+    "mil.csv": "b1d6e5d25c5dbdf325bad3c54b3590b6580f8df64dd6f1d9c3dfbe7d17c15bc0",
+    "plan.json": "68bd6d835b994327be47c8324bedfbc9423266e102f06e0ef69f1bfb1e4f5aee",
+    "pnp.csv": "39e1a7c4add9b8979911c304594a92169a124af69169cd53512a88e20a36320c",
+    "project/pcb/Worklight.epcb2": "3ca46c2b35f6b76e5162b6e000be377ded3936b820d0341626284a4c32d8d230",
+    "project/project.eprj3": "9826832e830f76988151f317bb48bbc6a90e91fa4e1f7c41cd02447f68484125",
+    "project/sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+    "project/sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb",
+    "readback.json": "b3825997efeb649406f6c678989d4979bbd1eccc95ea830e0aa6168291b7d892"
+  }
+}

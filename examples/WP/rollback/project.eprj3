@@ -1,0 +1,65 @@
+{
+  "name": "project",
+  "content": "Worklight A - local prototype verification",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "profile": {
+    "boards": {
+      "7589cc68f7b0df07": {
+        "uuid": "7589cc68f7b0df07",
+        "title": "WorklightA",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "ffef975911cf452f": {
+        "uuid": "ffef975911cf452f",
+        "name": "WorklightA",
+        "board": "7589cc68f7b0df07",
+        "source": "",
+        "version": "1798526400284",
+        "updateTime": 1798526400284
+      }
+    },
+    "sheets": {
+      "3c5f9daedb55d52a": {
+        "uuid": "3c5f9daedb55d52a",
+        "title": "Control",
+        "schematic_uuid": "ffef975911cf452f",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798525600000",
+        "updateTime": 1798525600000
+      }
+    },
+    "pcbs": {
+      "178285c16fef2423": {
+        "uuid": "178285c16fef2423",
+        "title": "Worklight",
+        "board": "7589cc68f7b0df07",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798526702661",
+        "updateTime": 1798526702661
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

@@ -1,6 +1,6 @@
 # 开发进度
 
-当前公开可运行的预发行版为 [v0.2.0](https://github.com/81OvO/ElectroMechRunbook/releases/tag/v0.2.0)。下表记录后续版本的本地开发进展。
+2026-12-30 补齐 v0.3.0 完整源码并发布[预发行版](https://github.com/81OvO/ElectroMechRunbook/releases/tag/v0.3.0)，公开可运行基线由 v0.2.0 升至 v0.3.0。v0.4.0 至 v0.7.0 仅有进度记录，完整源码和成果仍待公开。各篇旧记录中的版本状态以当时为准。
 
 | 版本 | 进展 |
 | --- | --- |

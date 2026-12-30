@@ -1,0 +1,20 @@
+{
+  "schema": "inspect-v1",
+  "board": "WorklightA",
+  "units": "mm",
+  "native": "native",
+  "revision": "WM",
+  "profile": {
+    "assembly": {
+      "non_bom_features": [
+        "J2"
+      ]
+    },
+    "rules": {
+      "clearance": 0.15,
+      "edge": 0.5
+    }
+  },
+  "options": {},
+  "proof_sha256": "2f59136ce441065f8cea33cd6bba0f5fbdb04fca76c1390ba405dfc915a47cb7"
+}

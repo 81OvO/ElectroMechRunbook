@@ -44,7 +44,7 @@ def _validate(data):
         "schema", "revision", "as_of", "source", "boards", "assemblies", "process",
         "max_lead_days", "bom", "extras", "requirements", "parts", "shipping_fen",
         "assembly_fen", "tooling_fen", "board_fen", "pullups",
-    ), ("baseline", "limits", "suggested", "imbalance"))
+    ), ("baseline", "limits", "suggested", "imbalance", "delivery"))
     if data["schema"] != "plan-v2":
         raise ValueError("只接受 plan-v2")
     for key in ("revision", "source", "process"):
@@ -385,6 +385,18 @@ def evaluate(data: dict) -> dict:
         notes.append(f"{major['料号']} 占净用 {share // 100}.{share % 100:02d}%，复核用途与替代代价")
     if data.get("imbalance"):
         hard.append(f"成本失衡待解决，{data['imbalance']}")
+    delivery = None
+    if "delivery" in data:
+        from delivery import assess
+
+        delivery = assess(data, first)
+        if delivery["issues"]:
+            # 一份附表只核这一版实装。缺交时保留比价明细，不给出改料候选。
+            codes = dict.fromkeys(issue["code"] for issue in delivery["issues"])
+            reason = "交付受阻，" + "、".join(codes)
+            hard.append(reason)
+            for row in records:
+                row["费用受阻"].append(reason)
     alternatives = sorted(
         (r for r in records if r["替换"] and not r["约束受阻"] and not r["费用受阻"]),
         key=lambda r: (r["本批首次支出"], r["单套净用"]),
@@ -402,7 +414,7 @@ def evaluate(data: dict) -> dict:
         if caps.get(key) is None:
             best["待核"].append(f"{label}未设，仅比较")
     blockers = interface + hard + best["待核"] + best["超限"]
-    return {
+    report = {
         "费用状态": "未通过" if blockers else "通过", "阻塞": blockers, "版本": data["revision"],
         "金额单位": "人民币分", "核价日": data["as_of"], "费用依据": data["source"],
         "打板片数": data["boards"], "实装套数": data["assemblies"], "装配工艺": data["process"],
@@ -412,3 +424,6 @@ def evaluate(data: dict) -> dict:
         "改料复核候选": suggestion,
         "说明": "仅核输入假设。换料须另存方案、复核实装与图板。本报告不授权采购、打样、生产或上电。",
     }
+    if delivery is not None:
+        report["delivery"] = {**delivery, "eligible": not blockers}
+    return report

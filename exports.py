@@ -13,6 +13,9 @@ from pathlib import Path
 import re
 import stat
 
+from layers import LayerError
+from layer_capture import capture, screen
+
 
 _BOM = ("No.", "Quantity", "Designator", "Manufacturer Part", "Footprint", "Name",
         "Supplier Part", "Add into BOM", "EMR_Fitted", "EMR_Revision")
@@ -51,7 +54,7 @@ def _input(bom):
         raise ValueError("需要非空的实装位号和完整料号字符串映射")
 
 
-def _parse_table(name: str, raw: bytes, report: dict) -> dict:
+def _parse_table(name: str, raw: bytes, report: dict, *, wp=False) -> dict:
     """Check the byte and column contract before indexing any identifiers."""
     info = report["格式"][name] = {"SHA256": _sha(raw), "字节数": len(raw),
                                  "文件头": raw[:2].hex(" ").upper()}
@@ -65,7 +68,8 @@ def _parse_table(name: str, raw: bytes, report: dict) -> dict:
     rows = {}
     try:
         header = tuple(next(reader, ()))
-        _require(header in _HEADERS[name], f"{name} 应按制表符分列，列名或顺序不符")
+        schemas = ((*_BOM, "Value", "EMR_CandidateSKU"),) if wp and name == "bom.csv" else _HEADERS[name]
+        _require(header in schemas, f"{name} 应按制表符分列，列名或顺序不符")
         info.update({"编码": "UTF-16LE", "分隔": "TAB", "列": list(header)})
         for seq, fields in enumerate(reader, 1):
             label = f"{name} 第 {reader.line_num} 行"
@@ -185,7 +189,7 @@ def _same(left, right):
     return json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True)
 
 
-def _phases(saved, read):
+def _phases(saved, read, *, wp=False):
     before, after = (_index(state["after"], "ref") for state in (saved, read))
     _require(before.keys() == after.keys(), "首存与重开位号不符")
     for ref, original in before.items():
@@ -196,10 +200,19 @@ def _phases(saved, read):
         layer, x, y, angle = original["position"]
         layer2, x2, y2, angle2 = current["position"]
         # The saved board stores coordinates rounded to 0.0001 mil.
-        _require(_number(layer) == _number(layer2) and _number(angle) == _number(angle2)
+        _require(_number(layer) == _number(layer2) and
+                 (_close(angle, angle2, 0) if wp else _number(angle) == _number(angle2))
                  and _close(x, x2, 0.00005) and _close(y, y2, 0.00005),
                  f"{ref} 首存与重开位姿不符")
     for key in ("details", "detail"):
+        if wp and key == "detail":
+            a, b = (_index(state[key], "id") for state in (saved, read))
+            _require(a.keys() == b.keys() and all(
+                _same({k: v for k, v in a[uid].items() if k != "rotation"},
+                      {k: v for k, v in b[uid].items() if k != "rotation"})
+                and _close(a[uid]["rotation"], b[uid]["rotation"], 0) for uid in a),
+                "首存与重开逐盘明细不符")
+            continue
         _require(_same(saved[key], read[key]), f"首存与重开 {key} 明细不符")
 
 
@@ -230,7 +243,7 @@ def _options(args, state, label):
                  f"{label} 主控上拉约定不符，{signal} 应为 {ohms} Ω")
 
 
-def _evidence(files, proof, report):
+def _evidence(files, proof, report, *, wp_issue=None):
     project = {name[8:]: digest for name, digest in proof["files"].items()
                if name.startswith("project/")}
     saved, read = _json(files["evidence/save.json"]), _json(files["readback.json"])
@@ -241,7 +254,8 @@ def _evidence(files, proof, report):
         _require(stage["operation"] == f"evidence/{label}.js" and stage["operation"] in files
                  and stage["args"] == f"evidence/{label}-args.json", f"{label} 缺少操作记录")
         args = _json(files[stage["args"]])
-        options.append({key: value for key, value in args.items() if key not in ("action", "plan", "change")})
+        variables = {"action", "plan", "change"} if wp_issue is None else {"action", "sync"}
+        options.append({key: value for key, value in args.items() if key not in variables})
         _require(args["project"] == "project/project.eprj3" and _text(stage["action"])
                  and stage["action"] == args["action"] and stage["version"] == proof["version"]
                  and type(stage["exit"]) is int and stage["exit"] == 0 and stage["closed"] is True
@@ -261,9 +275,15 @@ def _evidence(files, proof, report):
         if "variant" in state:
             _require(args["variant"] == proof["case"] and args["revision"] == state["revision"],
                      f"{label} 操作参数版次不符")
-            _require(args["schematicIds"] == {s["ref"]: s["id"] for s in state["details"]},
-                     f"{label} 元件 ID 与图源不符")
-            _options(args, state, label)
+            if wp_issue is None:
+                _require(args["schematicIds"] == {s["ref"]: s["id"] for s in state["details"]},
+                         f"{label} 元件 ID 与图源不符")
+                _options(args, state, label)
+            else:
+                _require(args["refs"] == sorted(s["ref"] for s in state["details"])
+                         and args["plan_sha256"] == state["plan_sha256"] == proof["files"]["plan.json"]
+                         and args["action"] == state["action"] and state["mode"] == "worklight",
+                         f"{label} 选择位号、设计摘要或动作不符")
         else:
             _require(args["plan_sha256"] == state["plan_sha256"] == proof["files"]["plan.json"],
                      f"{label} 操作参数与设计摘要不符")
@@ -287,15 +307,19 @@ def _evidence(files, proof, report):
         _require(_same(raw, {k: stage[k] for k in fields}),
                  f"{label} 严格检查与原报不符")
         rats = raw["ratlines"]
-        _require(raw["schStrict"] is True and raw["pcbStrict"] is True
-                 and raw["schDrc"] == raw["drc"] == [] and rats["items"] == []
-                 and rats["hasMore"] is False and type(rats["total"]) is int and rats["total"] == 0,
-                 f"{label} 严格检查或飞线未清零，见原报")
+        if wp_issue is None:
+            _require(raw["schStrict"] is True and raw["pcbStrict"] is True
+                     and raw["schDrc"] == raw["drc"] == [] and rats["items"] == []
+                     and rats["hasMore"] is False and type(rats["total"]) is int and rats["total"] == 0,
+                     f"{label} 严格检查或飞线未清零，见原报")
+        else:
+            from wp_evidence import strict
+            strict(label, raw, wp_issue)
     _require(proof["reopen"]["input_project"] == project and times[0] < times[1]
              and proof["reopen"]["action"] == "capture" and saved["files"] == [],
              "重开输入、导出阶段或时序与首存不符")
     _require(_same(*options), "首存与重开操作参数不一致")
-    _phases(saved, read)
+    _phases(saved, read, wp=wp_issue is not None)
     if proof["parent"] is not None:
         # Intermediate edits can precede the final save. Lineage is checked separately.
         parent = proof["parent_project"]
@@ -314,17 +338,27 @@ def _evidence(files, proof, report):
     return read
 
 
-def _documents(raw: bytes):
-    """Read the supported assembly records. Routes and graphics can have tombstones."""
-    docs = {}
+def _drawing_records(raw):
     for line in raw.decode("utf-8").splitlines():
         left, sep, right = line.partition("||")
         _require(sep, "原生记录缺少分隔符")
-        head, body = _json(left), right.removesuffix("|")
+        body = right.removesuffix("|")
+        yield _json(left), _json(body) if body else None
+
+
+def _pcb_records(native):
+    for doc in native.docs.values():
+        yield doc.header, doc.data
+        yield from doc.objects.values()
+
+
+def _documents(records):
+    """Read assembly fields only after resolving every native PCB layer."""
+    docs = {}
+    for head, body in records:
         kind = head["type"]
         if kind == "DOCHEAD":
-            info = _json(body)
-            key = (info["docType"], info["uuid"])
+            key = (body["docType"], body["uuid"])
             _require(key not in docs, "原生文档头重复")
             doc = docs[key] = {"parts": {}, "attrs": {}, "pads": {}}
         elif not docs:
@@ -332,23 +366,23 @@ def _documents(raw: bytes):
         elif key[0] in ("PCB", "SCH_PAGE", "SCH", "FOOTPRINT"):
             if kind == "META":
                 _require("meta" not in doc, "原生元数据重复")
-                doc["meta"] = _json(body)
+                doc["meta"] = body
             elif kind == "PAD" and key[0] == "FOOTPRINT":
-                pad = _json(body)
+                pad = body
                 _require(pad["num"] not in doc["pads"], "暂不支持同编号多盘")
                 doc["pads"][pad["num"]] = pad
             elif kind == "COMPONENT" and key[0] in ("PCB", "SCH_PAGE"):
                 _require(head["id"] not in doc["parts"], "元件 ID 重复")
-                doc["parts"][head["id"]] = _json(body)
+                doc["parts"][head["id"]] = body
             elif kind == "ATTR" and key[0] in ("PCB", "SCH_PAGE"):
-                item = _json(body)
+                item = body
                 values = doc["attrs"].setdefault(item["parentId"], {})
                 _require(item["key"] not in values, "原生元件属性重复")
                 values[item["key"]] = item["value"]
     return docs
 
 
-def _project(files, read, report):
+def _project(files, read, report, proof, *, wp=None):
     index = _json(files["project/project.eprj3"])
     _require(index["format"] == "folder" and type(index["pcb_count"]) is int
              and index["pcb_count"] == 1, "仅支持单板文件夹工程")
@@ -369,7 +403,22 @@ def _project(files, read, report):
     def single(suffix, kind, uuid):
         hits = [k for k in files if k.startswith("project/") and k.endswith(suffix)]
         _require(len(hits) == 1, f"需要唯一的 {suffix} 原件")
-        docs = _documents(files[hits[0]])
+        if kind == "PCB":
+            plan = _json(files["plan.json"])
+            native, layers = capture(files, index, proof, plan,
+                                     _json(files["evidence/save.json"]), read)
+            report["layers"] = layers
+            if wp is None:
+                _require("geometry" not in plan and layers["holes"]["total"] == layers["holes"]["vias"],
+                         "check 只支持顶面无孔贴片盘，贯通盘及混合工艺须用 inspect")
+                fitted = {p["ref"] for p in read["after"] if p["bom"]}
+                screen(files["gerber.zip"], native, layers, sum(p["ref"] in fitted for p in read["detail"]),
+                       surface=read)
+            else:
+                wp.native_board(native, layers)
+            docs = _documents(_pcb_records(native))
+        else:
+            docs = _documents(_drawing_records(files[hits[0]]))
         _require([key for key in docs if key[0] == kind] == [(kind, uuid)],
                  f"{suffix} 与索引 ID 不符")
         return docs[kind, uuid], docs
@@ -450,7 +499,7 @@ def _match(row, expected, where):
         _require(row[col] == target, f"{where} 的 {col} 不符")
 
 
-def _check_rows(ref, part, attrs, tables, centres):
+def _check_rows(ref, part, attrs, tables, centres, *, wp=None):
     values = {"Footprint": part["other"]["Footprint"], "Value": attrs["Value"],
               "Comment": attrs["Name"], "Supplier": attrs.get("Supplier", "")}
     if part["bom"]:
@@ -469,6 +518,8 @@ def _check_rows(ref, part, attrs, tables, centres):
     fields = {**values, "Device": part["device"]["name"], "Pins": str(len(part["pads"])),
               "Layer": "T", "Rotation": str(int(part["position"][3])), "SMD": "Yes",
               "Type": "", "Datasheet": ""}
+    if wp is not None:
+        fields.update(wp.pnp_fields(ref))
     for name, unit, scale, tolerance in (("pnp.csv", "mm", _MIL, 0.0005), ("mil.csv", "mil", 1, 0.05)):
         row = tables[name][ref]
         where = f"{name} 第 {row['行']} 行 {ref}"
@@ -482,11 +533,12 @@ def _check_rows(ref, part, attrs, tables, centres):
                      f"{where} 的 {col} 为 {value}，板源为 {target:.6f}{unit}")
 
 
-def _assembly(files, read, tables, report):
-    layout, sheet, footprints = _project(files, read, report)
+def _assembly(files, read, tables, report, proof, *, wp=None):
+    layout, sheet, footprints = _project(files, read, report, proof, wp=wp)
     parts = _index(read["after"], "ref")
     drawing = _index(read["details"], "ref")
-    sites = _positions(_json(files["plan.json"]), parts)
+    sites = (_positions(_json(files["plan.json"]), parts) if wp is None else
+             {ref: p["pose"] for ref, p in wp.parts.items()})
     fitted = {ref for ref, p in parts.items() if p["bom"] is True}
     _require(tables["bom.csv"].keys() == tables["default.csv"].keys() == fitted,
              "逐位 BOM、合并 BOM 与重开实装位号不符")
@@ -529,17 +581,24 @@ def _assembly(files, read, tables, report):
                  and attrs.get("Manufacturer Part") == part.get("mpn") == sch.get("mpn"),
                  f"{ref} 图板源与回读的属性不符")
         _match(sheet["attrs"][sch["id"]], attrs, f"图源 {ref}")
+        if wp is not None:
+            sku = None if ref == "J2" else wp.parts[ref]["sku"]
+            _require(attrs.get("EMR_CandidateSKU") == part["other"].get("EMR_CandidateSKU")
+                     == sch["other"].get("EMR_CandidateSKU") == sku
+                     and (ref not in fitted or tables["bom.csv"][ref]["EMR_CandidateSKU"] == sku)
+                     and not attrs.get("Supplier Part"), f"{ref} 候选 SKU 或已绑定供应料号不符")
         for net in netlists:
             component = net["components"][attrs["Unique ID"]]
             props = component["props"]
             _match(props, {**attrs, "DeviceName": part["device"]["name"], "FootprintName": name},
                    f"网表 {ref}")
-            if "variant" in read and not part["bom"] and part.get("mpn"):
+            if wp is None and "variant" in read and not part["bom"] and part.get("mpn"):
                 pins = {pin["padNumber"]: pin["net"] for pin in part["padNets"]}
                 _require(pins == {key: pin["net"] for key, pin in component["pinInfoMap"].items()},
                          f"{ref} 上拉支路脚网与网表不符")
-        centres = _centres(part, layout["parts"][cid], fp, _index(pads[ref], "number"), sites[ref])
-        _check_rows(ref, part, attrs, tables, centres)
+        locate = _centres if wp is None else wp.centres
+        centres = locate(part, layout["parts"][cid], fp, _index(pads[ref], "number"), sites[ref])
+        _check_rows(ref, part, attrs, tables, centres, wp=wp)
     report["坐标"] = tables["pnp.csv"]
     report["排除"] = sorted(parts.keys() - fitted)
     report["派装"] = {ref: tables["pnp.csv"][ref] for ref in sorted(fitted)}
@@ -548,22 +607,51 @@ def _assembly(files, read, tables, report):
     report["实装件数"] = len(fitted)
 
 
+def verify_wp(files, proof, issue):
+    """Verify a closed WP-family capture in memory. files excludes proof.json."""
+    from wp_evidence import verify
+    return verify(files, proof, issue)
+
+
+def reconcile_wp(project: Path) -> dict:
+    """Check all native observations against the independent WP assembly requirements."""
+    return _reconcile(None, project)
+
+
 def reconcile(bom: dict, project: Path) -> dict:
     """Bind a fitted BOM to a closed native export set and verify assembly coordinates."""
     _input(bom)
+    return _reconcile(bom, project)
+
+
+def _reconcile(bom, project):
     if (not isinstance(project, Path) or project.name != "project.eprj3"
             or project.parent.name != "project" or not project.is_file()):
         raise ValueError("请指定完整导出目录中的 project/project.eprj3")
     report = _report()
+    report.update(revision=None, release=False, issues=[])
     try:
         files, proof, digest = _files(project.parent.parent)
-        report.update({"CLI版本": proof["version"], "证据SHA256": digest, "文件数": len(files)})
+        report.update({"CLI版本": proof["version"], "证据SHA256": digest, "文件数": len(files),
+                       "revision": proof["case"]})
+        from wp_contract import PARENTS
+        if proof["case"] in PARENTS:
+            from wp_evidence import verify
+            report.update(verify(files, proof, None, bom=bom))
+            return report
+        _require(bom is not None, "需要 WP 板族的原生证据")
         read = _evidence(files, proof, report)
         report["版次"] = proof["case"]
         tables = {name: _parse_table(name, files[name], report) for name in _HEADERS}
         _compare_bom(bom, tables["bom.csv"], report)
-        _assembly(files, read, tables, report)
+        _assembly(files, read, tables, report, proof)
         report["判定"] = "通过"
+    except LayerError as exc:
+        if exc.exit_code == 2:
+            exc.report["严格检查"] = report.get("严格检查", {})
+            raise
+        report["问题"].append(str(exc))
+        report["issues"].append(exc.issue)
     except _Mismatch as exc:
         report["问题"].append(str(exc))
     except (OSError, ValueError, LookupError, TypeError, AttributeError, OverflowError, RecursionError):

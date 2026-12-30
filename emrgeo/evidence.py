@@ -106,7 +106,7 @@ def _attributes(rows):
     return attrs
 
 
-def _schematic(files, rb, sheet):
+def _schematic(files, rb, sheet, components):
     sch, page = rb["info"], rb["pageInfo"]
     cfg = _doc(files, ".ecfg", "SCH", sch["uuid"])
     rows = _doc(files, ".esch2", "SCH_PAGE", page["uuid"])
@@ -115,7 +115,7 @@ def _schematic(files, rb, sheet):
     attrs = _attributes(rows)
     items = index([*rb["details"], *rb.get("boundaries", [])], "id")
     _expect(items.keys() == rows["COMPONENT"].keys(), "原理图元件集合不符")
-    terminals, ends = {}, {}
+    terminals, ends, isolated = {}, {}, set()
     for uid, item in items.items():
         ref = item["ref"]
         _fields(attrs[uid], {"Designator": ref, "Unique ID": item["unique"],
@@ -129,10 +129,15 @@ def _schematic(files, rb, sheet):
             ends[net] = pin["x"], pin["y"]
             continue
         comp = sheet["components"][item["unique"]]
+        nc = {p["terminal"] for p in components[ref]["pads"] if p.get("electrical_net") == ""}
         _fields(comp["props"], {k: v if v is not None else "" for k, v in attrs[uid].items()}, ref)
         for pin in item["pins"]:
             at = pin["x"], pin["y"]
-            _expect(at not in terminals and pin["noConnect"] is False, f"重合或悬空脚 {ref}")
+            _expect(at not in terminals and at not in isolated and
+                    pin["noConnect"] is (pin["number"] in nc), f"重合或悬空脚 {ref}.{pin['number']}")
+            if pin["noConnect"]:
+                isolated.add(at)
+                continue
             terminals[at] = comp["pinInfoMap"][pin["number"]]["net"]
     wires = index(rb["wires"], "id")
     segments = index(rows["LINE"].values(), "lineGroup")
@@ -145,7 +150,8 @@ def _schematic(files, rb, sheet):
         a, b = tuple(coords[:2]), tuple(coords[2:])
         if b in terminals:
             a, b = b, a
-        _expect(terminals.get(a) == net and b not in terminals, f"脚与原图标网不符 {net}")
+        _expect(terminals.get(a) == net and b not in terminals and b not in isolated,
+                f"脚与原图标网不符 {net}")
         if net in ends:
             _expect(ends[net] == b, f"单端边界位置不符 {net}")
         touched[a] += 1
@@ -162,7 +168,7 @@ def _nets(rb, sheet, components, parts, symbols):
         _expect(index(rb["parts"], "ref") == parts, "重开的两份元件回读不符")
     ids = {s["unique"] for s in symbols.values()}
     _expect(len(ids) == len(symbols) and components.keys() == parts.keys() == symbols.keys(), "图板位号集合不符")
-    nets = {p["net"] for c in components.values() for p in c["pads"]}
+    nets = {p.get("electrical_net", p["net"]) for c in components.values() for p in c["pads"]} - {""}
     for data in (sheet, pcb):
         _expect(data["projectId"] == rb["project"] and data["components"].keys() == ids,
                 "回读工程或网表元件 ID 不符")
@@ -184,16 +190,19 @@ def _nets(rb, sheet, components, parts, symbols):
                                    "EMR_Fitted": fit}, ref)
         pins = index(symbol["pins"], "number")
         pads = index(comp["pads"], "pin")
-        _expect(pads.keys() == pins.keys() and Counter(part["pads"]) == Counter(pins.keys())
+        logical = {p.get("terminal", k): p.get("electrical_net", p["net"]) for k, p in pads.items()}
+        physical = {k: p.get("electrical_net", p["net"]) for k, p in pads.items()}
+        _expect(logical.keys() == pins.keys() and Counter(part["pads"]) == Counter(pads.keys())
                 and {k: p["net"] for k, p in index(part["padNets"], "padNumber").items()}
-                == {k: p["net"] for k, p in pads.items()}, f"焊盘映射不符 {ref}")
+                == physical, f"焊盘映射不符 {ref}")
         for data in (sheet, pcb):
             row = data["components"][uid]
             _fields(row["props"], attrs, f"网表 {ref}")
             _expect(row["props"].get("Manufacturer Part") == part.get("mpn"), f"网表料号不符 {ref}")
-            _expect(row["pinInfoMap"].keys() == pins.keys(), f"网表脚号不符 {ref}")
-            for num, pad in pads.items():
-                fields = {"number": num, "net": pad["net"]}
+            expected = logical if data is sheet else physical
+            _expect(row["pinInfoMap"].keys() == expected.keys(), f"网表脚号不符 {ref}")
+            for num, net in expected.items():
+                fields = {"number": num, "net": net}
                 if data is sheet:
                     fields["name"] = pins[num]["name"]
                 _fields(row["pinInfoMap"][num], fields, f"网表 {ref}.{num}")
@@ -221,9 +230,11 @@ def _protel(data, components, parts, symbols):
                        "FOOTPRINT": components[ref]["package"]}, f"Protel2 {ref}")
         _expect(item.get("Manufacturer Part") == part.get("mpn"), f"Protel2 料号不符 {ref}")
         pins = index(symbol["pins"], "number")
-        for pad in components[ref]["pads"]:
-            pin = pad["pin"]
-            expected[pad["net"]][f"{ref}-{pin} {device}-{pins[pin]['name']}"] += 1
+        logical = {p.get("terminal", p["pin"]): p.get("electrical_net", p["net"])
+                   for p in components[ref]["pads"]}
+        for pin, net in logical.items():
+            if net:
+                expected[net][f"{ref}-{pin} {device}-{pins[pin]['name']}"] += 1
         start = end + 1
     _expect(refs == components.keys(), "Protel2 元件集合不符")
     actual = {}
@@ -297,8 +308,9 @@ def _positions(files, name, unit, factor, tolerance, components, parts, symbols)
                       "Comment": part["name"], "Value": comp["value"]}, label)
         _expect(re.fullmatch(r"-?\d+(?:\.\d+)?", row["Rotation"]) and
                 float(row["Rotation"]) % 360 == comp["angle"] % 360, f"{label} 旋转角度不符")
-        first = pads[symbols[ref]["other"].get("EMR_BallOne", "1")]
-        for axis, size in (("x", "w"), ("y", "h")):
+        first = pads[comp.get("first", symbols[ref]["other"].get("EMR_BallOne", "1"))]
+        sizes = ("h", "w") if comp["angle"] % 180 else ("w", "h")
+        for axis, size in zip(("x", "y"), sizes):
             lo = min(p[axis] - p[size] / 2 for p in pads.values())
             hi = max(p[axis] + p[size] / 2 for p in pads.values())
             for field, target in (("Mid", (lo + hi) / 2), ("Ref", comp[axis]), ("Pad", first[axis])):
@@ -328,8 +340,30 @@ def _copper(data, board):
     _expect(actual == expected, "gerber.zip 顶铜焊盘或过孔闪光坐标与本版不符")
 
 
-def bindings(files, rb, board, issue):
+def bindings(files, rb, board, issue, *, approval=None):
     """Retain independent findings so one failed table cannot hide the other checks."""
+    if board["geometry_check"].get("worklight"):
+        # The intake has already performed the independent standard-library review
+        # using exactly these bytes. Never infer a pass from its mere presence.
+        require(isinstance(approval, dict), "缺少同版独立对账结果")
+        try:
+            _copper(files["gerber.zip"], board)
+        except Mismatch as exc:
+            issue("INTAKE_CAM", str(exc))
+        for error in board["geometry_check"].get("conflicts", []):
+            issue(error["code"], error["message"], **{k: v for k, v in error.items()
+                                                      if k not in {"code", "message"}})
+        by_ref = index(board["components"], "ref")
+        machine = sorted(k for k, c in by_ref.items() if any(p["paste"] for p in c["pads"]))
+        hand = sorted(p["uid"] for c in by_ref.values() for p in c["pads"] if p["process"] == "HAND")
+        placed = sorted(approval.get("派装", {}))
+        if placed != machine:
+            issue("INTAKE_MACHINE", "派装位号与逐盘机贴意图不同", expected=machine, actual=placed)
+        return dict(geometry_check=board["geometry_check"], placement=dict(
+            raw=sorted(approval.get("坐标", {})), fitted=sorted(approval.get("实装", {})),
+            dnp=sorted(k for k, c in by_ref.items() if c["assembly"] == "dnp"),
+            contacts=["J2"], hand=hand, machine=placed,
+            machine_verified=placed == machine and approval.get("对账判定") == "通过"))
     components = index(board["components"], "ref")
     parts = index(rb["after"], "ref")
     symbols = index(rb["details"], "ref")
@@ -337,7 +371,7 @@ def bindings(files, rb, board, issue):
     for code, check, args in (
         ("PROJECT", _project, (files, rb)),
         ("NET", _nets, (rb, sheet, components, parts, symbols)),
-        ("SCH", _schematic, (files, rb, sheet)),
+        ("SCH", _schematic, (files, rb, sheet, components)),
         ("PROTEL", _protel, (files["Protel2.net"], components, parts, symbols)),
         ("BOM", _bom, (files, parts, sheet, symbols)),
         ("CAM", _copper, (files["gerber.zip"], board)),
@@ -352,10 +386,22 @@ def bindings(files, rb, board, issue):
             errors[unit] = _positions(files, file, unit, factor, tolerance, components, parts, symbols)
         except Mismatch as exc:
             issue("INTAKE_PNP", str(exc), file=file)
-    return {"geometry_check": board["geometry_check"],
-            "placement": {"max_abs_error_mm": errors, "raw": sorted(parts),
-                          "fitted": sorted(ref for ref, c in components.items() if c["fit"]),
-                          "dnp": sorted(ref for ref, c in components.items() if c["assembly"] == "dnp"),
-                          "contacts": sorted(ref for ref, c in components.items()
-                                             if c["assembly"] == "non_bom_feature")}}
+    placement = {"max_abs_error_mm": errors, "raw": sorted(parts),
+                 "fitted": sorted(ref for ref, c in components.items() if c["fit"]),
+                 "dnp": sorted(ref for ref, c in components.items() if c["assembly"] == "dnp"),
+                 "contacts": sorted(ref for ref, c in components.items()
+                                    if c["assembly"] == "non_bom_feature")}
+    if board["geometry_check"].get("geometry") == "land-v1":
+        machine = sorted(ref for ref, c in components.items() if any(p["paste"] for p in c["pads"]))
+        hand = sorted(p["uid"] for c in components.values() for p in c["pads"] if p["process"] == "HAND")
+        placement.update(machine=machine, hand=hand, machine_verified=False)
+        if "machine.csv" in files:
+            rows = index(_table(files, "pnp.csv", [_PNP]), "Designator")
+            placed = index(_table(files, "machine.csv", [_PNP]), "Designator")
+            if placed != {ref: rows[ref] for ref in machine if ref in rows}:
+                issue("INTAKE_MACHINE", "机贴派装表与本版实装位号、全量坐标不符", expected=machine,
+                      actual=sorted(placed))
+            else:
+                placement["machine_verified"] = "mm" in errors
+    return {"geometry_check": board["geometry_check"], "placement": placement}
 

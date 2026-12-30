@@ -1,0 +1,1597 @@
+{
+    "version": "2.0.0",
+    "projectId": "5366a1c18e60fc90d0386285b5f9d89ed871a69760e2e3c4588e20bb84241471",
+    "components": {
+        "wa-U1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "U1",
+                "Device": "fca1290d4e3b5a77",
+                "Footprint": "e9d95a2452c96ac4",
+                "PCB Layer": "Default",
+                "Symbol": "e26d64688900c492",
+                "Unique ID": "wa-U1",
+                "Name": "STM32C011F6P6TR",
+                "Value": "STM32C011F6P6TR",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "STM32C011F6P6TR",
+                "Manufacturer": "ST",
+                "EMR_CandidateSKU": "C7021404",
+                "Group ID": "",
+                "Channel ID": "$1I1",
+                "Reuse Block": "",
+                "DeviceName": "STM32C011F6P6TR",
+                "FootprintName": "WA-YA20"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "PB7",
+                    "number": "1",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "PC14",
+                    "number": "2",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "PC15",
+                    "number": "3",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "VDD_VDDA",
+                    "number": "4",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "VSS_VSSA",
+                    "number": "5",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "PF2_NRST",
+                    "number": "6",
+                    "net": "NRST",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "PA0_ADC0",
+                    "number": "7",
+                    "net": "PRI",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "PA1_ADC1",
+                    "number": "8",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "PA2",
+                    "number": "9",
+                    "net": "RED_K",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                },
+                "10": {
+                    "name": "PA3",
+                    "number": "10",
+                    "net": "GREEN_K",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "10"
+                    }
+                },
+                "11": {
+                    "name": "PA4",
+                    "number": "11",
+                    "net": "KEY_N",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "11"
+                    }
+                },
+                "12": {
+                    "name": "PA5",
+                    "number": "12",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "12"
+                    }
+                },
+                "13": {
+                    "name": "PA6",
+                    "number": "13",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "13"
+                    }
+                },
+                "14": {
+                    "name": "PA7",
+                    "number": "14",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "14"
+                    }
+                },
+                "15": {
+                    "name": "PA8",
+                    "number": "15",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "15"
+                    }
+                },
+                "16": {
+                    "name": "PA11_PA9",
+                    "number": "16",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "16"
+                    }
+                },
+                "17": {
+                    "name": "PA12_PA10",
+                    "number": "17",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "17"
+                    }
+                },
+                "18": {
+                    "name": "PA13_SWDIO",
+                    "number": "18",
+                    "net": "SWDIO",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "18"
+                    }
+                },
+                "19": {
+                    "name": "PA14_SWCLK_BOOT0",
+                    "number": "19",
+                    "net": "SWCLK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "19"
+                    }
+                },
+                "20": {
+                    "name": "PB6",
+                    "number": "20",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "20"
+                    }
+                }
+            }
+        },
+        "wa-J1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "J1",
+                "Device": "173e971fead29605",
+                "Footprint": "a44d9f28a9cfe28a",
+                "PCB Layer": "Default",
+                "Symbol": "9f81922ae5a34332",
+                "Unique ID": "wa-J1",
+                "Name": "TYPE-C-31-M-12",
+                "Value": "USB-C 5V IN",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "TYPE-C-31-M-12",
+                "Manufacturer": "HRO",
+                "EMR_CandidateSKU": "C165948",
+                "Group ID": "",
+                "Channel ID": "$1I2",
+                "Reuse Block": "",
+                "DeviceName": "TYPE-C-31-M-12",
+                "FootprintName": "WA-HRO16"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "A1+B12": {
+                    "name": "GND",
+                    "number": "A1+B12",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A1+B12"
+                    }
+                },
+                "A4+B9": {
+                    "name": "VBUS",
+                    "number": "A4+B9",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A4+B9"
+                    }
+                },
+                "B8": {
+                    "name": "SBU2",
+                    "number": "B8",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B8"
+                    }
+                },
+                "A5": {
+                    "name": "CC1",
+                    "number": "A5",
+                    "net": "CC1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A5"
+                    }
+                },
+                "B7": {
+                    "name": "DN2",
+                    "number": "B7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B7"
+                    }
+                },
+                "A6": {
+                    "name": "DP1",
+                    "number": "A6",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A6"
+                    }
+                },
+                "A7": {
+                    "name": "DN1",
+                    "number": "A7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A7"
+                    }
+                },
+                "B6": {
+                    "name": "DP2",
+                    "number": "B6",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B6"
+                    }
+                },
+                "A8": {
+                    "name": "SBU1",
+                    "number": "A8",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A8"
+                    }
+                },
+                "B5": {
+                    "name": "CC2",
+                    "number": "B5",
+                    "net": "CC2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B5"
+                    }
+                },
+                "B4+A9": {
+                    "name": "VBUS",
+                    "number": "B4+A9",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B4+A9"
+                    }
+                },
+                "B1+A12": {
+                    "name": "GND",
+                    "number": "B1+A12",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B1+A12"
+                    }
+                },
+                "SH1": {
+                    "name": "SHIELD",
+                    "number": "SH1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH1"
+                    }
+                },
+                "SH2": {
+                    "name": "SHIELD",
+                    "number": "SH2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH2"
+                    }
+                },
+                "SH3": {
+                    "name": "SHIELD",
+                    "number": "SH3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH3"
+                    }
+                },
+                "SH4": {
+                    "name": "SHIELD",
+                    "number": "SH4",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH4"
+                    }
+                }
+            }
+        },
+        "wa-J2": {
+            "props": {
+                "Add into BOM": "no",
+                "Convert to PCB": "yes",
+                "Designator": "J2",
+                "Device": "6929bf0176a89d8b",
+                "Footprint": "adb1c0d81800c983",
+                "PCB Layer": "Default",
+                "Symbol": "b8f0b5f479f9608b",
+                "Unique ID": "wa-J2",
+                "Name": "SWD-Probe5",
+                "Value": "SWD pads",
+                "EMR_Fitted": "no",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Group ID": "",
+                "Channel ID": "$1I3",
+                "Reuse Block": "",
+                "DeviceName": "SWD-Probe5",
+                "FootprintName": "WA-PADS5"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VTref",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "SWDIO",
+                    "number": "2",
+                    "net": "SWDIO",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "GND",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "SWCLK",
+                    "number": "4",
+                    "net": "SWCLK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "NRST",
+                    "number": "5",
+                    "net": "NRST",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                }
+            }
+        },
+        "wa-F1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "F1",
+                "Device": "e6fbec81e1e2221d",
+                "Footprint": "7cf9cd11f883af41",
+                "PCB Layer": "Default",
+                "Symbol": "5ced462959676285",
+                "Unique ID": "wa-F1",
+                "Name": "1812L020PR",
+                "Value": "PTC 0.20A",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "1812L020PR",
+                "Manufacturer": "Littelfuse",
+                "EMR_CandidateSKU": "C151167",
+                "Group ID": "",
+                "Channel ID": "$1I4",
+                "Reuse Block": "",
+                "DeviceName": "1812L020PR",
+                "FootprintName": "WA-L1812"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "INPUT",
+                    "number": "1",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "OUTPUT",
+                    "number": "2",
+                    "net": "V5F",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-D1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "D1",
+                "Device": "4ea7eeec3a4495ac",
+                "Footprint": "d96975e90e133f5d",
+                "PCB Layer": "Default",
+                "Symbol": "d73581e77104a6e7",
+                "Unique ID": "wa-D1",
+                "Name": "SMAJ6.0A",
+                "Value": "SMAJ6.0A",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "SMAJ6.0A",
+                "Manufacturer": "Littelfuse",
+                "EMR_CandidateSKU": "C223993",
+                "Group ID": "",
+                "Channel ID": "$1I5",
+                "Reuse Block": "",
+                "DeviceName": "SMAJ6.0A",
+                "FootprintName": "WA-SMA"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "K": {
+                    "name": "CATHODE",
+                    "number": "K",
+                    "net": "V5F",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "K"
+                    }
+                },
+                "A": {
+                    "name": "ANODE",
+                    "number": "A",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A"
+                    }
+                }
+            }
+        },
+        "wa-D2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "D2",
+                "Device": "9976e8404dcd141f",
+                "Footprint": "05d5dd1e767f6c72",
+                "PCB Layer": "Default",
+                "Symbol": "b22bfe73630d6f76",
+                "Unique ID": "wa-D2",
+                "Name": "PESD5V0S2BT,215",
+                "Value": "PESD5V0S2BT,215",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "PESD5V0S2BT,215",
+                "Manufacturer": "Nexperia",
+                "EMR_CandidateSKU": "C49338",
+                "Group ID": "",
+                "Channel ID": "$1I6",
+                "Reuse Block": "",
+                "DeviceName": "PESD5V0S2BT,215",
+                "FootprintName": "WA-SOT23"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "K1",
+                    "number": "1",
+                    "net": "CC1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "K2",
+                    "number": "2",
+                    "net": "CC2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "K",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "wa-U2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "U2",
+                "Device": "77a7450966e0ce06",
+                "Footprint": "a744887f78d93970",
+                "PCB Layer": "Default",
+                "Symbol": "ab04f4aed4b39cf9",
+                "Unique ID": "wa-U2",
+                "Name": "TPS70933DBVR",
+                "Value": "TPS70933DBVR",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "TPS70933DBVR",
+                "Manufacturer": "TI",
+                "EMR_CandidateSKU": "C89347",
+                "Group ID": "",
+                "Channel ID": "$1I7",
+                "Reuse Block": "",
+                "DeviceName": "TPS70933DBVR",
+                "FootprintName": "WA-DBV5"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "IN",
+                    "number": "1",
+                    "net": "V5F",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "EN",
+                    "number": "3",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "NC",
+                    "number": "4",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "OUT",
+                    "number": "5",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                }
+            }
+        },
+        "wa-R1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R1",
+                "Device": "5aa1465082a18d49",
+                "Footprint": "9a6fee8165592266",
+                "PCB Layer": "Default",
+                "Symbol": "c4e61033c86ee577",
+                "Unique ID": "wa-R1",
+                "Name": "RC0603FR-075K1L",
+                "Value": "5.1k",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "RC0603FR-075K1L",
+                "Manufacturer": "Yageo",
+                "EMR_CandidateSKU": "C105580",
+                "Group ID": "",
+                "Channel ID": "$1ee8",
+                "Reuse Block": "",
+                "DeviceName": "RC0603FR-075K1L",
+                "FootprintName": "WA-RC0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "RD1",
+                    "number": "1",
+                    "net": "CC1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-R2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R2",
+                "Device": "fc76d3e07bbc2fd7",
+                "Footprint": "5be77f9b04d10ed6",
+                "PCB Layer": "Default",
+                "Symbol": "6f2b40496187a915",
+                "Unique ID": "wa-R2",
+                "Name": "RC0603FR-075K1L",
+                "Value": "5.1k",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "RC0603FR-075K1L",
+                "Manufacturer": "Yageo",
+                "EMR_CandidateSKU": "C105580",
+                "Group ID": "",
+                "Channel ID": "$1I9",
+                "Reuse Block": "",
+                "DeviceName": "RC0603FR-075K1L",
+                "FootprintName": "WA-RC0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "RD2",
+                    "number": "1",
+                    "net": "CC2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-R3": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R3",
+                "Device": "e6f9836eb2b0a0c3",
+                "Footprint": "070a83a170a4fb9f",
+                "PCB Layer": "Default",
+                "Symbol": "7b7eecb3310e79c8",
+                "Unique ID": "wa-R3",
+                "Name": "RC0603FR-071KL",
+                "Value": "1k",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "RC0603FR-071KL",
+                "Manufacturer": "Yageo",
+                "EMR_CandidateSKU": "C22548",
+                "Group ID": "",
+                "Channel ID": "$1I10",
+                "Reuse Block": "",
+                "DeviceName": "RC0603FR-071KL",
+                "FootprintName": "WA-RC0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "V33",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "RED_A",
+                    "number": "2",
+                    "net": "RED_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-R4": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R4",
+                "Device": "81d8f2168f77d271",
+                "Footprint": "15aea0e08f83493e",
+                "PCB Layer": "Default",
+                "Symbol": "6eed45c4dd28b4a8",
+                "Unique ID": "wa-R4",
+                "Name": "RC0603FR-071KL",
+                "Value": "1k",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "RC0603FR-071KL",
+                "Manufacturer": "Yageo",
+                "EMR_CandidateSKU": "C22548",
+                "Group ID": "",
+                "Channel ID": "$1I11",
+                "Reuse Block": "",
+                "DeviceName": "RC0603FR-071KL",
+                "FootprintName": "WA-RC0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "V33",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GREEN_A",
+                    "number": "2",
+                    "net": "GREEN_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-D3": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "D3",
+                "Device": "c964cf4e6bc7258a",
+                "Footprint": "8967814d92884e0c",
+                "PCB Layer": "Default",
+                "Symbol": "67f3a2e4ae62179a",
+                "Unique ID": "wa-D3",
+                "Name": "KT-0603R",
+                "Value": "RED",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "KT-0603R",
+                "Manufacturer": "KENTO",
+                "EMR_CandidateSKU": "C2286",
+                "Group ID": "",
+                "Channel ID": "$1I12",
+                "Reuse Block": "",
+                "DeviceName": "KT-0603R",
+                "FootprintName": "WA-KT0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "ANODE",
+                    "number": "1",
+                    "net": "RED_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "CATHODE",
+                    "number": "2",
+                    "net": "RED_K",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-D4": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "D4",
+                "Device": "d8ed1457bee6e369",
+                "Footprint": "ae10f538c3c3aead",
+                "PCB Layer": "Default",
+                "Symbol": "62aabd294cda31c2",
+                "Unique ID": "wa-D4",
+                "Name": "KT-0603YG",
+                "Value": "YELLOW GREEN",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "KT-0603YG",
+                "Manufacturer": "KENTO",
+                "EMR_CandidateSKU": "C2289",
+                "Group ID": "",
+                "Channel ID": "$1I13",
+                "Reuse Block": "",
+                "DeviceName": "KT-0603YG",
+                "FootprintName": "WA-KT0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "ANODE",
+                    "number": "1",
+                    "net": "GREEN_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "CATHODE",
+                    "number": "2",
+                    "net": "GREEN_K",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-S1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "S1",
+                "Device": "f68bcaf5918f77c4",
+                "Footprint": "0a6004d06945c73d",
+                "PCB Layer": "Default",
+                "Symbol": "c3fc17bf153074ab",
+                "Unique ID": "wa-S1",
+                "Name": "TS-1187A-B-A-B",
+                "Value": "SET",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "TS-1187A-B-A-B",
+                "Manufacturer": "XKB",
+                "EMR_CandidateSKU": "C318884",
+                "Group ID": "",
+                "Channel ID": "$1I14",
+                "Reuse Block": "",
+                "DeviceName": "TS-1187A-B-A-B",
+                "FootprintName": "WA-XKB1187A"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "A": {
+                    "name": "NO1",
+                    "number": "A",
+                    "net": "KEY_N",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A"
+                    }
+                },
+                "B": {
+                    "name": "NO1",
+                    "number": "B",
+                    "net": "KEY_N",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B"
+                    }
+                },
+                "C": {
+                    "name": "NO2",
+                    "number": "C",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C"
+                    }
+                },
+                "D": {
+                    "name": "NO2",
+                    "number": "D",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "D"
+                    }
+                }
+            }
+        },
+        "wa-C1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C1",
+                "Device": "51200a4ee0436e1c",
+                "Footprint": "dfbbd3aab95b0a1b",
+                "PCB Layer": "Default",
+                "Symbol": "d5875dd877a8457e",
+                "Unique ID": "wa-C1",
+                "Name": "CL21B225KOFNNNE",
+                "Value": "2.2uF 16V",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "CL21B225KOFNNNE",
+                "Manufacturer": "Samsung",
+                "EMR_CandidateSKU": "C28234",
+                "Group ID": "",
+                "Channel ID": "$1I15",
+                "Reuse Block": "",
+                "DeviceName": "CL21B225KOFNNNE",
+                "FootprintName": "WA-CL21"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "CIN",
+                    "number": "1",
+                    "net": "V5F",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-C2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C2",
+                "Device": "da0c2b6af4869088",
+                "Footprint": "68127e5a16ef163e",
+                "PCB Layer": "Default",
+                "Symbol": "1198112676cc89f1",
+                "Unique ID": "wa-C2",
+                "Name": "CL21B475KAFNNNE",
+                "Value": "4.7uF 25V",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "CL21B475KAFNNNE",
+                "Manufacturer": "Samsung",
+                "EMR_CandidateSKU": "C98195",
+                "Group ID": "",
+                "Channel ID": "$1I16",
+                "Reuse Block": "",
+                "DeviceName": "CL21B475KAFNNNE",
+                "FootprintName": "WA-CL21"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "COUT",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-C3": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C3",
+                "Device": "f49386461f0b6e7a",
+                "Footprint": "289927c58f1d7313",
+                "PCB Layer": "Default",
+                "Symbol": "39b8124f5102b3c7",
+                "Unique ID": "wa-C3",
+                "Name": "CC0603KRX7R9BB104",
+                "Value": "100nF 50V",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "CC0603KRX7R9BB104",
+                "Manufacturer": "Yageo",
+                "EMR_CandidateSKU": "C14663",
+                "Group ID": "",
+                "Channel ID": "$1I17",
+                "Reuse Block": "",
+                "DeviceName": "CC0603KRX7R9BB104",
+                "FootprintName": "WA-CC0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "MCU_VDD",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-C4": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C4",
+                "Device": "84fc890e56f31e9d",
+                "Footprint": "e73d9f62291ec5d4",
+                "PCB Layer": "Default",
+                "Symbol": "1df1ee65cfdec63d",
+                "Unique ID": "wa-C4",
+                "Name": "CC0603KRX7R9BB104",
+                "Value": "100nF 50V",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "CC0603KRX7R9BB104",
+                "Manufacturer": "Yageo",
+                "EMR_CandidateSKU": "C14663",
+                "Group ID": "",
+                "Channel ID": "$1I18",
+                "Reuse Block": "",
+                "DeviceName": "CC0603KRX7R9BB104",
+                "FootprintName": "WA-CC0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "NRST",
+                    "number": "1",
+                    "net": "NRST",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-Q1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "Q1",
+                "Device": "ef9b9111c9670ecd",
+                "Footprint": "2c291e70c58d18e4",
+                "PCB Layer": "Default",
+                "Symbol": "7dd907549bd90389",
+                "Unique ID": "wa-Q1",
+                "Name": "TEMT6000X01",
+                "Value": "TEMT6000X01",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "TEMT6000X01",
+                "Manufacturer": "Vishay",
+                "EMR_CandidateSKU": "C94098",
+                "Group ID": "",
+                "Channel ID": "$1I19",
+                "Reuse Block": "",
+                "DeviceName": "TEMT6000X01",
+                "FootprintName": "WA-E2C"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "E1": {
+                    "name": "EMITTER",
+                    "number": "E1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E1"
+                    }
+                },
+                "E2": {
+                    "name": "EMITTER",
+                    "number": "E2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "E2"
+                    }
+                },
+                "C": {
+                    "name": "COLLECTOR",
+                    "number": "C",
+                    "net": "PRI",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "C"
+                    }
+                }
+            }
+        },
+        "wa-R5": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "R5",
+                "Device": "edab783e3c014c24",
+                "Footprint": "43693730f031ec0a",
+                "PCB Layer": "Default",
+                "Symbol": "f8b11283bb232bb6",
+                "Unique ID": "wa-R5",
+                "Name": "RC0603FR-074K7L",
+                "Value": "4.7k",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "RC0603FR-074K7L",
+                "Manufacturer": "Yageo",
+                "EMR_CandidateSKU": "C99782",
+                "Group ID": "",
+                "Channel ID": "$1I20",
+                "Reuse Block": "",
+                "DeviceName": "RC0603FR-074K7L",
+                "FootprintName": "WA-RC0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "V33",
+                    "number": "1",
+                    "net": "V33",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "PRI",
+                    "number": "2",
+                    "net": "PRI",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "wa-C5": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Designator": "C5",
+                "Device": "ddc0ab1c30d47853",
+                "Footprint": "486957aea390c7f2",
+                "PCB Layer": "Default",
+                "Symbol": "131074561a118280",
+                "Unique ID": "wa-C5",
+                "Name": "CC0603KRX7R9BB104",
+                "Value": "100nF 50V",
+                "EMR_Fitted": "yes",
+                "EMR_Revision": "WORKLIGHT-A",
+                "Manufacturer Part": "CC0603KRX7R9BB104",
+                "Manufacturer": "Yageo",
+                "EMR_CandidateSKU": "C14663",
+                "Group ID": "",
+                "Channel ID": "$1I21",
+                "Reuse Block": "",
+                "DeviceName": "CC0603KRX7R9BB104",
+                "FootprintName": "WA-CC0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "PRI",
+                    "number": "1",
+                    "net": "PRI",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        }
+    },
+    "designRule": {
+        "trackPhysics": {
+            "copperThickness1oz": {
+                "name": "copperThickness1oz",
+                "isDefault": true,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.127,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            },
+            "copperThickness2oz": {
+                "name": "copperThickness2oz",
+                "isDefault": false,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.203,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            }
+        },
+        "netRule": {
+            "V33": {
+                "net": "V33",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "NRST": {
+                "net": "NRST",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "PRI": {
+                "net": "PRI",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "RED_K": {
+                "net": "RED_K",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GREEN_K": {
+                "net": "GREEN_K",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "SWCLK": {
+                "net": "SWCLK",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "SWDIO": {
+                "net": "SWDIO",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "KEY_N": {
+                "net": "KEY_N",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VBUS": {
+                "net": "VBUS",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "CC1": {
+                "net": "CC1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "CC2": {
+                "net": "CC2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "V5F": {
+                "net": "V5F",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "RED_A": {
+                "net": "RED_A",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GREEN_A": {
+                "net": "GREEN_A",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            }
+        }
+    },
+    "differentialPair": {},
+    "netClass": {},
+    "equalLengthNetGroup": {},
+    "differentialPairGroups": {}
+}

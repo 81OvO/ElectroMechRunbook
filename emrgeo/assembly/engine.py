@@ -49,10 +49,14 @@ def run(ctx: dict) -> dict:
         lands, states = inventory.catalog(board, ctx.get("profile", {}).get("assembly", {}))
         demand = {layer for layer, pads in lands.items() if any("paste" in p.demand for p in pads)}
         windows, ink = artwork.read(BytesIO(snapshot), layers, demand)
-        report = _merge(inventory=inventory.assign(windows, lands, states),
-                        geometry=geometry.screen(ctx, windows),
-                        silk=artwork.screen(windows, ink, board.get("silk", [])),
-                        exposure=exposure.screen(ctx, windows))
+        parts = dict(inventory=inventory.assign(windows, lands, states),
+                     geometry=geometry.screen(ctx, windows),
+                     silk=artwork.screen(windows, ink, board.get("silk", [])),
+                     exposure=exposure.screen(ctx, windows))
+        if board.get("geometry_check", {}).get("worklight"):
+            from ..wp_assembly import screen
+            parts["worklight"] = screen(ctx, windows, ink)
+        report = _merge(**parts)
         report["archive_sha256"] = digest
         return report
     except (KeyError, TypeError, AttributeError, IndexError, OSError, BadZipFile,

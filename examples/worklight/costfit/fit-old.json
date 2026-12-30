@@ -1,0 +1,47 @@
+{
+  "schema": "fit-v1",
+  "unit": "mm",
+  "description": "J2 名义阵心从首板到改版，检具扫掠和净窗尺寸均为假设。",
+  "frame": {
+    "origin": [
+      3,
+      4,
+      3.5
+    ],
+    "rotation": 0
+  },
+  "opening": {
+    "ref": "J2",
+    "panel": "检具顶部",
+    "direction": "+Z",
+    "normal": "+Z",
+    "before": [
+      34.08,
+      30.0,
+      0
+    ],
+    "after": [
+      36.62,
+      30.0,
+      0
+    ],
+    "envelope": [
+      12.4,
+      2.4
+    ],
+    "size": [
+      13.6,
+      3.6
+    ],
+    "old_window": [
+      37.08,
+      34.0
+    ],
+    "window": [
+      37.08,
+      34.0
+    ],
+    "tolerance": 0.2,
+    "clearance": 0.4
+  }
+}

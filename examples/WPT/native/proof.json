@@ -1,0 +1,116 @@
+{
+  "schema": "native-v1",
+  "release": false,
+  "case": "WPT",
+  "version": "4.1.128.eafc08c8",
+  "parent": "WP",
+  "parent_project": {
+    "pcb/Worklight.epcb2": "3ca46c2b35f6b76e5162b6e000be377ded3936b820d0341626284a4c32d8d230",
+    "project.eprj3": "9826832e830f76988151f317bb48bbc6a90e91fa4e1f7c41cd02447f68484125",
+    "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+    "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+  },
+  "save": {
+    "tag": "WPT02-save",
+    "action": "adjust",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/Worklight.epcb2": "690d1efeda2ea0eacbba7a7d156ab2893be5a49ae2d275c2d6d1fd305e2e206e",
+      "project.eprj3": "bd126d27068e15cce557d03dba997398664e82e3f1f8ac1d5fd1b60d092f6f95",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "input_project": {
+      "pcb/Worklight.epcb2": "3ca46c2b35f6b76e5162b6e000be377ded3936b820d0341626284a4c32d8d230",
+      "project.eprj3": "9826832e830f76988151f317bb48bbc6a90e91fa4e1f7c41cd02447f68484125",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "source_project": {
+      "pcb/Worklight.epcb2": "3ca46c2b35f6b76e5162b6e000be377ded3936b820d0341626284a4c32d8d230",
+      "project.eprj3": "9826832e830f76988151f317bb48bbc6a90e91fa4e1f7c41cd02447f68484125",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "utc": "2026-12-29T06:45:58.430225+00:00",
+    "closed": true,
+    "operation": "evidence/save.js",
+    "args": "evidence/save-args.json",
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "schSaved": true,
+    "pcbSaved": true,
+    "imported": null
+  },
+  "reopen": {
+    "tag": "WPT02-reopen",
+    "action": "capture",
+    "exit": 0,
+    "version": "4.1.128.eafc08c8",
+    "mode": "HALF_OFFLINE",
+    "project": {
+      "pcb/Worklight.epcb2": "690d1efeda2ea0eacbba7a7d156ab2893be5a49ae2d275c2d6d1fd305e2e206e",
+      "project.eprj3": "bd126d27068e15cce557d03dba997398664e82e3f1f8ac1d5fd1b60d092f6f95",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "input_project": {
+      "pcb/Worklight.epcb2": "690d1efeda2ea0eacbba7a7d156ab2893be5a49ae2d275c2d6d1fd305e2e206e",
+      "project.eprj3": "bd126d27068e15cce557d03dba997398664e82e3f1f8ac1d5fd1b60d092f6f95",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "source_project": {
+      "pcb/Worklight.epcb2": "690d1efeda2ea0eacbba7a7d156ab2893be5a49ae2d275c2d6d1fd305e2e206e",
+      "project.eprj3": "bd126d27068e15cce557d03dba997398664e82e3f1f8ac1d5fd1b60d092f6f95",
+      "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+      "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+    },
+    "utc": "2026-12-29T06:46:16.237339+00:00",
+    "closed": true,
+    "operation": "evidence/reopen.js",
+    "args": "evidence/reopen-args.json",
+    "schStrict": true,
+    "schDrc": [],
+    "pcbStrict": true,
+    "drc": [],
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    },
+    "schSaved": null,
+    "pcbSaved": null,
+    "imported": null
+  },
+  "pre_save": [],
+  "files": {
+    "JLCEDA.net": "f1f94566cb4a864389e6492631dec996b83a7e7663093f670176d569be592b7a",
+    "Protel2.net": "ee43c86e9a5b82d6d379c0382cfd8f9207cf40b1438c577430bcc2f7be030d45",
+    "bom.csv": "ce79f3886e6dff1faed5c16a8f967774479bddf4cb4ad0b8e599d3513abacff6",
+    "default.csv": "16be3a1e6b898e4638ce8b0af04717a8d48f1796be03ec0be86794c5bf34eeb8",
+    "evidence/reopen-args.json": "855160c4beb7e5e434e95ab1664166a97beb0008cf4e03de21215df23286af43",
+    "evidence/reopen.js": "2e6fac301b04a8e1fd8b4f2bcee4bac1911381b880f5d571e1293403a5dd95b2",
+    "evidence/save-args.json": "199b603c42dc41fcb90a7237166a4a1e2092a567230101f267dfca5bd7a3bd44",
+    "evidence/save.js": "aea50319521c1d92a4c313b2687804062a9f3a021ee16d114fb0932fab2ec125",
+    "evidence/save.json": "067116bd9d18623f8864b818e3bf02902997460220fb61dccf31d44b0450c05e",
+    "gerber.zip": "59e7ad6801eb926124ce852a10a442c5c178c8bc2158926fe0e48515aa58c9f8",
+    "mil.csv": "fa7cff981b70b549d5946f4954eb3dc62bfd825e69b01fb05ad8a7e793345d8e",
+    "plan.json": "a681fa01a3cd405c60c0fff482698a6f4984e50bd948213502b68671727d5c4e",
+    "pnp.csv": "321e206d98ffb985ffd9d1bd3bce144a119e458520c890e74395a1c6f8565a35",
+    "project/pcb/Worklight.epcb2": "690d1efeda2ea0eacbba7a7d156ab2893be5a49ae2d275c2d6d1fd305e2e206e",
+    "project/project.eprj3": "bd126d27068e15cce557d03dba997398664e82e3f1f8ac1d5fd1b60d092f6f95",
+    "project/sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+    "project/sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb",
+    "readback.json": "99df5624b2b2e78bcea88b90d1eadd5c86b1cfa0172c5078cf8e74d2adb241f7"
+  }
+}

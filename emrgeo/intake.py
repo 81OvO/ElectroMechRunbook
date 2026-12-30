@@ -7,6 +7,9 @@ from pathlib import Path
 import re
 from zipfile import BadZipFile
 
+from layers import LayerError
+from layer_capture import capture, screen
+
 from .board import adapt
 from .evidence import bindings, index, loads, require
 
@@ -196,6 +199,52 @@ def _strict(proof, save, rb, issue):
     return raw
 
 
+def _worklight(files, spec, proof, issue):
+    """Verify the same bytes as check --project before using the physical map."""
+    from exports import verify_wp
+    from wp_contract import PARENTS
+
+    case = proof["case"]
+    if (case not in PARENTS or proof["parent"] != PARENTS[case]
+            or proof.get("release") is not False or proof.get("synthetic")
+            or spec.get("synthetic") or "+synthetic" in proof["version"]):
+        issue("INTAKE_PARENT", "原生版次、父版或来源标志与原型序列不符")
+    policy = {"assembly": {"non_bom_features": ["J2"]},
+              "rules": {"clearance": 0.15, "edge": 0.5}}
+    require(spec["profile"] == policy and not spec["options"],
+            "本例需按实际双层板、J2 触点和冻结的铜间距与板边条件核验")
+    # Keep missing records, mixed files and strict failures distinct. Retain
+    # the original stage verdicts even when another measurement is possible.
+    payload = {k: v for k, v in files.items() if k != "proof.json"}
+
+    def relay(code, message, **details):
+        if code not in ("SCH_STRICT", "PCB_STRICT", "RATLINES") and not code.startswith("INTAKE_"):
+            code = "INTAKE_" + code
+        issue(code, message, **details)
+
+    receipt = verify_wp(payload, proof, relay)
+    require(isinstance(receipt, dict) and receipt.get("判定") in ("不符", "通过"),
+            "原生实装核对缺少判定")
+    return receipt
+
+
+def _pcb_details(rows):
+    """Count leaves without relabeling a nested DRC category as one error."""
+    detail = []
+
+    def visit(row, groups):
+        children = row.get("list") if isinstance(row, dict) else None
+        if isinstance(children, list) and children:
+            for child in children:
+                visit(child, groups + [row.get("name")])
+        else:
+            detail.append(groups)
+
+    for item in rows:
+        visit(item, [])
+    return {"groups": len(rows), "items": len(detail), "paths": detail}
+
+
 def _load(path):
     root = path.resolve(strict=True).parent
     native = root / "native"
@@ -220,28 +269,63 @@ def _load(path):
         issue("INTAKE_ID", "清单、原生证据与重开工程的名称或修订号不一致")
     hashes = _bind(files, spec, proof, rb, issue)
     raw = _strict(proof, save, rb, issue)
-    _operations(files, proof, plan, save, rb, issue)
-    if not _consistent(save, rb):
-        issue("INTAKE_CONTINUITY", "首存与异目录重开未形成同一工程的两个一致会话")
-    pcb, = [data for name, data in files.items() if name.startswith("project/pcb/") and name.endswith(".epcb2")]
+    wp = proof["case"] in ("WP", "WPT", "WM", "WD", "WU")
+    approval = None
+    if wp:
+        old_count = len(findings)
+        approval = _worklight(files, spec, proof, issue)
+        if approval["判定"] != "通过" and len(findings) == old_count:
+            issue("INTAKE_CHECK", "原生工程或七件实导对账未通过", details=approval.get("问题", []))
+    else:
+        _operations(files, proof, plan, save, rb, issue)
+        if not _consistent(save, rb):
+            issue("INTAKE_CONTINUITY", "首存与异目录重开未形成同一工程的两个一致会话")
     profile = spec["profile"]
     identity = dict(spec, board=rb["boardName"], revision=revision)
-    board = adapt(plan, rb, identity, profile, pcb_bytes=pcb)
-    stats = bindings(files, rb, board, issue)
-    ctx = dict(root=root, native=native, spec=spec, profile=profile, board=board,
+    ctx = dict(root=root, native=native, spec=spec, profile=profile,
                archive=native / "gerber.zip", archive_sha256=hashes["gerber.zip"])
-    components = board["components"]
     summary = dict(drc_count=len(raw["reopen"]["drc"]), save_count=len(raw["save"]["drc"]),
                    reopen_count=len(raw["reopen"]["drc"]), save_sch_count=len(raw["save"]["schDrc"]),
                    reopen_sch_count=len(raw["reopen"]["schDrc"]), ratlines=raw["reopen"]["ratlines"]["total"],
-                   save_ratlines=raw["save"]["ratlines"]["total"], files=len(files),
-                   layers=board["layers"], components=len(components), nets=len(board["nets"]),
+                   save_ratlines=raw["save"]["ratlines"]["total"], files=len(files))
+    report = dict(summary=summary, findings=findings, revision=revision, release=False,
+                  raw_drc=raw, cli_version=proof["version"], proof_sha256=hashes["proof.json"],
+                  archive_sha256=hashes["gerber.zip"])
+    if wp:
+        report["pcb_detail_counts"] = {stage: _pcb_details(row["drc"]) for stage, row in raw.items()}
+        report["assembly_evidence"] = {key: approval[key] for key in
+                                       ("判定", "严格判定", "对账判定", "问题", "版次", "差异", "排除", "逐盘")
+                                       if key in approval}
+    try:
+        resolved, layers = capture(files, loads(files["project/project.eprj3"]), proof, plan, save, rb)
+    except LayerError as exc:
+        findings.insert(0, exc.issue)
+        if exc.exit_code == 2:
+            exc.report.update(raw_drc=raw, issues=findings, proof_sha256=hashes["proof.json"])
+            raise
+        # Keep the original strict results. An ambiguous board cannot enter any geometry stage.
+        return ctx, dict(report, status="fail")
+    try:
+        board = adapt(plan, rb, identity, profile, pcb_bytes=files[resolved.name])
+        params = {"approval": approval} if wp else {}
+        report.update(bindings(files, rb, board, issue, **params), layers=layers)
+    except (ValueError, TypeError, KeyError, IndexError, ArithmeticError, BadZipFile) as exc:
+        if not wp:
+            raise
+        issue("INTAKE_GEOMETRY", "无法确认双层工程与制造文件的对应关系", reason=str(exc))
+        return ctx, dict(report, status="fail", layers=layers)
+    ctx["board"] = board
+    components = board["components"]
+    summary.update(layers=board["layers"], components=len(components), nets=len(board["nets"]),
                    pads=sum(len(c["pads"]) for c in components), tracks=len(board["tracks"]),
                    vias=len(board["vias"]), fitted=sum(c["fit"] for c in components),
                    dnp=sum(c["assembly"] == "dnp" for c in components))
-    report = dict(status="fail" if findings else "pass", summary=summary, findings=findings,
-                  raw_drc=raw, cli_version=proof["version"], proof_sha256=hashes["proof.json"],
-                  archive_sha256=hashes["gerber.zip"], **stats)
+    expected_paste = sum(bool(pad["paste"]) for c in components for pad in c["pads"])
+    try:
+        screen(files["gerber.zip"], resolved, layers, expected_paste)
+    except LayerError as exc:
+        findings.insert(0, exc.issue)
+    report["status"] = "fail" if findings else "pass"
     json.dumps(report, allow_nan=False)
     return ctx, report
 
@@ -250,6 +334,8 @@ def load(path: Path) -> tuple[dict, dict]:
     """Return an in-memory input and its verdict. Only malformed/unsupported inputs raise."""
     try:
         return _load(Path(path))
+    except LayerError:
+        raise
     except (KeyError, TypeError, IndexError, AttributeError, ArithmeticError,
             BadZipFile, OSError, ValueError) as exc:
         raise ValueError(f"检查输入不可用（{type(exc).__name__}）{exc}") from exc

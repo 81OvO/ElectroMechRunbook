@@ -1,0 +1,84 @@
+{
+  "schema": "plan-v2",
+  "revision": "SIM-Y1",
+  "as_of": "2026-04-16",
+  "source": "离线合成算例，实装、费率、预算、良率和签收均为假设。装配和工装不含测试、返工或复测。",
+  "boards": 21,
+  "assemblies": 21,
+  "process": "贴装",
+  "max_lead_days": 5,
+  "bom": {
+    "U1": "DEMO-CELL"
+  },
+  "extras": {},
+  "pullups": {},
+  "requirements": {
+    "DEMO-CELL": {
+      "function": "状态指示",
+      "pins": "1-2",
+      "footprint": "CELL-2",
+      "protection": [],
+      "locked": true,
+      "alternatives": [],
+      "bounds": {}
+    }
+  },
+  "parts": {
+    "DEMO-CELL": {
+      "function": "状态指示",
+      "pins": "1-2",
+      "footprint": "CELL-2",
+      "protection": [],
+      "process": "贴装",
+      "fault_ok": true,
+      "ratings": {},
+      "spare": 0,
+      "stock": [],
+      "stock_fen": null,
+      "offers": [
+        {
+          "store": "模拟店",
+          "source": "合成报价单 S1",
+          "sku": "CELL-01",
+          "package": "散件",
+          "state": "orderable",
+          "quoted_on": "2026-04-14",
+          "valid_until": "2026-04-30",
+          "available": 25,
+          "lead_days": 3,
+          "moq": 1,
+          "pack": 1,
+          "tiers": [
+            [
+              1,
+              900
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "shipping_fen": {
+    "模拟店": 0
+  },
+  "assembly_fen": 2100,
+  "tooling_fen": 0,
+  "board_fen": 2100,
+  "limits": {
+    "unit_fen": 1100,
+    "first_fen": 24000
+  },
+  "delivery": {
+    "schema": "delivery-v1",
+    "revision": "SIM-Y1",
+    "due": 20,
+    "first_pass_bp": 9200,
+    "repair_success_bp": 5000,
+    "test_fen": 100,
+    "repair_fen": 300,
+    "retest_fen": 100,
+    "assume_iid": true,
+    "min_delivery_bp": null,
+    "observed": null
+  }
+}

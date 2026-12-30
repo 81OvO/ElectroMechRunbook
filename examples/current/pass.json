@@ -1,0 +1,89 @@
+{
+  "schema": "current-v1",
+  "board": "ParallelCoupon",
+  "revision": "SYNTHETIC-3",
+  "archive_sha256": "7b63c25ac09da935777ff65ebcfa7fe3d8cb8bafe56f321251f72b2d3e272684",
+  "proof_sha256": "11ca73c10315afb79b5b7bc22ef3cd73cb88628d62aad465984570b49519c37a",
+  "units": {
+    "length": "mm",
+    "current": "mA",
+    "voltage": "uV",
+    "resistance": "uohm",
+    "temperature": "degC"
+  },
+  "loop": "rail",
+  "supply": {
+    "net": "PLAIN",
+    "pads": [
+      "J.1",
+      "J.2"
+    ]
+  },
+  "bundle": {
+    "path": "return",
+    "at": "J.3",
+    "bus_layers": [
+      2
+    ],
+    "assume_equipotential": true,
+    "vias": [
+      {
+        "id": "v0",
+        "xy_mm": [
+          1,
+          2
+        ],
+        "span": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "v1",
+        "xy_mm": [
+          2,
+          2
+        ],
+        "span": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "v2",
+        "xy_mm": [
+          3,
+          2
+        ],
+        "span": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "temperature_degC": 40,
+  "resistance_source": "合成孔束算例的给定工作温度与阻值",
+  "limit_source": "合成孔束算例的给定限值",
+  "load_mA": 2000,
+  "budget_uV": 20000,
+  "common_uohm": {
+    "supply": 2000,
+    "return": 2000,
+    "contacts": 2000
+  },
+  "via_uohm": {
+    "v0": 2000,
+    "v1": 2000,
+    "v2": 2000
+  },
+  "limit_each_mA": 1400,
+  "drop_one": true,
+  "return": {
+    "net": "VIA_RAIL",
+    "pads": [
+      "J.3",
+      "J.4"
+    ]
+  }
+}

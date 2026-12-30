@@ -1,6 +1,7 @@
 """以 UTF-8 JSON 报告费用、原生工程变动和制造文件检查。"""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -8,6 +9,7 @@ import sys
 from zipfile import BadZipFile
 
 from cost import estimate
+from layers import LayerError
 
 
 class _Parser(argparse.ArgumentParser):
@@ -17,12 +19,12 @@ class _Parser(argparse.ArgumentParser):
 
 def _args(argv):
     parser = _Parser(description="估算费用、核对工程和复查制造文件。", allow_abbrev=False)
-    parser.add_argument("--version", action="version", version="%(prog)s 0.2.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.3.0")
     commands = parser.add_subparsers(dest="action", required=True)
     plan = commands.add_parser("plan", help="用候选清单估算费用", allow_abbrev=False)
     check = commands.add_parser("check", help="核价并核对同版原生板图", allow_abbrev=False)
     for sub in (plan, check):
-        sub.add_argument("input", type=Path, help="费用计划 JSON")
+        sub.add_argument("input", type=Path, help="费用计划 JSON，plan-v2 可附 delivery-v1")
     source = check.add_mutually_exclusive_group(required=True)
     source.add_argument("--pcb", type=Path, help="用专业版 CLI 校验 .epcb2 文件")
     source.add_argument("--project", type=Path, help="离线核对 .eprj3 工程及同版导出")
@@ -37,9 +39,16 @@ def _args(argv):
             sub.add_argument("other", type=Path, help="改版后的输入清单 JSON")
         if name in ("inspect", "compare"):
             sub.add_argument("--full", action="store_true", help="包含完整的阶段测量明细")
+        if name == "inspect":
+            sub.add_argument("--current", metavar="JSON", type=Path, action="append",
+                             help="配合 --full 核对本版并联孔束及逐孔开路工况")
     args = parser.parse_args(argv)
     if args.action == "check" and args.project is not None and args.cli is not None:
         parser.error("--project 离线核对，不使用 --cli")
+    if args.action == "inspect" and args.current is not None:
+        if not args.full or len(args.current) != 1:
+            parser.error("--current 只能提供一次，且须配合 inspect --full")
+        args.current = args.current[0]
     return args
 
 
@@ -54,6 +63,10 @@ def _object(pairs):
 
 def _invalid_number(value):
     raise ValueError(f"只接受整数，请检查数值 {value}")
+
+
+def _nonfinite(value):
+    raise ValueError(f"数值必须有限，请检查 {value}")
 
 
 def _reconcile(bom, path, cli):
@@ -93,7 +106,21 @@ def _cost(args):
                       parse_float=_invalid_number, parse_constant=_invalid_number)
     if isinstance(data, dict) and data.get("schema") == "plan-v2":
         from planner import evaluate
-        report = evaluate(data)
+        try:
+            report = evaluate(data)
+        except ValueError as exc:
+            if "delivery" not in data:
+                raise
+            from delivery import input_digest
+            reason = str(exc) or type(exc).__name__
+            return {
+                "命令": args.action, "检查结果": "错误", "原因": reason,
+                "delivery": {
+                    "status": "unknown", "eligible": False, "release": False,
+                    "revision": data.get("revision"), "input_sha256": input_digest(data),
+                    "issues": [{"code": "INPUT_ERROR", "path": "$", "message": reason}],
+                },
+            }, 2
     else:
         report = estimate(data)
     ok = report["费用状态"] == "通过"
@@ -102,8 +129,9 @@ def _cost(args):
         if args.project is not None:
             from exports import reconcile
             board = reconcile(data["bom"], args.project)
-            # Moving an interface can leave the fitted BOM byte-for-byte identical.
-            if board["判定"] == "通过":
+            # Preserve a wrong revision even when the selected board also has
+            # a stencil or strict-check failure. Several variants share a BOM.
+            if board["判定"] == "通过" or board.get("版次"):
                 board["计划版次"] = data["revision"]
                 if board.get("版次") != data["revision"]:
                     board["判定"] = "不符"
@@ -118,6 +146,55 @@ def _cost(args):
     }, 0 if ok else 1
 
 
+def _with_current(args):
+    from decimal import Decimal
+    from time import perf_counter
+
+    import current
+    from emrgeo.evidence import loads
+    from emrgeo.review import _run
+
+    # Dispatch only on the manifest. A sidecar cannot switch a real board to a
+    # synthetic fixture. Each reader validates its own schema and snapshot.
+    start = perf_counter()
+    manifest = loads(args.input.read_bytes())
+    if isinstance(manifest, dict) and manifest.get("schema") == "current-fixture-v1":
+        result, ctx = current.fixture(args.input)
+    else:
+        result, ctx = _run(args.input, full=True)
+    digest = error = None
+    try:
+        raw = args.current.read_bytes()
+        digest = sha256(raw).hexdigest()
+        data = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_object,
+                          parse_float=Decimal, parse_constant=_nonfinite)
+        stage = current.evaluate(data, ctx, result)
+    except (OSError, ValueError, RecursionError, ArithmeticError) as exc:
+        # An invalid sidecar must not hide the original strict or geometry findings.
+        error = str(exc) or type(exc).__name__
+        stage = {
+            "status": "unknown", "release": False, "revision": result["revision"],
+            "issues": [{"code": "INPUT_ERROR", "path": "--current", "message": error}],
+        }
+        if result.get("synthetic"):
+            stage.update(synthetic=True, native_verified=False, scope=result["scope"])
+    stage["input_sha256"] = digest
+    result["stages"]["current"] = stage
+    result["issues"] = [*result.get("issues", []), *stage["issues"]]
+    result["elapsed_s"] = round(perf_counter() - start, 6)
+    if stage["status"] == "fail":
+        result["status"] = "fail"
+    elif stage["status"] == "unknown":
+        result["complete"] = False
+        if result["status"] != "fail":
+            result["status"] = "unknown"
+    elif stage["status"] != "pass":
+        raise ValueError("current 返回的检查状态无效")
+    if error is not None:
+        return {**result, "命令": "inspect", "检查结果": "错误", "原因": error}, 2
+    return _verdict(args.action, result)
+
+
 def _review(args):
     if args.action == "guard":
         from guard import run
@@ -125,15 +202,21 @@ def _review(args):
     elif args.action == "fit":
         from fit import run
         result = run(args.input)
+    elif args.action == "inspect" and args.current is not None:
+        return _with_current(args)
     else:
         from emrgeo.review import compare, inspect
         result = (inspect(args.input, full=args.full) if args.action == "inspect"
                   else compare(args.input, args.other, full=args.full))
+    return _verdict(args.action, result)
+
+
+def _verdict(action, result):
     labels = {"pass": "通过", "warn": "警告", "fail": "未通过", "unknown": "未核完"}
     status = result["status"]
     if status not in labels:
-        raise ValueError(f"{args.action} 返回的检查状态无效")
-    return {**result, "命令": args.action, "检查结果": labels[status]}, int(status not in ("pass", "warn"))
+        raise ValueError(f"{action} 返回的检查状态无效")
+    return {**result, "命令": action, "检查结果": labels[status]}, int(status not in ("pass", "warn"))
 
 
 def main(argv=None) -> int:
@@ -141,6 +224,9 @@ def main(argv=None) -> int:
         args = _args(argv)
         output, code = _cost(args) if args.action in ("plan", "check") else _review(args)
         text = json.dumps(output, indent=2, ensure_ascii=False, allow_nan=False)
+    except LayerError as exc:
+        text = json.dumps(exc.report, ensure_ascii=False, allow_nan=False)
+        code = exc.exit_code
     except (OSError, ValueError, ImportError, RecursionError, BadZipFile,
             TypeError, KeyError, IndexError, ArithmeticError) as exc:
         text = json.dumps({"检查结果": "错误", "原因": str(exc) or type(exc).__name__}, ensure_ascii=False)

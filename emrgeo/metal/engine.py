@@ -44,6 +44,16 @@ def _measure(ctx):
                   binding={"archive_sha256": digest}, artwork=art["stats"], layers=layers,
                   scope="扣钻后名义几何检查，未验证孔铜、蚀刻、装配和实物性能。")
     report.update(geometry)
+    if board.get("geometry_check", {}).get("geometry") == "land-v1":
+        from .mechanical import margins
+
+        report["mechanical"] = margins(board, art, report["findings"])
+        report["summary"].update(report["mechanical"]["summary"])
+        if report["mechanical"]["violations"]:
+            report["status"] = "fail"
+        if board["geometry_check"].get("worklight"):
+            from .mechanical import worklight_risks
+            worklight_risks(board, report)
     report["ambiguous_or_unassigned"] = [
         dict(id=p["id"], layer=p["layer"], root=p["root"],
              bounds_mm=list(p["geom"].bounds), area_mm2=p["geom"].area)

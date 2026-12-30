@@ -1,0 +1,42 @@
+{
+  "schema": "guard-wp-v1",
+  "baseline": "../WP/native/project",
+  "current": "../WP/native/project",
+  "candidate": "../WPT/native/project",
+  "rollback": "../WP/rollback",
+  "request": {
+    "parent": "WP",
+    "target": "WPT",
+    "manual_lines": [
+      "6fb66caf58d8c2c3"
+    ],
+    "j2_mm": [
+      29,
+      30
+    ],
+    "routes": {
+      "before": {
+        "path": "../WP/routes.json",
+        "sha256": "289f62f31a11d587cc6e0b1a9ded72f72884a696f9cad97e8ac2774761e30ad3"
+      },
+      "after": {
+        "path": "../WPT/routes.json",
+        "sha256": "255d8a7c3f6b93d186be80152f46e466bc8c84e8a2280f102b03dc4cd0339d34"
+      }
+    },
+    "parent_proof_sha256": "bbf1625dcf794c47afde2600487a25220f2e2a2a740498faa6e589b43b681927",
+    "candidate_proof_sha256": "5263ea20c1dadcd256b8dff457668d4afa2e1ad8d504381ece344f3e4c8fea41"
+  },
+  "baseline_files": {
+    "project.eprj3": "9826832e830f76988151f317bb48bbc6a90e91fa4e1f7c41cd02447f68484125",
+    "pcb/Worklight.epcb2": "3ca46c2b35f6b76e5162b6e000be377ded3936b820d0341626284a4c32d8d230",
+    "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+    "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+  },
+  "candidate_files": {
+    "project.eprj3": "bd126d27068e15cce557d03dba997398664e82e3f1f8ac1d5fd1b60d092f6f95",
+    "pcb/Worklight.epcb2": "690d1efeda2ea0eacbba7a7d156ab2893be5a49ae2d275c2d6d1fd305e2e206e",
+    "sch/WorklightA/Control.esch2": "643a5575f2b90aad8faf6b25118c69b07504cc449bb1bb407b69e556eb9051c6",
+    "sch/WorklightA/WorklightA.ecfg": "9824d36cd94b11b5c3255ea0a2bb3c9021ca78d1ead8af2b52608364d77a61fb"
+  }
+}

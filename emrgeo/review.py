@@ -68,6 +68,9 @@ def _run(path, full):
     stages = {"intake": receipt}
     errors = []
     for name, check in checks.items():
+        if "board" not in ctx:
+            stages[name] = _unknown("NO_BOARD", "未能确认原生层号或孔清单，不能进行几何复核")
+            continue
         if name != "metal" and not isinstance(ctx.get("cam"), dict):
             stages[name] = _unknown("NO_CAM", "未取得本版扣钻实铜，无法核验")
             continue
@@ -89,16 +92,24 @@ def _run(path, full):
                                               "unverified", "basis") if k in report}
         stages[name] = report
     spec = ctx["spec"]
+    layers = receipt.get("layers", {})
+    if not full and "records" in layers:
+        # The original can always be retrieved by file digest and physical line number.
+        layers["records"] = [{k: v for k, v in item.items() if k != "raw"} for item in layers["records"]]
     statuses = [s["status"] for s in stages.values()]
     result = {
         "board": spec["board"], "revision": spec["revision"], "units": spec["units"],
         "proof_sha256": spec["proof_sha256"], "dependencies": versions,
         "status": max(statuses, key=_RANK.get), "complete": "unknown" not in statuses,
         "release": False, "scope": _SCOPE, "stages": stages,
+        "issues": [dict(item, stage_name=name) for name, stage in stages.items()
+                   for item in stage["findings"]],
         "elapsed_s": round(perf_counter() - started, 6),
     }
     if errors:
         result["errors"] = errors
+    if layers.get("synthetic") or receipt.get("cli_version", "").endswith("+synthetic"):
+        result.update(synthetic=True, scope="合成格式测试，非实跑或原生重开证据。" + _SCOPE)
     return result, ctx
 
 
@@ -240,10 +251,12 @@ def compare(left, right, *, full=False):
     reasons = []
     relation = "unverified"
     complete = before["complete"] and after["complete"]
+    wp = any(ctx.get("board", {}).get("geometry_check", {}).get("worklight") for ctx in (a, b))
     if not complete:
         reasons.append("incomplete")
     for side, report in (("before", before), ("after", after)):
-        if any(item["code"].startswith("INTAKE_") for item in report["stages"]["intake"]["findings"]):
+        if any(item["code"].startswith(("INTAKE_", "CAM_", "DRILL_", "PASTE_", "COPPER_", "LAYER_",
+                                        "HOLE_")) for item in report["stages"]["intake"]["findings"]):
             reasons.append(side + "_evidence")
     if not reasons:
         base, prev = _basis(a)
@@ -253,16 +266,35 @@ def compare(left, right, *, full=False):
             relation = _relation(prev, curr)
             if relation == "parent_mismatch":
                 reasons.append("parent_project")
+            elif wp:
+                from wp_contract import PARENTS
+                if relation != "direct" or PARENTS.get(curr["case"]) != prev["case"]:
+                    reasons.append("direct_parent")
     status = max(before["status"], after["status"], key=_RANK.get)
     result = {"status": "fail" if reasons else status, "complete": complete, "comparable": not reasons,
               "incomparable_fields": reasons, "relation": relation,
               "release": False, "scope": _SCOPE, "before": before, "after": after,
               "changes": None}
+    result["revision"] = [before["revision"], after["revision"]]
+    result["issues"] = [dict(item, comparison_side=side, side=item.get("side", side))
+                        for side, report in (("before", before), ("after", after))
+                        for item in report["issues"]]
+    if before.get("synthetic") or after.get("synthetic"):
+        result.update(synthetic=True, scope="含合成格式测试，非跨版实跑证据。" + _SCOPE)
     if reasons:
+        if not result["issues"]:
+            result["issues"].append(dict(code="INCOMPARABLE", message="两版检查依据不兼容", fields=reasons))
         return result
     result["changes"] = {"components": _components(a["board"], b["board"]),
                          "tracks": _tracks(a["board"], b["board"]),
                          "metrics": _metrics(before["stages"], after["stages"])}
+    if wp:
+        from .wp_delta import compare_images
+        measured, problems = compare_images(a, b)
+        result["changes"]["manufacturing"] = measured
+        if problems:
+            result["status"] = "fail"
+            result["issues"].extend(problems)
     if relation == "unverified":
         result["note"] = "仅比较同工程的两个快照，未核实直接父子关系，不能归因为一次改版。"
     elif relation in ("direct", "reverse"):

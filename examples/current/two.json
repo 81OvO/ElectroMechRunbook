@@ -1,0 +1,8 @@
+{
+  "schema": "current-fixture-v1",
+  "board": "ParallelCoupon",
+  "revision": "SYNTHETIC-2",
+  "archive_sha256": "bc6fc2b0f3abb7cee36d3669cb17fe39f6cedc4da3b14d7fb5118bc140b9ab73",
+  "via_count": 2,
+  "units": "mm"
+}

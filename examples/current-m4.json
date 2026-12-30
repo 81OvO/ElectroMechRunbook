@@ -1,0 +1,28 @@
+{
+  "schema": "current-v1",
+  "board": "M4",
+  "revision": "M4",
+  "proof_sha256": "b3fd82c1d4f22913ed8a852012d81eedd6cdc241a95fd283f1ab9d00e34d9d39",
+  "archive_sha256": "f1aa3c677c7a197164557a28f34231056b4520e101992c40704f09795ba494a6",
+  "units": {"length": "mm", "current": "mA", "voltage": "uV", "resistance": "uohm", "temperature": "degC"},
+  "loop": "C4_V33",
+  "supply": {"net": "V33", "pads": ["U1.L2", "C4.1"]},
+  "return": {"net": "GND", "pads": ["C4.2", "U1.N2"]},
+  "bundle": {
+    "path": "return",
+    "at": "C4.2",
+    "bus_layers": [2, 3],
+    "assume_equipotential": true,
+    "vias": [{"id": "v6", "xy_mm": [24.7, 20.9], "span": [1, 4]}],
+    "common_via": "v7"
+  },
+  "temperature_degC": 40,
+  "resistance_source": "合成直流工况，给定温度下的等效阻值。v7 计入共用回路。",
+  "limit_source": "合成演示限值，仅用于本算例。",
+  "load_mA": 1000,
+  "budget_uV": 20000,
+  "common_uohm": {"supply": 2000, "return": 2000, "contacts": 2000},
+  "via_uohm": {"v6": 2000},
+  "limit_each_mA": 1400,
+  "drop_one": false
+}

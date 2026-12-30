@@ -1,0 +1,1124 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+WA-YA20
+PARTTYPE
+STM32C011F6P6TR
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+U1
+Device
+STM32C011F6P6TR
+PCB Layer
+Default
+Symbol
+WA-U1
+Unique ID
+wa-U1
+Name
+STM32C011F6P6TR
+Value
+STM32C011F6P6TR
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+STM32C011F6P6TR
+Manufacturer
+ST
+EMR_CandidateSKU
+C7021404
+
+*
+]
+[
+DESIGNATOR
+J1
+FOOTPRINT
+WA-HRO16
+PARTTYPE
+TYPE-C-31-M-12
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+J1
+Device
+TYPE-C-31-M-12
+PCB Layer
+Default
+Symbol
+WA-J1
+Unique ID
+wa-J1
+Name
+TYPE-C-31-M-12
+Value
+USB-C 5V IN
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+TYPE-C-31-M-12
+Manufacturer
+HRO
+EMR_CandidateSKU
+C165948
+
+*
+]
+[
+DESIGNATOR
+J2
+FOOTPRINT
+WA-PADS5
+PARTTYPE
+SWD-Probe5
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+J2
+Device
+SWD-Probe5
+PCB Layer
+Default
+Symbol
+WA-J2
+Unique ID
+wa-J2
+Name
+SWD-Probe5
+Value
+SWD pads
+EMR_Fitted
+no
+EMR_Revision
+WORKLIGHT-A
+
+*
+]
+[
+DESIGNATOR
+F1
+FOOTPRINT
+WA-L1812
+PARTTYPE
+1812L020PR
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+F1
+Device
+1812L020PR
+PCB Layer
+Default
+Symbol
+WA-F1
+Unique ID
+wa-F1
+Name
+1812L020PR
+Value
+PTC 0.20A
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+1812L020PR
+Manufacturer
+Littelfuse
+EMR_CandidateSKU
+C151167
+
+*
+]
+[
+DESIGNATOR
+D1
+FOOTPRINT
+WA-SMA
+PARTTYPE
+SMAJ6.0A
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D1
+Device
+SMAJ6.0A
+PCB Layer
+Default
+Symbol
+WA-D1
+Unique ID
+wa-D1
+Name
+SMAJ6.0A
+Value
+SMAJ6.0A
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+SMAJ6.0A
+Manufacturer
+Littelfuse
+EMR_CandidateSKU
+C223993
+
+*
+]
+[
+DESIGNATOR
+D2
+FOOTPRINT
+WA-SOT23
+PARTTYPE
+PESD5V0S2BT,215
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D2
+Device
+PESD5V0S2BT,215
+PCB Layer
+Default
+Symbol
+WA-D2
+Unique ID
+wa-D2
+Name
+PESD5V0S2BT,215
+Value
+PESD5V0S2BT,215
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+PESD5V0S2BT,215
+Manufacturer
+Nexperia
+EMR_CandidateSKU
+C49338
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+WA-DBV5
+PARTTYPE
+TPS70933DBVR
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+U2
+Device
+TPS70933DBVR
+PCB Layer
+Default
+Symbol
+WA-U2
+Unique ID
+wa-U2
+Name
+TPS70933DBVR
+Value
+TPS70933DBVR
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+TPS70933DBVR
+Manufacturer
+TI
+EMR_CandidateSKU
+C89347
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+WA-RC0603
+PARTTYPE
+RC0603FR-075K1L
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R1
+Device
+RC0603FR-075K1L
+PCB Layer
+Default
+Symbol
+WA-R1
+Unique ID
+wa-R1
+Name
+RC0603FR-075K1L
+Value
+5.1k
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+RC0603FR-075K1L
+Manufacturer
+Yageo
+EMR_CandidateSKU
+C105580
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+WA-RC0603
+PARTTYPE
+RC0603FR-075K1L
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R2
+Device
+RC0603FR-075K1L
+PCB Layer
+Default
+Symbol
+WA-R2
+Unique ID
+wa-R2
+Name
+RC0603FR-075K1L
+Value
+5.1k
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+RC0603FR-075K1L
+Manufacturer
+Yageo
+EMR_CandidateSKU
+C105580
+
+*
+]
+[
+DESIGNATOR
+R3
+FOOTPRINT
+WA-RC0603
+PARTTYPE
+RC0603FR-071KL
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R3
+Device
+RC0603FR-071KL
+PCB Layer
+Default
+Symbol
+WA-R3
+Unique ID
+wa-R3
+Name
+RC0603FR-071KL
+Value
+1k
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+RC0603FR-071KL
+Manufacturer
+Yageo
+EMR_CandidateSKU
+C22548
+
+*
+]
+[
+DESIGNATOR
+R4
+FOOTPRINT
+WA-RC0603
+PARTTYPE
+RC0603FR-071KL
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R4
+Device
+RC0603FR-071KL
+PCB Layer
+Default
+Symbol
+WA-R4
+Unique ID
+wa-R4
+Name
+RC0603FR-071KL
+Value
+1k
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+RC0603FR-071KL
+Manufacturer
+Yageo
+EMR_CandidateSKU
+C22548
+
+*
+]
+[
+DESIGNATOR
+D3
+FOOTPRINT
+WA-KT0603
+PARTTYPE
+KT-0603R
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D3
+Device
+KT-0603R
+PCB Layer
+Default
+Symbol
+WA-D3
+Unique ID
+wa-D3
+Name
+KT-0603R
+Value
+RED
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+KT-0603R
+Manufacturer
+KENTO
+EMR_CandidateSKU
+C2286
+
+*
+]
+[
+DESIGNATOR
+D4
+FOOTPRINT
+WA-KT0603
+PARTTYPE
+KT-0603YG
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D4
+Device
+KT-0603YG
+PCB Layer
+Default
+Symbol
+WA-D4
+Unique ID
+wa-D4
+Name
+KT-0603YG
+Value
+YELLOW GREEN
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+KT-0603YG
+Manufacturer
+KENTO
+EMR_CandidateSKU
+C2289
+
+*
+]
+[
+DESIGNATOR
+S1
+FOOTPRINT
+WA-XKB1187A
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+S1
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+WA-S1
+Unique ID
+wa-S1
+Name
+TS-1187A-B-A-B
+Value
+SET
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+TS-1187A-B-A-B
+Manufacturer
+XKB
+EMR_CandidateSKU
+C318884
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+WA-CL21
+PARTTYPE
+CL21B225KOFNNNE
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C1
+Device
+CL21B225KOFNNNE
+PCB Layer
+Default
+Symbol
+WA-C1
+Unique ID
+wa-C1
+Name
+CL21B225KOFNNNE
+Value
+2.2uF 16V
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+CL21B225KOFNNNE
+Manufacturer
+Samsung
+EMR_CandidateSKU
+C28234
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+WA-CL21
+PARTTYPE
+CL21B475KAFNNNE
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C2
+Device
+CL21B475KAFNNNE
+PCB Layer
+Default
+Symbol
+WA-C2
+Unique ID
+wa-C2
+Name
+CL21B475KAFNNNE
+Value
+4.7uF 25V
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+CL21B475KAFNNNE
+Manufacturer
+Samsung
+EMR_CandidateSKU
+C98195
+
+*
+]
+[
+DESIGNATOR
+C3
+FOOTPRINT
+WA-CC0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C3
+Device
+CC0603KRX7R9BB104
+PCB Layer
+Default
+Symbol
+WA-C3
+Unique ID
+wa-C3
+Name
+CC0603KRX7R9BB104
+Value
+100nF 50V
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+CC0603KRX7R9BB104
+Manufacturer
+Yageo
+EMR_CandidateSKU
+C14663
+
+*
+]
+[
+DESIGNATOR
+C4
+FOOTPRINT
+WA-CC0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C4
+Device
+CC0603KRX7R9BB104
+PCB Layer
+Default
+Symbol
+WA-C4
+Unique ID
+wa-C4
+Name
+CC0603KRX7R9BB104
+Value
+100nF 50V
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+CC0603KRX7R9BB104
+Manufacturer
+Yageo
+EMR_CandidateSKU
+C14663
+
+*
+]
+[
+DESIGNATOR
+Q1
+FOOTPRINT
+WA-E2C
+PARTTYPE
+TEMT6000X01
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+Q1
+Device
+TEMT6000X01
+PCB Layer
+Default
+Symbol
+WA-Q1
+Unique ID
+wa-Q1
+Name
+TEMT6000X01
+Value
+TEMT6000X01
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+TEMT6000X01
+Manufacturer
+Vishay
+EMR_CandidateSKU
+C94098
+
+*
+]
+[
+DESIGNATOR
+R5
+FOOTPRINT
+WA-RC0603
+PARTTYPE
+RC0603FR-074K7L
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R5
+Device
+RC0603FR-074K7L
+PCB Layer
+Default
+Symbol
+WA-R5
+Unique ID
+wa-R5
+Name
+RC0603FR-074K7L
+Value
+4.7k
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+RC0603FR-074K7L
+Manufacturer
+Yageo
+EMR_CandidateSKU
+C99782
+
+*
+]
+[
+DESIGNATOR
+C5
+FOOTPRINT
+WA-CC0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C5
+Device
+CC0603KRX7R9BB104
+PCB Layer
+Default
+Symbol
+WA-C5
+Unique ID
+wa-C5
+Name
+CC0603KRX7R9BB104
+Value
+100nF 50V
+EMR_Fitted
+yes
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+CC0603KRX7R9BB104
+Manufacturer
+Yageo
+EMR_CandidateSKU
+C14663
+
+*
+]
+[
+DESIGNATOR
+Q2
+FOOTPRINT
+WA-E2C
+PARTTYPE
+TEMT6000X01
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+Q2
+Device
+TEMT6000X01
+PCB Layer
+Default
+Symbol
+WA-Q2
+Unique ID
+wa-Q2
+Name
+TEMT6000X01
+Value
+TEMT6000X01
+EMR_Fitted
+no
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+TEMT6000X01
+Manufacturer
+Vishay
+EMR_CandidateSKU
+C94098
+
+*
+]
+[
+DESIGNATOR
+R8
+FOOTPRINT
+WA-RC0603
+PARTTYPE
+RC0603FR-074K7L
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+R8
+Device
+RC0603FR-074K7L
+PCB Layer
+Default
+Symbol
+WA-R8
+Unique ID
+wa-R8
+Name
+RC0603FR-074K7L
+Value
+4.7k
+EMR_Fitted
+no
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+RC0603FR-074K7L
+Manufacturer
+Yageo
+EMR_CandidateSKU
+C99782
+
+*
+]
+[
+DESIGNATOR
+C7
+FOOTPRINT
+WA-CC0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+C7
+Device
+CC0603KRX7R9BB104
+PCB Layer
+Default
+Symbol
+WA-C7
+Unique ID
+wa-C7
+Name
+CC0603KRX7R9BB104
+Value
+100nF 50V
+EMR_Fitted
+no
+EMR_Revision
+WORKLIGHT-A
+Manufacturer Part
+CC0603KRX7R9BB104
+Manufacturer
+Yageo
+EMR_CandidateSKU
+C14663
+
+*
+]
+(
+V33 
+U1-4 STM32C011F6P6TR-VDD_VDDA Passive 
+J2-1 SWD-Probe5-VTref Passive 
+U2-5 TPS70933DBVR-OUT Output  
+R3-1 RC0603FR-071KL-V33 Passive 
+R4-1 RC0603FR-071KL-V33 Passive 
+C2-1 CL21B475KAFNNNE-COUT Passive 
+C3-1 CC0603KRX7R9BB104-MCU_VDD Passive 
+R5-1 RC0603FR-074K7L-V33 Passive 
+R8-1 RC0603FR-074K7L-V33 Passive 
+)
+(
+GND 
+U1-5 STM32C011F6P6TR-VSS_VSSA Passive 
+J1-A1+B12 TYPE-C-31-M-12-GND Passive 
+J1-B1+A12 TYPE-C-31-M-12-GND Passive 
+J1-SH1 TYPE-C-31-M-12-SHIELD Passive 
+J1-SH2 TYPE-C-31-M-12-SHIELD Passive 
+J1-SH3 TYPE-C-31-M-12-SHIELD Passive 
+J1-SH4 TYPE-C-31-M-12-SHIELD Passive 
+J2-3 SWD-Probe5-GND Passive 
+D1-A SMAJ6.0A-ANODE Passive 
+D2-3 PESD5V0S2BT,215-K Passive 
+U2-2 TPS70933DBVR-GND Passive 
+R1-2 RC0603FR-075K1L-GND Passive 
+R2-2 RC0603FR-075K1L-GND Passive 
+S1-C TS-1187A-B-A-B-NO2 Passive 
+S1-D TS-1187A-B-A-B-NO2 Passive 
+C1-2 CL21B225KOFNNNE-GND Passive 
+C2-2 CL21B475KAFNNNE-GND Passive 
+C3-2 CC0603KRX7R9BB104-GND Passive 
+C4-2 CC0603KRX7R9BB104-GND Passive 
+Q1-E1 TEMT6000X01-EMITTER Passive 
+Q1-E2 TEMT6000X01-EMITTER Passive 
+C5-2 CC0603KRX7R9BB104-GND Passive 
+Q2-E1 TEMT6000X01-EMITTER Passive 
+Q2-E2 TEMT6000X01-EMITTER Passive 
+C7-2 CC0603KRX7R9BB104-GND Passive 
+)
+(
+NRST 
+U1-6 STM32C011F6P6TR-PF2_NRST Passive 
+J2-5 SWD-Probe5-NRST Passive 
+C4-1 CC0603KRX7R9BB104-NRST Passive 
+)
+(
+PRI 
+U1-7 STM32C011F6P6TR-PA0_ADC0 Input   
+Q1-C TEMT6000X01-COLLECTOR Passive 
+R5-2 RC0603FR-074K7L-PRI Passive 
+C5-1 CC0603KRX7R9BB104-PRI Passive 
+)
+(
+AUX 
+U1-8 STM32C011F6P6TR-PA1_ADC1 Input   
+Q2-C TEMT6000X01-COLLECTOR Passive 
+R8-2 RC0603FR-074K7L-AUX Passive 
+C7-1 CC0603KRX7R9BB104-AUX Passive 
+)
+(
+RED_K 
+U1-9 STM32C011F6P6TR-PA2 Output  
+D3-2 KT-0603R-CATHODE Passive 
+)
+(
+GREEN_K 
+U1-10 STM32C011F6P6TR-PA3 Output  
+D4-2 KT-0603YG-CATHODE Passive 
+)
+(
+SWCLK 
+U1-19 STM32C011F6P6TR-PA14_SWCLK_BOOT0 Input   
+J2-4 SWD-Probe5-SWCLK Passive 
+)
+(
+SWDIO 
+U1-18 STM32C011F6P6TR-PA13_SWDIO Passive 
+J2-2 SWD-Probe5-SWDIO Passive 
+)
+(
+KEY_N 
+U1-11 STM32C011F6P6TR-PA4 Input   
+S1-A TS-1187A-B-A-B-NO1 Passive 
+S1-B TS-1187A-B-A-B-NO1 Passive 
+)
+(
+VBUS 
+J1-A4+B9 TYPE-C-31-M-12-VBUS Passive 
+J1-B4+A9 TYPE-C-31-M-12-VBUS Passive 
+F1-1 1812L020PR-INPUT Passive 
+)
+(
+CC1 
+J1-A5 TYPE-C-31-M-12-CC1 Passive 
+D2-1 PESD5V0S2BT,215-K1 Passive 
+R1-1 RC0603FR-075K1L-RD1 Passive 
+)
+(
+CC2 
+J1-B5 TYPE-C-31-M-12-CC2 Passive 
+D2-2 PESD5V0S2BT,215-K2 Passive 
+R2-1 RC0603FR-075K1L-RD2 Passive 
+)
+(
+V5F 
+F1-2 1812L020PR-OUTPUT Passive 
+D1-K SMAJ6.0A-CATHODE Passive 
+U2-1 TPS70933DBVR-IN Passive 
+C1-1 CL21B225KOFNNNE-CIN Passive 
+)
+(
+RED_A 
+R3-2 RC0603FR-071KL-RED_A Passive 
+D3-1 KT-0603R-ANODE Passive 
+)
+(
+GREEN_A 
+R4-2 RC0603FR-071KL-GREEN_A Passive 
+D4-1 KT-0603YG-ANODE Passive 
+)

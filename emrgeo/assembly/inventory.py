@@ -100,8 +100,19 @@ def catalog(board, options):
                 raise ValueError(f"焊盘坐标无效 {uid}")
             for layer in outer:
                 if layer in pad["layers"]:
-                    lands[layer].append(Land(ref, uid, label, pad["net"], state, poly, xy,
-                                             _demand(pad, layer, state, poly)))
+                    process = "manual" if pad.get("process") == "HAND" else state
+                    lands[layer].append(Land(ref, uid, label, pad["net"], process, poly, xy,
+                                             _demand(pad, layer, process, poly)))
+    # Mechanical mask apertures have an owner but no electrical net. They
+    # never create copper, assembly parts or terminals in the metal graph.
+    for hole in board.get("locators", []):
+        uid = hole["uid"]
+        xy = (hole["x"], hole["y"])
+        disk = sh.Point(xy).buffer(hole["drill"]/2, quad_segs=128)
+        mask = disk.buffer(hole["mask_expansion_mm"], quad_segs=128)
+        for layer in outer:
+            lands[layer].append(Land(uid.split(".")[0], uid, uid, "", "locator",
+                                     disk, xy, {"mask": mask}))
     if contacts - states.keys():
         raise ValueError(f"非 BOM 触点位号不存在 {sorted(contacts - states.keys())}")
     return lands, states
@@ -121,7 +132,7 @@ def _contour(shape, expected):
 def _exposed(window, contacts, exposed):
     """Count an overlap even when the printed window belongs to a neighbour."""
     for land in contacts:
-        if land.state not in ("dnp", "non_bom_feature", "unspecified"):
+        if land.state not in ("dnp", "non_bom_feature", "unspecified", "manual", "locator"):
             continue
         piece = land.copper.intersection(window["poly"])
         if positive_area(piece):
@@ -159,6 +170,8 @@ def assign(windows, lands, states):
                              touched_pads=[p.label for p in crosses], contour_checked=False)
                 if pad:
                     entry.update(uid=pad.uid, centroid_delta_mm=center.distance(sh.Point(pad.xy)))
+                    if pad.state == "locator":
+                        entry["locator"] = w["locator"] = pad.uid
                 if not pad or kind not in pad.demand:
                     mismatches.append(dict(window=w["id"], layer=layer, kind=kind,
                                            reason="unexpected" if len(candidates) <= 1 else "ambiguous",
@@ -181,7 +194,7 @@ def assign(windows, lands, states):
 
     dnp = sorted(r for r, s in states.items() if s == "dnp")
     unspecified = sorted(r for r, s in states.items() if s == "unspecified")
-    missing_data = [e["id"] for e in ledger if not e["nets"]]
+    missing_data = [e["id"] for e in ledger if not e["nets"] and "locator" not in e]
     for kind in ("mask", "paste"):
         summary[kind + "_windows"] = sum(e["kind"] == kind for e in ledger)
         summary[kind + "_contours_checked"] = sum(e["kind"] == kind and e["contour_checked"] for e in ledger)
@@ -194,7 +207,7 @@ def assign(windows, lands, states):
                    intent_mismatches=len(mismatches),
                    contour_mismatches=sum(m["reason"] == "contour" for m in mismatches))
     for records, code, label in ((dnp_hits, "DNP_PASTE", "禁印位号"),
-                                 (excluded, "EXCLUDED_PASTE", "触点或装配属性不明的位号")):
+                                 (excluded, "EXCLUDED_PASTE", "手焊盘、触点或装配属性不明的位号")):
         refs = defaultdict(set)
         for r in records:
             refs[r["ref"]].add(r["window"])

@@ -12,6 +12,8 @@ import json
 import math
 import re
 
+from . import lands
+
 
 def _require(ok, where):
     if not ok:
@@ -136,12 +138,20 @@ def _land(pin, part, source, api, sign):
 
 
 def _components(plan, rb, profile, nets):
+    explicit = plan.get("geometry") == "land-v1"
     parts = _index(plan["parts"], "ref", "component")
     poses = _index(rb["after"], "ref", "component readback")
     source = _index(plan["pads"], "id", "absolute pad")
     detail = _index(rb["detail"], lambda p: p["ref"] + "." + p["number"], "pad readback")
     declared = _index([(p, net) for net, row in nets.items() for p in row["pins"]],
                       lambda p: p[0], "terminal")
+    if explicit:
+        for c in parts.values():
+            for pin in c["pins"]:
+                if pin["net"] == "":
+                    key = c["ref"] + "." + pin["id"]
+                    _require(key not in declared, f"{key} isolated pad cannot have a net")
+                    declared[key] = key, ""
     _require(parts and source and parts.keys() == poses.keys()
              and source.keys() == detail.keys() == declared.keys(),
              "component/pad/net inventory")
@@ -154,29 +164,35 @@ def _components(plan, rb, profile, nets):
         x, y, a = c["pose"]
         api = poses[ref]
         side, rx, ry, angle = api["position"]
-        _require(side == 1 and type(a) is int and a in (0, 180) and [_um(rx),_um(ry),angle] == c["pose"]
+        _require(side == 1 and type(a) is int and (explicit or a in (0, 180))
+                 and [_um(rx),_um(ry),angle] == c["pose"]
                  and api["locked"] is c["locked"] and type(c["locked"]) is type(c["fit"]) is bool
                  and api["bom"] is c["fit"] and api["other"]["Footprint"] == c["footprint"]
                  and api.get("mpn", "") == c["mpn"] and api["other"]["Value"] == c["value"]
                  and api["other"]["EMR_Fitted"] == ("yes" if c["fit"] else "no"),
                  f"{ref} component placement, footprint or fit")
         sign = 1 if a == 0 else -1
+        links = _index(api["padNets"], "padNumber", f"{ref} pad link")
         _require(Counter(api["pads"]) == Counter(p["id"] for p in c["pins"])
-                 and Counter((p["padNumber"], p["net"]) for p in api["padNets"]) ==
-                 Counter((p["id"], p["net"]) for p in c["pins"]), f"{ref} pin/net inventory")
+                 == Counter(links.keys()), f"{ref} pin/net inventory")
         pads = []
         for pin in c["pins"]:
             key = ref + "." + pin["id"]
-            _require(key not in seen and declared[key][1] == pin["net"], f"{key} pin/net")
+            _require(key not in seen and declared[key][1] == pin["net"] == links[pin["id"]]["net"],
+                     f"{key} pin/net")
             seen.add(key)
-            pads.append(_land(pin, c, source[key], detail[key], sign))
+            pads.append(lands.land(pin, c, source[key], detail[key], plan["mask"]) if explicit else
+                        _land(pin, c, source[key], detail[key], sign))
         x0,y0,x1,y1 = c["box"]
-        xs, ys = sorted((x+sign*x0,x+sign*x1)), sorted((y+sign*y0,y+sign*y1))
+        corner, opposite = lands.absolute(c, (x0, y0)), lands.absolute(c, (x1, y1))
+        xs, ys = (sorted(pair) for pair in zip(corner, opposite))
         state = "populated" if c["fit"] else ("non_bom_feature" if ref in contacts else "dnp")
         components.append(dict(ref=ref, value=c["value"], package=c["footprint"], part_number=c["mpn"],
                                x=x/1000, y=y/1000, angle=a, side="T", fixed=c["locked"], fit=c["fit"],
                                assembly=state, pads=pads, body_basis=c.get("body_basis", "plan placement box"),
                                body=_rect([xs[0],ys[0],xs[1],ys[1]]), net_tie_pad_groups=[]))
+        if explicit:
+            components[-1].update(template=c["template"], first=c["first"])
     _require(seen == source.keys(), "unbound absolute pads")
     return components
 
@@ -197,7 +213,7 @@ def _routes(plan, rb, order, nets):
         ends = [tuple(map(_um, t[k])) for k in ("start", "end")]
         route[t["net"], t["layer"], _um(t["width"]), *sorted(ends)] -= 1
     _require(not any(route.values()), "track count, net, layer, width or endpoints")
-    if len(order) == 2:
+    if len(order) == 2 and plan.get("geometry") != "land-v1":
         _require(not plan["vias"] and not rb.get("vias") and rb["viaCount"] == 0,
                  "the planar format cannot describe holes")
         return tracks, vias
@@ -271,45 +287,25 @@ def _display_setting(ident, data):
 
 def _pcb_records(payload, rb):
     """Read the active folder-format PCB and its local land library, by UUID."""
+    from layers import read_native
+
+    native = read_native(payload, rb["active"]["uuid"], revision=rb.get("variant", rb.get("revision")))
     pcb, footprints = defaultdict(dict), {}
-    pcb_seen = False
-    seen = set()
-    section = table = None
-    accepted = {"FOOTPRINT": {"CANVAS","LAYER","PAD","META"},
-                "PCB": {"CANVAS","LAYER","LAYER_PHYS","PRIMITIVE","META","NET","COMPONENT",
-                        "ATTR","PAD_NET","POLY","LINE","VIA","FILL","STRING"}}
-    lines = payload.decode("utf-8-sig").splitlines()
-    for i, line in enumerate(lines):
-        key, value = line.split("||", 1)
-        _require(value.endswith("|") or i == len(lines)-1, "truncated PCB record")
-        header = _json(key)
-        tag = header["type"]
-        _require(section is not None or tag == "DOCHEAD", "object before document header")
-        if tag == "DOCHEAD":
-            doc = _json(value.removesuffix("|"))
-            section = doc["docType"]
-            if section == "FOOTPRINT":
-                _require(doc["uuid"] not in footprints, "duplicate footprint UUID")
-                table = footprints[doc["uuid"]] = defaultdict(dict)
-            elif section == "PCB":
-                _require(not pcb_seen and doc["uuid"] == rb["active"]["uuid"], "PCB UUID")
-                pcb_seen, table = True, pcb
-            else:
-                _require(section in ("SYMBOL", "DEVICE"), f"unexpected PCB document {section}")
-                table = None
-        elif table is not None:
-            ident = header["id"]
-            record = (doc["uuid"], tag, ident)
-            _require(tag in accepted[section] and record not in seen,
-                     f"unsupported or duplicate {section} {tag} {ident}")
-            seen.add(record)
-            # A deleted object has an explicit empty payload in the folder format.
-            if value != "|":
-                data = _json(value.removesuffix("|"))
-                if tag == "PRIMITIVE":
-                    _display_setting(ident, data)
-                table[tag][ident] = data
-    _require(pcb_seen and pcb["META"]["META"]["board"] == rb["board"]["uuid"] and
+    for uuid, doc in native.docs.items():
+        if doc.data["docType"] == "FOOTPRINT":
+            table = footprints[uuid] = defaultdict(dict)
+        elif doc.data["docType"] == "PCB":
+            table = pcb
+        else:
+            continue
+        for ident, (header, data) in doc.objects.items():
+            if data is None:
+                continue
+            tag = header["type"]
+            if tag == "PRIMITIVE":
+                _display_setting(ident, data)
+            table[tag][ident] = data
+    _require(pcb["META"]["META"]["board"] == rb["board"]["uuid"] and
              pcb["META"]["META"]["title"] == rb["active"]["name"], "PCB document metadata")
     for table in (pcb, *footprints.values()):
         canvas = table["CANVAS"]["CANVAS"]
@@ -350,6 +346,8 @@ def _native_stack(pcb, rb):
 
 
 def _native_sites(pcb, library, rb, plan):
+    explicit = plan.get("geometry") == "land-v1"
+    locators = []
     parts = _index(plan["parts"], "ref", "designator")
     instances = _index(rb["after"], "id", "component ID")
     symbols = _index(rb["details"], "ref", "symbol")
@@ -370,7 +368,6 @@ def _native_sites(pcb, library, rb, plan):
         ref, fp = api["ref"], api["fp"]
         c, disk = parts[ref], pcb["COMPONENT"][ident]
         x, y, a = c["pose"]
-        sign = 1 if a == 0 else -1
         expected = {"Designator": ref, "Footprint": fp, "Unique ID": symbols[ref]["unique"],
                     "Device": api["device"]["uuid"], "Name": api["name"],
                     "Value": c["value"],
@@ -388,19 +385,28 @@ def _native_sites(pcb, library, rb, plan):
                  and _near(disk["x"], api["position"][1]) and _near(disk["y"], api["position"][2]),
                  f"{ref} native placement")
         pins = _index(c["pins"], "id", f"{ref} local pin")
-        _require(Counter(p["num"] for p in library[fp]["PAD"].values()) == Counter(pins.keys()),
+        locator_ids = {p["id"] for p in c["locators"]} if explicit else set()
+        if explicit:
+            locators.extend(lands.locators(c, api, library[fp]["PAD"], plan["mask"]))
+        _require(Counter(p["num"] for p in library[fp]["PAD"].values()) ==
+                 Counter(pins.keys() | locator_ids),
                  f"{ref} local pad inventory")
         for pid, land in library[fp]["PAD"].items():
             num = land["num"]
+            if num in locator_ids:
+                continue
             pin = pins[num]
             view = detail[ident+pid]
             label = ref + "." + num
-            _require(links.pop((ident,pid)) == (num,pin["net"]) and
+            _require(links.pop((ident,pid), None) == (num,pin["net"]) and
                      (view["ref"],view["number"]) == (ref,num), f"{label} native terminal")
-            _require(land["layerId"] == 1 and land["hole"] is None and not land["specialPad"]
-                     and not land["netName"] and land["padType"] == "NORMAL"
-                     and all(land[k] == 0 for k in ("padAngle","padOffsetX","padOffsetY","relativeAngle")),
-                     f"{label} unsupported pad stack")
+            if explicit:
+                lands.native_pad(pin, land, label)
+            else:
+                _require(land["layerId"] == 1 and land["hole"] is None and not land["specialPad"]
+                         and not land["netName"] and land["padType"] == "NORMAL"
+                         and all(land[k] == 0 for k in ("padAngle","padOffsetX","padOffsetY","relativeAngle")),
+                         f"{label} unsupported pad stack")
             shape = land["defaultPad"]
             _require(shape["padType"] == view["shape"][0] and shape.get("radius",0) == 0,
                      f"{label} native pad shape")
@@ -413,15 +419,19 @@ def _native_sites(pcb, library, rb, plan):
                     field = side + mask
                     _require(land[field+"Expansion"] == view["expansion"][field+"Mask"],
                              f"{label} native {field} expansion")
-            dx,dy = pin["at"]
-            target = [x+sign*dx, y+sign*dy, *pin["size"]]
-            physical = [disk["x"]+sign*actual[0], disk["y"]+sign*actual[1], *actual[2:]]
+            target = [*lands.absolute(c, pin["at"]), *pin["size"]]
+            disk_pose = dict(pose=[disk["x"], disk["y"], a])
+            physical = [*lands.absolute(disk_pose, actual[:2]), *actual[2:]]
             shown = [*view["center"], *view["shape"][1:3]]
             disk_error = max(disk_error, *(abs(m*25.4-t) for m,t in zip(physical,target)))
             display_error = max(display_error, *(abs(m*25.4-t) for m,t in zip(shown,target)))
     _require(not links, "unbound native pad links")
-    return dict(native_pads=len(detail), disk_pad_max_error_mm=round(disk_error/1000,12),
-                api_pad_max_error_mm=round(display_error/1000,12))
+    result = dict(native_pads=len(detail), disk_pad_max_error_mm=round(disk_error/1000,12),
+                  api_pad_max_error_mm=round(display_error/1000,12))
+    if explicit:
+        result.update(geometry="land-v1", locators=locators, native_npth=len(locators),
+                      evidence_scope="Offline pad and hole contract. CLI export compatibility unverified.")
+    return result
 
 
 def _native_marks(pcb, rb):
@@ -580,7 +590,9 @@ def _signals(plan, rb):
 def defaults(plan, readback, non_bom_features=()):
     """Initial manifest fields. Bare contacts must be explicitly distinguished from DNP."""
     profile = dict(assembly=dict(non_bom_features=list(non_bom_features)))
-    if "parts" in plan:
+    if readback.get("variant", readback.get("revision")) in ("WP", "WPT", "WM", "WD", "WU"):
+        profile.update(rules=dict(clearance=.15, edge=.50))
+    elif "parts" in plan and plan.get("geometry") != "land-v1":
         profile["signals"] = _signals(plan, readback)
     spec = dict(schema="inspect-v1", board=readback["boardName"], units="mm", native="native",
                 revision=readback.get("variant", readback["revision"]), profile=profile, options={})
@@ -619,9 +631,23 @@ def _adapt(plan, rb, spec, profile, pcb_bytes):
     _require(spec["board"] == rb["boardName"] and spec["revision"] == rb.get("variant", rb["revision"])
              and spec.get("units", "mm") == "mm" and spec.get("profile", profile) == profile,
              "manifest and readback identity")
+    if spec["revision"] in ("WP", "WPT", "WM", "WD", "WU"):
+        from .wp_geometry import build
+        _require(pcb_bytes is not None, "work-light geometry requires a native PCB")
+        return build(plan, rb, spec, profile, *_pcb_records(pcb_bytes, rb))
     _require(not rb.get("marks"), "unsupported marker primitives")
     pcb, library = _pcb_records(pcb_bytes, rb) if pcb_bytes is not None else (None, None)
-    if "sites" in plan:
+    explicit = "geometry" in plan
+    if explicit:
+        _require(plan["geometry"] == "land-v1" and pcb is not None and plan["id"] == spec["board"],
+                 "unsupported geometry version, missing native board or identity mismatch")
+        lands.validate(plan, rb, profile)
+        order, z, layer_names = [1, 2], None, ["TOP", "BOTTOM"]
+        zones, fills = [], []
+        rules = {k: plan[k]/1000 for k in ("width", "drill", "via", "edge", "annular",
+                                          "hole_gap", "npth_gap")}
+        rules["clearance"] = plan["gap"]/1000
+    elif "sites" in plan:
         plan = _planar(plan, rb, library)
         order, z = [1, 2], None  # No physical thickness evidence in this input format.
         layer_names = ["TOP", "BOTTOM"]
@@ -663,8 +689,14 @@ def _adapt(plan, rb, spec, profile, pcb_bytes):
                  outline=_rect(plan["board"]), cutouts=[], nets=list(nets), rules=rules, keepouts=keepouts,
                  components=components, zones=zones, fills=fills, tracks=tracks, vias=vias, silk=silk,
                  package_features=[], extra_copper=[], geometry_check=check)
+    if explicit:
+        board["nets"].extend(p["net"] for c in components for p in c["pads"]
+                             if not p["electrical_net"])
+        board["locators"] = check["locators"]
+        check.update(lands.nominal(board))
     _intent(plan, board, profile, rb)
-    # All supported pads are surface-mount on the top, and any static planes are internal.
+    # The mixed-assembly input has no plane layers. Static planes in the
+    # legacy multilayer format are internal and the pads are top-only.
     board["planes_report"] = dict(source="pad-layer-intersection", geometry=dict(zones=zones, thermals=[]),
                                   basis="No component pad shares a plane layer.")
     return board

@@ -213,7 +213,7 @@ def _regions(body):
         yield poly
 
 
-def _layer(text, label, layer):
+def _layer(text, label, layer, *, worklight=False):
     # G36/G37 vertices dominate large plane files. Validate each linear
     # operation, then parse its coordinates as a packed array.
     blocks = []
@@ -223,6 +223,7 @@ def _layer(text, label, layer):
     _check(not re.search(r"(?m)^\s*@", text), "bad marker in copper")
     lines = _REGION.sub(save, text).splitlines()
     section = ""
+    section_regions = 0
     pos = tool = None
     macros, tools = {}, {}
     polarity = True
@@ -245,10 +246,14 @@ def _layer(text, label, layer):
             _check(not line.startswith("G04 Layer: "), "layer mismatch " + line)
             if line.endswith(" Start*"):
                 # PolygonModel is a header for self-delimiting G36/G37 regions.
-                # The exporter can omit its End comment immediately before Via.
-                _check(not section or (section == "PolygonModel" and line == "G04 Via Start*"),
+                # A layer can omit the PolygonModel End comment immediately
+                # before Via or before Pad on a through-hole ground plane.
+                _check(not section or (section == "PolygonModel" and
+                       (line == "G04 Via Start*" or worklight and label == "BOTTOM"
+                        and line == "G04 Pad Start*" and section_regions > 0)),
                        "nested Gerber section")
                 section = line[4:-7]
+                section_regions = 0
             elif line.endswith(" End*"):
                 _check(section == line[4:-5], "unbalanced section " + line)
                 section = ""
@@ -279,12 +284,18 @@ def _layer(text, label, layer):
         _check(needed <= headers, "missing or unsupported format/units/header")
         if line.startswith("@"):
             contours = list(_regions(blocks[int(line[1:])]))
+            section_regions += 1
             geom = contours[0]
             for part in contours[1:]:
                 geom = geom.symmetric_difference(part)
             _check(not geom.is_empty and geom.is_valid, "empty/invalid G36 region")
             pos = None
             row = dict(kind="region", geom=geom)
+            if worklight:
+                block = blocks[int(line[1:])]
+                _check(block.count("D02*") == 1, "WP requires one closed contour per static G36")
+                row["vertices"] = [(int(x), int(y)) for x, y in
+                                   re.findall(r"G01X(-?\d+)Y(-?\d+)D0[12]\*", block)]
         else:
             m = _XY.fullmatch(line)
             _check(m, f"L{layer} unsupported copper operation {line[:100]}")
@@ -310,7 +321,22 @@ def _layer(text, label, layer):
         counters[kind] += 1
         yield row
     _check(headers == needed | {"M02*"}, "incomplete copper file")
-    _check(not section, "unclosed Gerber section")
+    _check(not section or label == "OUTLINE" and section == "PolygonModel",
+           "unclosed Gerber section")
+
+
+def _outline(archive, board):
+    """Compare the four real GKO centre lines, preserving multiplicity."""
+    names = [n for n in archive.namelist() if n.upper().endswith(".GKO")]
+    _check(len(names) == 1, "missing or ambiguous .GKO outline")
+    rows = list(_layer(archive.read(names[0]).decode("utf-8-sig"), "OUTLINE", 0))
+    _check(len(rows) == 4 and all(r["dark"] and r["kind"] == "track" for r in rows),
+           "unsupported .GKO contour")
+    def edge(a, b):
+        return tuple(sorted((_tick(a), _tick(b))))
+    frame = board["outline"]
+    _check(Counter(edge(a, b) for a, b in zip(frame, frame[1:]+frame[:1])) ==
+           Counter(edge(r["a"], r["b"]) for r in rows), ".GKO outline differs from native board")
 
 
 def _label_lines(rows, board, issues):
@@ -454,6 +480,40 @@ def _label_flashes(rows, board, pads, issues):
                            layer=layer, model_id=uid))
 
 
+def _worklight_contours(rows, board, issues):
+    """One native static FILL per G36. Verify cyclic vertex order, including multiplicity."""
+    def cycle(points):
+        _check(len(points) >= 4 and points[0] == points[-1], "open WP fill")
+        body = points[:-1]
+        _check(len(set(body)) == len(body), "duplicate WP fill vertex")
+        i = body.index(min(body))
+        seq = body[i:] + body[:i]
+        return tuple(min(seq, seq[:1] + seq[1:][::-1]))
+
+    expected = {}
+    for fill in board["fills"]:
+        _check(fill["net"] == "GND" and fill["layer"] == 2 and not fill["holes"],
+               "unsupported WP ground primitive")
+        ring = [_tick(p) for p in fill["poly"]]
+        key = cycle(ring + ring[:1])
+        _check(key not in expected, "duplicate WP fill contour")
+        expected[key] = fill
+    matches = []
+    for row in rows:
+        key = cycle(row["vertices"])
+        model = expected.pop(key, None) if row["layer"] == 2 and row["dark"] else None
+        if model is None:
+            issues.append(dict(code="WP_FILL_CONTOUR", message="顶点、闭合顺序、层或重数与原生底铜不符",
+                               layer=row["layer"], region=row["raw_index"], vertices=row["vertices"]))
+            continue
+        matches.append(dict(native_id=model["native_id"], layer=2, region=row["raw_index"],
+                            vertices_closed=len(key)+1, plot_xy_ticks=row["vertices"]))
+    if expected or len(matches) != 6:
+        issues.append(dict(code="WP_FILL_INVENTORY", message="六片原生底铜未逐轮廓匹配",
+                           matched=len(matches), missing=[v["native_id"] for v in expected.values()]))
+    return dict(matched=len(matches), tick_mm=1/_GRID, contours=matches)
+
+
 def _label_regions(rows, board, issues):
     """Screen declared positive fill tiles before drilling, not the zone envelope.
 
@@ -507,6 +567,15 @@ def _label_regions(rows, board, issues):
                                    layer=layer, region=row["raw_index"],
                                    bounds_mm=list(actual[i].bounds), area_mm2=actual[i].area))
         for i, js in candidates.items():
+            if len(js) > 1 and board.get("geometry_check", {}).get("worklight"):
+                # Adjacent same-net tiles may overlap. Do not choose an owner
+                # by area alone or by a point in the overlapping strip.
+                exact = [j for j in js if
+                         max(abs(u-v) for u, v in zip(actual[i].bounds, planned[j].bounds)) <= tol
+                         and actual[i].symmetric_difference(planned[j]).area <= tol * planned[j].length
+                         and actual[i].boundary.hausdorff_distance(planned[j].boundary) <= tol]
+                if len(exact) == 1:
+                    js = exact
             if len(js) == 1:
                 j = js[0]
                 group[i]["net"] = entries[j][1]["net"]
@@ -586,6 +655,7 @@ def _items(ops):
         art = r["geom"] if "geom" in r else _shape(r)
         if not art.is_empty and art.area > 0:
             items.append(dict(kind=r["kind"], layer=r["layer"], id=r["uid"], net=r["net"],
+                              shape=r.get("shape"),
                               geom=art, section=r["section"], index=r["raw_index"]))
     return items
 
@@ -613,10 +683,13 @@ def parse(archive, board):
                 _check(ext in layers and ext not in copper, "unrecognized/duplicate copper " + name)
                 copper[ext] = name
         _check(copper.keys() == layers.keys(), "incomplete physical layer set")
-        drills = _drills(z, board, pads)
+        if board.get("geometry_check", {}).get("geometry") == "land-v1":
+            _outline(z, board)
+        drills = _drills(z, board, pads + board.get("locators", []))
         via_table = "Drill_PTH_Through_Via.DRL" in z.namelist()
         for ext, (layer, label) in sorted(layers.items(), key=lambda x: x[1][0]):
-            ops.extend(_layer(z.read(copper[ext]).decode("utf-8-sig"), label, layer))
+            ops.extend(_layer(z.read(copper[ext]).decode("utf-8-sig"), label, layer,
+                              worklight=board.get("geometry_check", {}).get("worklight", False)))
     tracks = [r for r in ops if r["dark"] and r["kind"] == "track"]
     flashes = [r for r in ops if r["dark"] and r["kind"] in ("pad", "via")]
     regions = [r for r in ops if r["dark"] and r["kind"] == "region"]
@@ -624,6 +697,9 @@ def parse(archive, board):
     _label_flashes(flashes, board, pads, issues)
     _clip(ops, issues)
     registration = _label_regions(regions, board, issues)
+    if board.get("geometry_check", {}).get("worklight"):
+        _check(all(r["dark"] for r in ops), "unexpected negative WP copper operation")
+        registration["native_contours"] = _worklight_contours(regions, board, issues)
     items = _items(ops)
     def details(r, keys):
         return dict(layer=r["layer"], id=r["raw_index"], net=r["net"], section=r["section"],

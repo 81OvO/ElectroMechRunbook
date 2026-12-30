@@ -9,6 +9,8 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 
+from layers import LayerError, read_native
+
 
 MIL = 0.0254
 ROLES = ("baseline", "current", "candidate", "rollback")
@@ -58,7 +60,7 @@ def _manifest(path):
     _require(path.stat().st_size <= 1024 * 1024, "清单过大")
     cfg = _load(path.read_text(encoding="utf-8-sig"))
     _fields(cfg, "schema baseline current candidate rollback baseline_files candidate_files request")
-    _require(cfg["schema"] == "guard-v1", "需要 guard-v1 清单")
+    _require(cfg["schema"] in ("guard-v1", "guard-wp-v1"), "需要 guard-v1 或 guard-wp-v1 清单")
     roots = {}
     for role in ROLES:
         value = cfg[role]
@@ -77,6 +79,10 @@ def _manifest(path):
                      for k, v in files.items()), "需登记工程四个文件及各自的 SHA-256")
     _require(cfg["baseline_files"].keys() == cfg["candidate_files"].keys(), "只支持同名文件增量改版")
     r = cfg["request"]
+    if cfg["schema"] == "guard-wp-v1":
+        from wp_guard import validate_request
+        validate_request(r)
+        return cfg, roots
     _fields(r, "ref pin_mark delta_mm edge_mm locked_refs manual_lines manual_text remove add")
     _require(_text(r["ref"]) and _text(r["pin_mark"]) and _numbers(r["delta_mm"], 2)
              and any(r["delta_mm"]) and _numbers([r["edge_mm"]], 1) and r["edge_mm"] >= 0,
@@ -168,7 +174,7 @@ def _documents(raw, target):
             _fields(h, "type ticket id")
             uid = h["id"]
             _require(doc and _text(uid) and uid not in doc.objects, "原生对象标识重复或缺失")
-            _require(d is not None or (kind == "LINE" and doc.data["docType"] == "PCB"), "不支持的删除记录")
+            _require(d is not None, "不支持的删除记录")
             if d and "locked" in d:
                 _require(type(d["locked"]) is bool, "锁定状态无效")
             doc.objects[uid] = (h, d)
@@ -182,7 +188,7 @@ def _one(values, name):
     return values[0]
 
 
-def _native(files):
+def _native(files, *, wp=None):
     """检查索引、三份文档的身份链，保留全部原生对象供差异核对。"""
     index = _load(files["project.eprj3"].decode("utf-8"))
     _require(index["format"] == "folder" and index["pcb_count"] == 1, "仅支持单板文件夹工程")
@@ -199,7 +205,18 @@ def _native(files):
     for key, meta, name in (("PCB", pcb, "pcb/" + pcb["title"] + ".epcb2"),
                             ("SCH", sch, directory + sch["name"] + ".ecfg"),
                             ("SCH_PAGE", page, directory + page["title"] + ".esch2")):
-        doc, docs = _documents(files[name], key)
+        if key == "PCB":
+            native = read_native(files[name], pcb["uuid"], metadata=pcb, revision=wp or ver, name=name)
+            doc, docs = native.pcb, native.docs
+            models["layers"] = native.receipt()
+            _require(all(re.fullmatch("[a-f0-9]{16}", d.data["client"]) for d in docs.values()),
+                     "原生文档客户端无效")
+            if wp is None:
+                _require(all(p["layerId"] == 1 and p["hole"] is None
+                             for d in docs.values() if d.data["docType"] == "FOOTPRINT"
+                             for p in d.of("PAD").values()), "guard 仅支持顶面无孔贴片盘")
+        else:
+            doc, docs = _documents(files[name], key)
         # 同一库记录可以随图、板各嵌入一次。新线不得再占用其中的标识。
         used.update(docs)
         for section in docs.values():
@@ -443,10 +460,30 @@ def run(path: Path) -> dict:
         if not verified[role]:
             fail("ORIGINAL_DRIFT" if role == "current" else role.upper() + "_DRIFT",
                  "整目录与登记摘要不符", role=role, files=_changed(expected, index))
-    if verified["baseline"]:
+    models = {}
+    wp = cfg["schema"] == "guard-wp-v1"
+    for role in ("baseline", "candidate"):
         try:
-            _compare(_native(files["baseline"]), _native(files["candidate"]), files, cfg["request"],
-                     details, summary, fail)
+            case = cfg["request"]["parent" if role == "baseline" else "target"] if wp else None
+            models[role] = _native(files[role], wp=case)
+        except LayerError as exc:
+            exc.locate(role=role)
+            if exc.exit_code == 2:
+                raise
+            findings.append(exc.issue)
+        except (ValueError, KeyError, TypeError, AttributeError, IndexError, ArithmeticError, RecursionError) as exc:
+            fail("NATIVE_SCOPE", "工程内容、身份或授权范围未通过校验", role=role, reason=str(exc))
+    if verified["baseline"] and len(models) == 2:
+        try:
+            if wp:
+                from wp_guard import compare, original_delta
+                if not verified["current"] and files["current"]:
+                    original_delta(models["baseline"], files["current"], cfg["request"]["parent"],
+                                   details, fail)
+                compare(Path(path), models, roots, cfg, actual, details, summary, fail)
+            else:
+                _compare(models["baseline"], models["candidate"], files, cfg["request"],
+                         details, summary, fail)
         except (ValueError, KeyError, TypeError, AttributeError, IndexError, ArithmeticError, RecursionError) as exc:
             fail("NATIVE_SCOPE", "工程内容、身份或授权范围未通过校验", reason=str(exc))
     for role in ROLES:
@@ -454,7 +491,7 @@ def run(path: Path) -> dict:
             verified[role] = False
             fail("CHANGED_DURING_CHECK", "核验期间文件又有变化，请保留各版重新比对", role=role)
 
-    details.update(files=actual, integrity=verified)
+    details.update(files=actual, integrity=verified, layers={k: v["layers"] for k, v in models.items()})
     summary.update(original_matches=verified["current"], rollback_verified=verified["rollback"])
     if not verified["current"]:
         action = "保留最新原件，禁止覆盖。先比对用户修改并重新登记基线。"
@@ -464,6 +501,7 @@ def run(path: Path) -> dict:
         action = "保留原件，候选仅通过本次文件范围核对。"
     action += "回退副本仅供另存复查。" if verified["rollback"] else "回退副本不可靠，停止回退。"
     return dict(status="fail" if findings else "pass", summary=summary, findings=findings, details=details,
+                revision={k: v["version"] for k, v in models.items()}, release=False, issues=findings,
                 rollback=dict(verified=verified["rollback"], wrote_files=False, action=action,
                               baseline_sha256=_digest(cfg["baseline_files"]),
                               snapshot_sha256=_digest(actual["rollback"]) if actual["rollback"] else None))

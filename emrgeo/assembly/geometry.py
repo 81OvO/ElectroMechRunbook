@@ -45,7 +45,7 @@ def _limit(left, right):
 
 def _foreign(copper, layer, windows, near, result):
     """Check every attributable aperture, merging copper pieces per window and net."""
-    known = [w for w in windows if w["nets"]]
+    known = [w for w in windows if w["nets"] or "locator" in w]
     ids = [j for j in copper.layer[layer] if copper.rows[j]["net"]]
     if not known or not ids:
         return
@@ -258,7 +258,8 @@ def _summary(kind, out, near, findings):
         for face, name in (("T", "top"), ("B", "bottom")):
             summary[f"{kind}_{key}_{name}_pairs"] = sum(r["side"] == face for r in overlap)
         if kind == "mask" and key == "component_drill":
-            unintended = [r for r in overlap if r["hole_net"] not in r["nets"]]
+            unintended = [r for r in overlap if r["hole_net"] not in r["nets"]
+                          and not (not r["plated"] and r["pads"] == [r["hole"]])]
             if unintended:
                 findings.append(dict(code="MASK_COMPONENT_NET", pairs=len(unintended),
                                      message=f"{len(unintended)} 对元件孔与异网或归属不明阻焊窗相交，"
@@ -316,7 +317,7 @@ def screen(ctx, windows):
         for layer in (1, board["layers"]):
             group = faces[kind, layer]
             out["windows"] += len(group)
-            out["unassigned"].extend(w["id"] for w in group if not w["nets"])
+            out["unassigned"].extend(w["id"] for w in group if not w["nets"] and "locator" not in w)
             eligible = [h for h in holes if h["meta"]["lo"] <= layer <= h["meta"]["hi"]]
             via = [h for h in eligible if h["outer"] is not None]
             other = [h for h in eligible if h["outer"] is None]

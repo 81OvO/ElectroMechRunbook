@@ -43,7 +43,18 @@ def change_plot(data, case):
     if case == "paste":
         with ZipFile(EXAMPLES / "M/native/gerber.zip") as full:
             name, = [n for n in full.namelist() if n.endswith(".GTP")]
-            return full.read(name)
+            source = full.read(name)
+        # 仅在 B 故障副本追加 M 的 R1/R2 四次闪光。保留 B 的导出头、
+        # D10 至 D12 光圈及原始绘制指令，整层混批另由 CAM_MIX 拒绝。
+        tool = b"R,0.9X0.8*%\n"
+        windows = (b"G01X625000Y750000D03*\nG01X455000Y750000D03*\n"
+                   b"G01X1175000Y750000D03*\nG01X1345000Y750000D03*\n")
+        require(b"%ADD11" + tool in source and source.count(b"G54D11*\n" + windows + b"G54D12*") == 1,
+                "M 的上拉电阻膏窗或光圈已变化")
+        require(b"%ADD13" not in data and all(row not in data for row in windows.splitlines()),
+                "B 的 D13 已占用或原始残膏对照不再成立")
+        data = once(data, b"G75*", b"%ADD13" + tool + b"G75*")
+        return once(data, b"G04 Pad End*", b"G54D13*\n" + windows + b"G04 Pad End*")
     if case == "silk":
         # 在 U1 第 1 脚画一笔 0.14 mm 顶丝印，同时穿过阻焊和膏窗。
         require(b"%ADD10C,0.14*%" in data, "丝印笔宽变化")
