@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "issues": [],
+  "summary": {
+    "changes": {
+      "refs": [],
+      "tracks": [],
+      "other": [
+        "L1",
+        "L4",
+        "maskB",
+        "maskT",
+        "pasteT",
+        "silkT"
+      ]
+    },
+    "contacts": [],
+    "old_fixture_disabled": false
+  },
+  "release": false,
+  "complete": true,
+  "scope": "仅核提供的文件、名义几何或指定改版锁。未核公差、实物、电性能和原生重开。",
+  "命令": "guard",
+  "检查结果": "通过"
+}

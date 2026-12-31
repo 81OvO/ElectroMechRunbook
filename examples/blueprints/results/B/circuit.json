@@ -1,0 +1,20 @@
+{
+  "命令": "circuit",
+  "检查结果": "通过",
+  "status": "pass",
+  "format": "JLCEDA",
+  "sha256": {
+    "netlist": "fe411961741af3a80c75ca07045e6a9da24652e34dc0c758f277e3bd2fb2c1b1",
+    "bom": "1a78a67ee1419fcb4b02f3aeec0abd2f4a9470de824b7efd5116c31a6fe43aa0"
+  },
+  "release": false,
+  "summary": {
+    "components": 6,
+    "nets": 5,
+    "error": 0,
+    "warn": 0
+  },
+  "issues": [],
+  "max_decoupling_mm": 5.0,
+  "范围": "按标注与已识别网络核对。仅有板上毫米坐标时检查中心距，未证保护能力、布局或同版。"
+}

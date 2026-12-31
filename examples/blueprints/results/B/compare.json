@@ -1,0 +1,193 @@
+{
+  "status": "pass",
+  "issues": [],
+  "summary": {
+    "changes": {
+      "refs": [],
+      "tracks": [],
+      "other": [
+        "L1",
+        "L4",
+        "maskB",
+        "maskT",
+        "pasteT",
+        "silkT"
+      ]
+    }
+  },
+  "release": false,
+  "complete": true,
+  "scope": "仅核提供的文件、名义几何或指定改版锁。未核公差、实物、电性能和原生重开。",
+  "parent": {
+    "status": "pass",
+    "issues": [],
+    "summary": {
+      "layers": 4,
+      "native": true,
+      "pads": 12,
+      "holes": 16,
+      "tracks": 68,
+      "fitted": 6,
+      "limits_mm": {
+        "clearance": 0.15,
+        "edge": 0.25,
+        "return_via": 2,
+        "antipad_exclusion": 0.7
+      },
+      "islands": 40,
+      "connected_components": 5,
+      "nets": 5,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        32.0,
+        27.0
+      ],
+      "edge_mm": 0.6999999999999993,
+      "clearance_mm": 0.25644188125472134,
+      "returns": [
+        {
+          "xy": [
+            6.247,
+            8.0
+          ],
+          "net": "SRC1",
+          "mm": 1.4969999999999999
+        },
+        {
+          "xy": [
+            7.753,
+            8.0
+          ],
+          "net": "LP1",
+          "mm": 1.4969999999999999
+        },
+        {
+          "xy": [
+            12.0,
+            6.0
+          ],
+          "net": "LP1",
+          "mm": 1.5
+        },
+        {
+          "xy": [
+            12.0,
+            17.0
+          ],
+          "net": "LP2",
+          "mm": 1.5
+        },
+        {
+          "xy": [
+            18.0,
+            6.0
+          ],
+          "net": "LP1",
+          "mm": 1.5
+        },
+        {
+          "xy": [
+            18.0,
+            17.0
+          ],
+          "net": "LP2",
+          "mm": 1.5
+        }
+      ],
+      "reference_segments": 12,
+      "paste_T": 10,
+      "paste_B": 2
+    },
+    "release": false,
+    "complete": true,
+    "scope": "仅核提供的文件、名义几何或指定改版锁。未核公差、实物、电性能和原生重开。"
+  },
+  "child": {
+    "status": "pass",
+    "issues": [],
+    "summary": {
+      "layers": 4,
+      "native": true,
+      "pads": 12,
+      "holes": 16,
+      "tracks": 68,
+      "fitted": 6,
+      "limits_mm": {
+        "clearance": 0.15,
+        "edge": 0.25,
+        "return_via": 2,
+        "antipad_exclusion": 0.7
+      },
+      "islands": 40,
+      "connected_components": 5,
+      "nets": 5,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        32.0,
+        27.0
+      ],
+      "edge_mm": 0.6999999999999993,
+      "clearance_mm": 0.25644188125472134,
+      "returns": [
+        {
+          "xy": [
+            6.247,
+            8.0
+          ],
+          "net": "SRC1",
+          "mm": 1.4969999999999999
+        },
+        {
+          "xy": [
+            7.753,
+            8.0
+          ],
+          "net": "LP1",
+          "mm": 1.4969999999999999
+        },
+        {
+          "xy": [
+            12.0,
+            6.0
+          ],
+          "net": "LP1",
+          "mm": 1.5
+        },
+        {
+          "xy": [
+            12.0,
+            17.0
+          ],
+          "net": "LP2",
+          "mm": 1.5
+        },
+        {
+          "xy": [
+            18.0,
+            6.0
+          ],
+          "net": "LP1",
+          "mm": 1.5
+        },
+        {
+          "xy": [
+            18.0,
+            17.0
+          ],
+          "net": "LP2",
+          "mm": 1.5
+        }
+      ],
+      "reference_segments": 12,
+      "paste_T": 10,
+      "paste_B": 2
+    },
+    "release": false,
+    "complete": true,
+    "scope": "仅核提供的文件、名义几何或指定改版锁。未核公差、实物、电性能和原生重开。"
+  },
+  "命令": "compare",
+  "检查结果": "通过"
+}

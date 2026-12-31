@@ -1,5 +1,7 @@
 # 按原生工程核实实装与坐标
 
+同时核电路时给 `check PLAN --project PROJECT` 成对传入 `--circuit NET --bom BOM`，见[同版示例与分级规则](circuit.md)。核实网表与 BOM 确实来自该版工程，再分别看原工程对账及 `circuit` 原报。
+
 从仓库根目录运行。下面的 `--project` 流程只用 Python 标准库，离线读取已保存的证据，不启动 EDA，也不改写工程。保留每个案例的整个 `native/` 目录。单独的 `.eprj3` 索引无法完成核对。旧版合成 `.epcb2` 的 `--pcb` 路径另见 [EDA 说明](eda.md)。
 
 ```sh

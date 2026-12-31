@@ -1,8 +1,30 @@
-# 0.5.0 目标、证据与未覆盖项
+# 0.6.0 目标、证据与未覆盖项
+
+## 蓝图、原生工程和制造文件
+
+按[建板说明](build.md)先做离线预审。公开的 A、B、Rev 工程副本已移除默认图框及内嵌图形。保存、重开和图板严检记录来自移除前的原件。公开副本未在专业版重新打开或复做严检。
+
+两块原创板及一次改版的原件在专业版 4.1.128.eafc08c8 保存、重开后的图板严格检查均无报项，飞线为零。改版时先在关闭的工程副本中补写嵌入封装的焊盘参数，再经专业版改实装、移位、重铺、保存、重开和导出。该步骤未直接修改制造文件。R4 上移 1 mm，C1 撤装后顶膏去掉两窗，原始坐标表仍列 C1，派装须按实装 BOM 排除。
+
+**文件格式检查未全过。** 补写前后 PCB 均有 4 个 SCHEMA_REQUIRED 错误，图页有 1 个缺 CANVAS 警告，两者各有 1 个跨文档提示。未核实物功能、工艺合格性或安全使用。成本按合成条件比选，预算余量未知。
+
+## 复核新输入
+
+先查[通用几何与改版](general-geometry.md)和[电路语义](circuit.md)。同一设计要分别保留网表与 BOM、几何层与钻孔、父子版与锁定规范的原报和退出码。未识别层、网络、电源角色或装配信息按缺口记录。下文各代演练的固定样本范围仅适用于对应入口。
+
+在 Python 3.12 和几何依赖齐备的环境运行 `python -B -X utf8 -m unittest discover -s tests -v`。在中文 Windows 下用 `-X utf8=0` 替换 `-X utf8` 并确认系统默认编码确为 CP936。两组各应保留原有 918 测，加上建板与改版 55 测、供货 54 测，预期各 1,027 项。逐项核对标识，不允许失败、错误或跳过。
+
+纯标准库在工具根分三次运行，预期合计 454 项。Revision 的 14 项依赖几何库，仅计入全测。
+
+~~~console
+python -B -S -X utf8 -m unittest discover -s tests -p "test_supply*.py" -v
+python -B -S -X utf8 -m unittest discover -s tests -p "test_circuit.py" -v
+python -B -S -X utf8 -c "import sys,unittest; sys.path.insert(0,'tests'); unittest.main(module=None,argv=['unittest','-v','test_blueprint.Blueprint'])"
+~~~
 
 ## 国内供货离线复验
 
-在工具根运行 `python -B -S -m unittest discover -s tests -p "test_supply*.py"`。合成响应覆盖详情、试算、替代料与快照衔接，详见[供货说明](supply.md)。实际价格、订单受理、交期和到货仍须另核。
+国内双版本适配仅做离线合成验证。既往小批试算导出和替代料查询均在业务调用前停止，未取得真实快照。合成响应覆盖详情、试算、替代料与快照衔接，详见[供货说明](supply.md)。实际价格、订单受理、交期和到货仍须另核。
 
 ## 既有工程证据
 

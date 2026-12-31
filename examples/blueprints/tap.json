@@ -1,0 +1,303 @@
+{
+  "size": [
+    26,
+    20
+  ],
+  "layers": 2,
+  "radius": 0,
+  "holes": [
+    [
+      3,
+      3,
+      2.2
+    ],
+    [
+      23,
+      17,
+      2.2
+    ]
+  ],
+  "parts": [
+    {
+      "ref": "R1",
+      "lcsc": "C25804",
+      "at": [
+        8,
+        6
+      ],
+      "layer": 1,
+      "angle": 0,
+      "nets": {
+        "1": "IN",
+        "2": "SENSE"
+      },
+      "value": "10kΩ",
+      "footprint": "R0603"
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C25804",
+      "at": [
+        17,
+        6
+      ],
+      "layer": 1,
+      "angle": 0,
+      "nets": {
+        "1": "SENSE",
+        "2": "GND"
+      },
+      "value": "10kΩ",
+      "footprint": "R0603"
+    },
+    {
+      "ref": "R2",
+      "lcsc": "C25804",
+      "at": [
+        8,
+        10
+      ],
+      "layer": 2,
+      "angle": 0,
+      "nets": {
+        "1": "IN",
+        "2": "SENSE"
+      },
+      "value": "10kΩ",
+      "footprint": "R0603"
+    },
+    {
+      "ref": "R4",
+      "lcsc": "C25804",
+      "at": [
+        17,
+        10
+      ],
+      "layer": 1,
+      "angle": 0,
+      "nets": {
+        "1": "SENSE",
+        "2": "GND"
+      },
+      "value": "10kΩ",
+      "footprint": "R0603"
+    },
+    {
+      "ref": "C1",
+      "lcsc": "C14663",
+      "at": [
+        17,
+        14
+      ],
+      "layer": 1,
+      "angle": 0,
+      "nets": {
+        "1": "SENSE",
+        "2": "GND"
+      },
+      "value": "100nF",
+      "footprint": "C0603"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "seg1",
+      "start": [
+        7.247,
+        6
+      ],
+      "end": [
+        7.247,
+        8
+      ],
+      "width": 0.3,
+      "net": "IN",
+      "layer": 1
+    },
+    {
+      "id": "seg2",
+      "start": [
+        8.753,
+        6
+      ],
+      "end": [
+        8.753,
+        8
+      ],
+      "width": 0.3,
+      "net": "SENSE",
+      "layer": 1
+    },
+    {
+      "id": "seg3",
+      "start": [
+        8.753,
+        6
+      ],
+      "end": [
+        16.247,
+        6
+      ],
+      "width": 0.3,
+      "net": "SENSE",
+      "layer": 1
+    },
+    {
+      "id": "seg4",
+      "start": [
+        16.247,
+        6
+      ],
+      "end": [
+        16.247,
+        14
+      ],
+      "width": 0.3,
+      "net": "SENSE",
+      "layer": 1
+    },
+    {
+      "id": "seg5",
+      "start": [
+        17.753,
+        6
+      ],
+      "end": [
+        17.753,
+        14
+      ],
+      "width": 0.3,
+      "net": "GND",
+      "layer": 1
+    },
+    {
+      "id": "seg6",
+      "start": [
+        17.753,
+        6
+      ],
+      "end": [
+        20,
+        6
+      ],
+      "width": 0.3,
+      "net": "GND",
+      "layer": 1
+    },
+    {
+      "id": "seg7",
+      "start": [
+        17.7,
+        14
+      ],
+      "end": [
+        20,
+        14
+      ],
+      "width": 0.3,
+      "net": "GND",
+      "layer": 1
+    },
+    {
+      "id": "seg8",
+      "start": [
+        7.247,
+        8
+      ],
+      "end": [
+        7.247,
+        10
+      ],
+      "width": 0.3,
+      "net": "IN",
+      "layer": 2
+    },
+    {
+      "id": "seg9",
+      "start": [
+        8.753,
+        8
+      ],
+      "end": [
+        8.753,
+        10
+      ],
+      "width": 0.3,
+      "net": "SENSE",
+      "layer": 2
+    }
+  ],
+  "vias": [
+    {
+      "net": "GND",
+      "at": [
+        20,
+        6
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "GND",
+      "at": [
+        20,
+        14
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "IN",
+      "at": [
+        7.247,
+        8
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "SENSE",
+      "at": [
+        8.753,
+        8
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "GND",
+      "at": [
+        5.75,
+        8
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "GND",
+      "at": [
+        10.25,
+        8
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    }
+  ],
+  "pours": [
+    {
+      "net": "GND",
+      "layer": 2,
+      "inset": 0.7,
+      "width": 0.254,
+      "name": "Return2"
+    }
+  ],
+  "locks": {
+    "refs": [
+      "R1"
+    ],
+    "tracks": [
+      "seg1"
+    ]
+  }
+}

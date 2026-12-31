@@ -1,0 +1,17 @@
+{
+  "action": "revise",
+  "release": false,
+  "dry_run": false,
+  "strict": {
+    "parent": true,
+    "save": true,
+    "reopen": true
+  },
+  "reviews": {
+    "inspect": "pass",
+    "circuit": "pass",
+    "guard": "pass",
+    "compare": "pass"
+  },
+  "status": "pass"
+}

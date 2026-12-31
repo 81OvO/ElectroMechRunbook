@@ -1,0 +1,37 @@
+{
+  "action": "build",
+  "release": false,
+  "dry_run": false,
+  "circuit": {
+    "命令": "circuit",
+    "检查结果": "通过",
+    "status": "pass",
+    "format": "JLCEDA",
+    "sha256": {
+      "netlist": "f44193f3e4d13bfd6d5305a57c6bf400cd41ac5452874a9f38cba6fb64da87aa",
+      "bom": "f6e654caf6310e2cbcb19d7ae7952f15ef7a07eaf2459ac0ff2c91084eec8f23"
+    },
+    "release": false,
+    "summary": {
+      "components": 6,
+      "nets": 5,
+      "error": 0,
+      "warn": 0
+    },
+    "issues": [],
+    "max_decoupling_mm": 5.0,
+    "范围": "按标注与已识别网络核对。仅有板上毫米坐标时检查中心距，未证保护能力、布局或同版。"
+  },
+  "geometry_only": [],
+  "strict": {
+    "save": true,
+    "reopen": true
+  },
+  "reviews": {
+    "inspect": "pass",
+    "circuit": "pass",
+    "guard": "pass",
+    "compare": "pass"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,165 @@
+{
+  "status": "pass",
+  "issues": [],
+  "summary": {
+    "changes": {
+      "refs": [
+        "C1",
+        "R4"
+      ],
+      "tracks": [
+        "0eccc7abcbe9021d",
+        "3976a8fb5092d272",
+        "6b5ff2c84181b025",
+        "72b1800e015b2bdf",
+        "9622d6c9d2d571d5",
+        "99da2f34511a8b5b",
+        "L1:10",
+        "L1:4",
+        "L1:5",
+        "L1:6",
+        "L1:7",
+        "L1:8",
+        "L1:9",
+        "L2:10",
+        "L2:11",
+        "L2:12",
+        "L2:13",
+        "L2:14",
+        "L2:15",
+        "L2:16",
+        "L2:17",
+        "L2:18",
+        "L2:19",
+        "L2:20",
+        "L2:21",
+        "L2:22",
+        "L2:23",
+        "L2:24",
+        "L2:25",
+        "L2:26",
+        "L2:7",
+        "L2:8",
+        "L2:9",
+        "adc043d0da5e97bb",
+        "b188696792c154b2"
+      ],
+      "other": [
+        "L1",
+        "POURED/[\"POURED\",\"d37e89f417a7ef7a\"]",
+        "maskT",
+        "pasteT",
+        "silkT"
+      ]
+    }
+  },
+  "release": false,
+  "complete": true,
+  "scope": "仅核提供的文件、名义几何或指定改版锁。未核公差、实物、电性能和原生重开。",
+  "parent": {
+    "status": "pass",
+    "issues": [],
+    "summary": {
+      "layers": 2,
+      "native": true,
+      "pads": 10,
+      "holes": 8,
+      "tracks": 52,
+      "fitted": 5,
+      "limits_mm": {
+        "clearance": 0.15,
+        "edge": 0.25,
+        "return_via": 2,
+        "antipad_exclusion": 0.7
+      },
+      "islands": 8,
+      "connected_components": 3,
+      "nets": 3,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        26.0,
+        20.0
+      ],
+      "edge_mm": 0.6999999999999993,
+      "clearance_mm": 0.25643053412041145,
+      "returns": [
+        {
+          "xy": [
+            7.247,
+            8.0
+          ],
+          "net": "IN",
+          "mm": 1.4969999999999999
+        },
+        {
+          "xy": [
+            8.753,
+            8.0
+          ],
+          "net": "SENSE",
+          "mm": 1.4969999999999999
+        }
+      ],
+      "paste_T": 8,
+      "paste_B": 2
+    },
+    "release": false,
+    "complete": true,
+    "scope": "仅核提供的文件、名义几何或指定改版锁。未核公差、实物、电性能和原生重开。"
+  },
+  "child": {
+    "status": "pass",
+    "issues": [],
+    "summary": {
+      "layers": 2,
+      "native": true,
+      "pads": 10,
+      "holes": 8,
+      "tracks": 52,
+      "fitted": 4,
+      "limits_mm": {
+        "clearance": 0.15,
+        "edge": 0.25,
+        "return_via": 2,
+        "antipad_exclusion": 0.7
+      },
+      "islands": 8,
+      "connected_components": 3,
+      "nets": 3,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        26.0,
+        20.0
+      ],
+      "edge_mm": 0.6999999999999993,
+      "clearance_mm": 0.25643053412041145,
+      "returns": [
+        {
+          "xy": [
+            7.247,
+            8.0
+          ],
+          "net": "IN",
+          "mm": 1.4969999999999999
+        },
+        {
+          "xy": [
+            8.753,
+            8.0
+          ],
+          "net": "SENSE",
+          "mm": 1.4969999999999999
+        }
+      ],
+      "paste_T": 6,
+      "paste_B": 2
+    },
+    "release": false,
+    "complete": true,
+    "scope": "仅核提供的文件、名义几何或指定改版锁。未核公差、实物、电性能和原生重开。"
+  },
+  "命令": "compare",
+  "检查结果": "通过"
+}

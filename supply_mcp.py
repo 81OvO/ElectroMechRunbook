@@ -10,7 +10,7 @@ import json
 from pathlib import Path, PureWindowsPath
 import re
 
-from supply_detail import (_MAX, _brand, _check_errors, _identifier, _nonfinite, _numeric,
+from supply_detail import (_MAX, _brand, _check_detail, _check_errors, _has_business, _identifier, _nonfinite, _numeric,
                            _quantity, _unique, _url, project)
 
 
@@ -43,20 +43,49 @@ _ARGS = {DETAIL: "product_code", BATCH: "product_codes", MATCH: "querys",
          ALTS: "product_code", QUOTE: "spotData"}
 
 
+def validate_models(models):
+    if (not isinstance(models, list) or not 1 <= len(models) <= 10
+            or not all(_identifier(model) for model in models)
+            or len({m.casefold() for m in models}) != len(models)):
+        raise ValueError("--model 须为 1 至 10 个不重复的精确原厂型号")
+
+
 def check_tool(spec, limit):
+    # Titles, descriptions and optional properties grant no permissions.
+    # Only local constants can enter diagnostics, even for malformed schemas.
+    check(isinstance(spec, dict) and isinstance(spec.get("name"), str)
+          and spec["name"] in _ARGS, "permission_mismatch")
     name = spec["name"]
-    hints = spec["annotations"]
-    check(hints.get("readOnlyHint") is (name != QUOTE))
-    check(hints.get("destructiveHint", None if name == QUOTE else False) is False)
-    schema = spec["inputSchema"]
+    hints = spec.get("annotations")
+    check(isinstance(hints, dict) and hints.get("readOnlyHint") is (name != QUOTE)
+          and hints.get("destructiveHint", None if name == QUOTE else False) is False,
+          "permission_mismatch")
+    schema = spec.get("inputSchema")
+    check(isinstance(schema, dict) and schema.get("type") == "object", "schema_type_mismatch")
     arg = _ARGS[name]
-    check(schema.get("type") == "object" and schema.get("required") == [arg])
-    field = schema["properties"][arg]
-    check(field.get("type") == ("string" if arg == "product_code" else "array"))
-    if "items" in field:
-        check(field["items"].get("type") == ("object" if name == QUOTE else "string"))
+    required = schema.get("required")
+    dual = "required" not in schema and name in (DETAIL, BATCH, ALTS)
+    if not dual:
+        check(isinstance(required, list) and arg in required, "required_missing_target")
+        check(required == [arg], "required_extra_fields")
+    props = schema.get("properties")
+    check(isinstance(props, dict), "arg_type_mismatch")
+    fields = [arg]
+    if dual:
+        fields.append("models" if name == BATCH else "model")
+        check(all(key in props for key in fields), "required_missing_target")
+    for key in fields:
+        field = props.get(key)
+        expected = "string" if name in (DETAIL, ALTS) else "array"
+        check(isinstance(field, dict) and field.get("type") == expected, "arg_type_mismatch")
+        if "items" in field:
+            items = field["items"]
+            check(expected == "array" and isinstance(items, dict)
+                  and items.get("type") == ("object" if name == QUOTE else "string"),
+                  "arg_type_mismatch")
     if name == ALTS and limit is not None:
-        check(schema["properties"]["limit"].get("type") in ("integer", "number"))
+        check(isinstance(props.get("limit"), dict) and props["limit"].get("type") in ("integer", "number"),
+              "arg_type_mismatch")
 
 
 def _business(payload, *, quote=False):
@@ -71,6 +100,7 @@ def _business(payload, *, quote=False):
 def _project_business(payload, quote):
     # 新工具只接受首块业务和可选的版本块。绝不复制服务端提示。
     check(isinstance(payload, dict) and not payload.keys() & {"structuredContent", "result", "error", "jsonrpc"})
+    check(not _has_business(payload), "国内工具返回冲突商品主体")
     if quote and payload.get("code") in (402, "402") and not payload.get("content"):
         raise Rejected("试算被拒（402），请核对购买倍数和起购量")
     blocks = payload["content"]
@@ -101,6 +131,8 @@ def _project_business(payload, quote):
         check(extra.get("type", "text") == "text")
         version = json.loads(extra["text"], object_pairs_hook=_unique, parse_constant=_nonfinite)
         check(isinstance(version, dict) and version.keys() <= {"latestSkillVersion", "skillPackageUrl"})
+    check("result" in obj, "国内工具缺少 result")
+    check(not _has_business({k: v for k, v in obj.items() if k != "result"}), "国内工具返回冲突商品主体")
     result = obj["result"]
     if isinstance(result, dict):
         _check_errors(result)
@@ -138,8 +170,8 @@ def safe_projection(output, payload):
         obj = stack.pop()
         if isinstance(obj, dict):
             for key, value in obj.items():
-                if _SENSITIVE.fullmatch(key) and isinstance(value, str) and value:
-                    check(value not in rendered)
+                if _SENSITIVE.fullmatch(key) and value is not None:
+                    check(isinstance(value, str) and (not value or value not in rendered))
                 if key == "text" and isinstance(value, str) and value.lstrip().startswith(("{", "[")):
                     try:
                         stack.append(json.loads(value, object_pairs_hook=_unique, parse_float=Decimal))
@@ -151,17 +183,25 @@ def safe_projection(output, payload):
             stack.extend(obj)
 
 
-def batch(payload, codes, qty, at):
+def batch(payload, codes, qty, at, *, by_model=False):
     result = _business(payload)
-    check(not result.get("missingProductCodes") and not result.get("failedProductCodes"),
+    check(isinstance(result, dict) and not _has_business({k: v for k, v in result.items() if k != "items"}),
+          "国内批量详情结构异常或存在冲突商品主体")
+    check(not result.get("missingProductCodes") and not result.get("failedProductCodes")
+          and not result.get("missingModels") and not result.get("failedModels"),
           "国内批量详情有缺失或失败，拒绝整批试算")
     items = result["items"]
     check(isinstance(items, list) and len(items) == len(codes), _MISMATCH)
     rows = {}
     for item in items:
-        code = item["productRecord"]["productCode"]
-        check(code in codes and code not in rows and item.get("productCode", code) == code, _MISMATCH)
-        rows[code] = project(item, code, qty, at, at[:10])
+        _check_detail(item, batch=True)
+        record = item.get("productVO", item.get("productRecord"))
+        code = record["productCode"]
+        key = record.get("productModel") if by_model else code
+        check(_code(code) and key in codes and key not in rows and item.get("productCode", code) == code,
+              _MISMATCH)
+        rows[key] = project(item, code, qty, at, at[:10])
+    validate_codes([row["lcsc"] for row in rows.values()])
     return [rows[c] for c in codes]
 
 
@@ -262,31 +302,50 @@ def apply_quote(quotes, rows):
 
 def alternatives(payload, code, at):
     result = _business(payload)
+    groups = ("domestic", "internation", "sameBrand")
+    check(isinstance(result, dict), "替代料 result 应为分组对象")
+    check(result, "替代料 result 缺少分组")
+    check(all(key in groups for key in result), "替代料 result 含未知分组")
     report = dict(market="domestic", source_status="live", lcsc=code, queried_at=at,
                   warnings=["替代结论仅供工程验证，须逐项核引脚/额定值/保护。封装相同也不能直接替换。"])
-    for key in ("domestic", "internation", "sameBrand"):
-        group = result[key]
-        check(isinstance(group, list))
-        report[key] = []
-        for candidate in group:
-            _check_errors(candidate)
-            item = candidate["productVO"]
-            _check_errors(item)
-            number = item["productCode"]
-            check(candidate.get("mainProductCode") == code and _code(number) and number != code, _MISMATCH)
-            score = _numeric(candidate["simScore"])
-            check(0 <= score <= 100)
-            stock = item.get("stockStatus")
-            labels = candidate.get("subLabel") or []
-            check(isinstance(labels, list))
-            report[key].append(dict(
-                lcsc=number, mpn=_identifier(item.get("productModel")),
-                brand=_brand(item.get("productGradePlateName")), package=_identifier(item.get("encapsulationModel")),
-                stock_status=stock if stock in ("充足", "有货", "无货") else None,
-                moq=_quantity(item.get("minOrderQuantity")), pack=_quantity(item.get("theRatio")),
-                subLabel=["封装相同"] if "封装相同" in labels else [], simScore=format(score, "f"),
-                productUrl=_url(candidate.get("productUrl"))))
+    for key in groups:
+        group = result.get(key)
+        if group is None:
+            group = []
+        check(isinstance(group, list), f"替代料 {key} 分组应为列表或空值")
+        try:
+            report[key] = [_alternative(candidate, code) for candidate in group]
+        except (ValueError, ArithmeticError):
+            pass
+        else:
+            continue
+        raise Rejected(f"替代料 {key} 候选状态、数量或数值异常")
     return report
+
+
+def _alternative(candidate, code):
+    check(isinstance(candidate, dict), "替代料候选应为对象")
+    _check_errors(candidate)
+    item = candidate.get("productVO")
+    check(isinstance(item, dict), "替代料候选缺少 productVO 或类型异常")
+    _check_errors(item)
+    number = item.get("productCode")
+    check(candidate.get("mainProductCode") == code and _code(number) and number != code, _MISMATCH)
+    check(candidate.get("simScore") is not None, "替代料候选缺少相似度")
+    score = _numeric(candidate["simScore"])
+    check(0 <= score <= 100, "替代料相似度超出范围")
+    stock = item.get("stockStatus")
+    labels = candidate.get("subLabel")
+    if labels is None:
+        labels = []
+    check(isinstance(labels, list), "替代料标签应为列表或空值")
+    return dict(
+        lcsc=number, mpn=_identifier(item.get("productModel")),
+        brand=_brand(item.get("productGradePlateName")), package=_identifier(item.get("encapsulationModel")),
+        stock_status=stock if stock in ("充足", "有货", "无货") else None,
+        moq=_quantity(item.get("minOrderQuantity")), pack=_quantity(item.get("theRatio")),
+        subLabel=["封装相同"] if "封装相同" in labels else [], simScore=format(score, "f"),
+        productUrl=_url(candidate.get("productUrl")))
 
 
 def export_target(name):
@@ -308,11 +367,19 @@ def export_rows(path, report):
         qty = item["buy_qty"]
         if not item["mpn"]:
             raise ValueError("请先核对完整型号，未导出")
-        tiers = [[qty, item["productConsultPrice"]], [qty + 1, None]]
+        if item.get("quote_source") == "readonly_tiers":
+            tiers = [[t["startPurchasedNumber"], t["productPrice"]] for t in item["tiers"]]
+            end = item["tiers"][-1]["endPurchasedNumber"]
+            if end != -1:
+                tiers.append([end + 1, None])
+            note = "readonly_tiers 只读阶梯参考，未受理"
+        else:
+            tiers = [[qty, item["productConsultPrice"]], [qty + 1, None]]
+            note = f"仅 {qty} 件原咨询价，折扣单价 {item['productDiscountPrice'] or '待核'}，到期字段 {item['expireTime']}"
         rows.append(dict(lcsc=item["lcsc"], mpn=item["mpn"], market="domestic", store="立创商城",
                          source_status="live", currency="CNY", state="quote", quoted_on=item["quoted_on"],
                          moq=item["moq"], pack=item["pack"], tiers_yuan=tiers,
-                         备注=f"仅 {qty} 件原咨询价，折扣单价 {item['productDiscountPrice'] or '待核'}，到期字段 {item['expireTime']}"))
+                         available=item.get("available"), 备注=note))
     # 导出前走一遍既有比较草案校验。同店同型号多货号等冲突应分开处理。
     try:
         quotes = [importer._quote(row, None, None) for row in rows]

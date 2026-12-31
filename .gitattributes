@@ -15,3 +15,7 @@ examples/** -text !eol
 /tests/test_supply_mcp.py -text !eol
 /tests/test_trigger.py -text !eol
 /tests/test_trigger_cam.py -text !eol
+/docs/build.md -text !eol
+/emrgeo/general.py -text !eol
+/emrgeo/plots.py -text !eol
+/tests/test_general_geometry.py -text !eol

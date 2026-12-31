@@ -1,16 +1,16 @@
 # ElectroMechRunbook · PCB 选料、改版与制造复核
 
-#嘉立创EDA AI生态热身赛 · AI Agent 赛道 · v0.5.0 预发行版
+#嘉立创EDA AI生态热身赛 · AI Agent 赛道 · v0.6.0 预发行版
+
+**从蓝图到改版**　按[建板与改版指南](docs/build.md)先离线检查双层分压板和四层滤波板，再对照双层板改版。C1 撤装后顶膏减少两窗，原始坐标表仍有 C1，派装须按实装 BOM 排除。图板严检、文件格式诊断和实物验证分别见[验收边界](docs/ACCEPTANCE.md)。
 
 第一次使用可先跑[中文离线演练](docs/QUICKSTART.md)，从选料和整包费用到改版、禁印和 HTML 报告。
 
 **四层板撤了两件，为什么还要拒收？** [双机位触发转换板](docs/TRIGGER.md)保留了两份实装清单相同、顶膏相差四窗的样本。先看[三态同尺度图](docs/trigger-a.svg)，再按[演示](docs/DEMO.md)核 J4 移位、两路交叉的参考地和暗室禁印。旧治具停用，原始贴装坐标含裸触点，不能直接送机。
 
-公开可运行基线为 v0.5.0。本版提供国内立创官方 MCP 只读查询、替代料检索和小批价试算的离线适配，保留早期样例和命令入口。
+**样例范围**　公开的 A、B、Rev 工程副本已移除默认图框及内嵌图形。保存、重开和图板严检记录来自移除前的原件。公开副本未在专业版重新打开或复做严检。详见[原件与公开副本的区别](docs/build.md#复核附带成果)。
 
-**验证范围**　v0.5.0 仅通过离线合成验证。国内立创官方 MCP 的小批价试算导出和替代料查询两项实连均退出 2，均未通过。在线核价、实际库存和交期仍未核实，制造和首件均未放行。
-
-以下各案例独立使用各自的计划、回执和原件。
+公开可运行基线为 v0.6.0，保留早期样例和命令入口。以下各案例独立使用各自的计划、回执和原件。
 
 **给工作台做一块记住光线的小板。要是第二路先不贴，哪些盘还要留铜，哪些窗必须从钢网上撤掉？**
 
@@ -22,7 +22,7 @@
 |---|---|
 | [自然语言入口](skills/electromech-runbook/SKILL.md) · [补光灯工作单](docs/WORKLIGHT.md) | 先分清已知条件、会改变选择的缺口、只允许验证的内容和改动范围。按同一次保存及重开记录核对 |
 | [三版同尺度图](examples/worklight/cam/worklight.svg) · [制造复算](examples/worklight/cam/README.md) · [费用与治具](examples/worklight/costfit/README.md) | 核对触点位移、两类错窗和实导阻焊偏差。按撤装前后的实装位号核算，区分原型情景与真实核价 |
-| [国内立创商城 · 从选料到小批核价](docs/supply.md) | 默认离线。先用 `supply suggest` 筛候选，再用 `supply import` 和 `plan` 复算国内快照。本人授权后，`supply live` 一次可查 1 至 10 个指定 C 编号的详情，可选发货时效。`supply alternatives` 只提供替代线索。仅国内 `--authorize --quote` 同时启用才按购买倍数试算原价和折扣价，可用 `--export` 写新 JSON 或 CSV。库存状态不等于件数，试算不证明可订或受理。国际站须另选 `--market international`，不自动切换 |
+| [国内立创商城 · 从选料到小批核价](docs/supply.md) | 默认离线。先用 `supply suggest` 筛候选，用 `supply import` 导入国内快照。选料比价用 `plan <计划文件> --estimate` 查看单套净用与首批货款，默认 `plan` 仍阻塞未受理报价。本人明确授权后，国内新版可按编号或用 `--model` 按型号查详情和替代线索。件数、购买规则和有效阶梯齐备时，`--authorize --quote` 按取整量只读试算，标明 `readonly_tiers`，可加 `--export` 导出。旧版指定量试算须另获授权。适配仅经离线合成验证，两项在线业务未通过。库存状态不代表件数，试算不能证明可订。国际站另选，不自动切换 |
 | [小批备料](docs/plan.md) · [良率与返工](docs/delivery.md) | 区分单套净用、首次整批支出、合格件期望和交足概率。实收另看逐件证据 |
 | [原生层号](docs/layers.md) · [混合装配缩样](docs/geometry-extension.md) | 定位记录头与正文冲突，分清镀槽、定位孔、裸测盘、补焊和禁印实例 |
 | [四层例](docs/native.md) · [单孔分流](docs/current.md) | 先查逐层实铜和供回，再按给定工况看删去一个孔后哪一支超限 |
@@ -34,7 +34,23 @@
 
 1. Windows 上先在 PowerShell 运行 `Get-Command python -All | Select-Object CommandType,Source,Definition`，只查路径。若首项是 WindowsApps 商店占位程序或查不到命令，不要直接调用 python。找到已装解释器，用 `&` 后接加引号的完整路径替换命令开头的 `python` 或 `& python`。找不到可用解释器就暂停运行。
 2. 确认路径后运行 `python --version`，建议 Python 3.12。全程用同一解释器，先运行标准库自检 `python -B -X utf8 emr.py doctor --no-eda`。先查核心，再看可选依赖。默认自检会尝试启动本机专业版 CLI，未经授权只用 `--no-eda`。退出 1 先查失败项，2 查参数。退出 0 仍要看几何依赖是否齐备。
-3. 缺 NumPy 或 Shapely 时，暂停 `inspect`、`compare` 与整套演示。仍可做计划、改版保护、窗口检查和已有原报汇总。按[离线报告教程](docs/report.md)先生成一份费用报告，再看撤装后七处残膏为何阻塞。输入须是检查命令的输出 JSON。
+3. 缺 NumPy 或 Shapely 时，暂停 `inspect`、`compare`、通用双输入 `guard` 与整套演示。仍可做计划、原有单清单改版保护、窗口检查和已有原报汇总。按[离线报告教程](docs/report.md)先生成一份费用报告，再看撤装后七处残膏为何阻塞。输入须是检查命令的输出 JSON。
+
+## 用自己的板做离线复核
+
+**先看电路。** 在包根用标准库跑这份[合成网表](examples/circuit/JLCEDA.net)和[逐位 BOM](examples/circuit/bom.csv)。查看 `status` 和 `issues`。把 BOM 副本中 C17 的耐压改成 2.5V，再核对 +5V 网络上的告警等级。详见[三种输入、分级、check 与 report](docs/circuit.md)。
+
+```console
+python -B -X utf8 emr.py circuit examples/circuit/JLCEDA.net --bom examples/circuit/bom.csv
+```
+
+**再看制造与改版。** [任意板通用复验](docs/general-geometry.md)可直接读工程目录、同版制造资料目录或制造 ZIP，无须登记板名或摘要。把下列路径替换为自己的材料。先核自动识别的层、单位和版次，再按锁定规范查越权变化，最后比较两版。关键证据缺失时保留未证项，不能把解析成功当成可生产结论。
+
+```console
+python -B -X utf8 emr.py inspect before.zip --full
+python -B -X utf8 emr.py guard before.zip after.zip --locks locks.json
+python -B -X utf8 emr.py compare before.zip after.zip --full
+```
 
 ## 从方案 A 开始
 

@@ -1,0 +1,177 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "channel-U7": {
+      "props": {
+        "Designator": "U7",
+        "FootprintName": "SOT23-6",
+        "Name": "MCU",
+        "Value": "MCU",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VDD",
+          "number": "1",
+          "net": "+5V"
+        },
+        "2": {
+          "name": "GND",
+          "number": "2",
+          "net": "GND"
+        },
+        "3": {
+          "name": "SDA",
+          "number": "3",
+          "net": "SDA"
+        },
+        "4": {
+          "name": "INT",
+          "number": "4",
+          "net": "WAKE"
+        },
+        "5": {
+          "name": "NC",
+          "number": "5",
+          "net": "NC"
+        },
+        "6": {
+          "number": "6",
+          "name": "SCL",
+          "net": "SCL"
+        }
+      }
+    },
+    "channel-U8": {
+      "props": {
+        "Designator": "U8",
+        "FootprintName": "SOT23-6",
+        "Name": "sensor",
+        "Value": "sensor",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VDD",
+          "number": "1",
+          "net": "+5V"
+        },
+        "2": {
+          "name": "GND",
+          "number": "2",
+          "net": "GND"
+        },
+        "3": {
+          "name": "SDA",
+          "number": "3",
+          "net": "SDA"
+        },
+        "4": {
+          "name": "INT",
+          "number": "4",
+          "net": "WAKE"
+        },
+        "5": {
+          "name": "NC",
+          "number": "5",
+          "net": "NC"
+        },
+        "6": {
+          "number": "6",
+          "name": "SCL",
+          "net": "SCL"
+        }
+      }
+    },
+    "channel-C17": {
+      "props": {
+        "Designator": "C17",
+        "FootprintName": "C0603",
+        "Name": "Bypass",
+        "Value": "100nF",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "+5V"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "channel-C18": {
+      "props": {
+        "Designator": "C18",
+        "FootprintName": "C0603",
+        "Name": "Bypass",
+        "Value": "100nF",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "+5V"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "channel-R13": {
+      "props": {
+        "Designator": "R13",
+        "FootprintName": "R0603",
+        "Name": "Pull-up",
+        "Value": "4.7k",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "+5V"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "SDA"
+        }
+      }
+    },
+    "channel-R14": {
+      "props": {
+        "Designator": "R14",
+        "FootprintName": "R0603",
+        "Name": "Pull-up",
+        "Value": "4.7k",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "+5V"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "SCL"
+        }
+      }
+    }
+  }
+}

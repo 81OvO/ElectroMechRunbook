@@ -30,8 +30,17 @@ def _supply_parser(parser):
 
 def _args(argv):
     parser = _Parser(description="先用 doctor --no-eda 自检，再分项检查。report 汇总已保存的 JSON。", allow_abbrev=False)
-    parser.add_argument("--version", action="version", version="%(prog)s 0.5.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.6.0")
     commands = parser.add_subparsers(dest="action", required=True)
+    for name in ("build", "revise"):
+        build = commands.add_parser(name, allow_abbrev=False, help="编译蓝图或保护性改版，默认离线")
+        build.add_argument("input", type=Path)
+        if name == "revise":
+            build.add_argument("--spec", type=Path, required=True)
+        build.add_argument("--out", type=Path, required=True)
+        mode = build.add_mutually_exclusive_group()
+        mode.add_argument("--dry-run", action="store_true")
+        mode.add_argument("--run-eda", action="store_true")
     supply = commands.add_parser("supply", help="导入国内核价、筛选常用料或查询供货", allow_abbrev=False,
                                   description="默认国内，国际查询须显式选择。导入仅接收国内人民币核价。")
     if argv is None:
@@ -43,17 +52,25 @@ def _args(argv):
     mode.add_argument("--no-eda", action="store_true", help="跳过专业版 CLI 探测")
     mode.add_argument("--cli", help="指定可信的专业版 CLI 可执行文件，仅运行 --help")
     report = commands.add_parser("report", help="汇总已保存的命令输出为离线 HTML", allow_abbrev=False)
-    for name in ("plan", "guard", "inspect", "compare", "fit"):
+    for name in ("plan", "guard", "inspect", "compare", "fit", "circuit"):
         report.add_argument("--" + name, metavar="JSON", type=Path, action="append",
-                            help=f"{name} 的标准输出，非输入清单。五类至少选一类")
+                            help=f"{name} 的标准输出，非输入清单。六类至少选一类")
     report.add_argument("--svg", type=Path, action="append", help="静态同尺度图，可重复")
     report.add_argument("--output", required=True, type=Path, action="append", metavar="HTML",
                         help="新建 .html 文件，已有文件不覆盖")
     plan = commands.add_parser("plan", help="用候选清单估算费用，含板预算须另核", allow_abbrev=False,
                                description="内建限额只核单套净用、本批首次支出。含板合计及外部约束须另核。")
+    plan.add_argument("--estimate", action="store_true", help="按导入的国内报价估算材料费，不放行采购或打样")
+    plan.add_argument("--sets", type=int, action="append", metavar="N", help="仅配合 --estimate 试算比较草案的套数")
     check = commands.add_parser("check", help="核价并核对同版原生板图", allow_abbrev=False)
     for sub in (plan, check):
         sub.add_argument("input", type=Path, help="费用计划 JSON，plan-v2 可附 delivery-v1")
+    circuit = commands.add_parser("circuit", help="核对原理图网表与实装 BOM", allow_abbrev=False)
+    circuit.add_argument("input", type=Path, help="JLCEDA.net、Protel2.net 或 .eprj3 单页原理图工程")
+    circuit.add_argument("--max-decoupling-mm", type=float, default=5.0, help="去耦中心距离参考值，默认 5 mm")
+    circuit.add_argument("--bom", required=True, type=Path, help="实装 BOM CSV 或 TSV")
+    check.add_argument("--circuit", type=Path, help="附加电路检查，配合 --bom 使用")
+    check.add_argument("--bom", type=Path, help="电路检查所用 BOM")
     source = check.add_mutually_exclusive_group(required=True)
     source.add_argument("--pcb", type=Path, help="用专业版 CLI 校验 .epcb2 文件")
     source.add_argument("--project", type=Path, help="离线核对 .eprj3 工程及同版导出")
@@ -63,7 +80,10 @@ def _args(argv):
                        ("inspect", "复核同版工程与制造文件"),
                        ("compare", "按相同口径检查并比较两个版本")):
         sub = commands.add_parser(name, help=desc, allow_abbrev=False)
-        sub.add_argument("input", type=Path, help="输入清单 JSON")
+        sub.add_argument("input", type=Path, help="输入清单 JSON 或通用工程/制造包")
+        if name == "guard":
+            sub.add_argument("other", type=Path, nargs="?", help="子工程或制造包")
+            sub.add_argument("--locks", type=Path, action="append", help="通用锁定规范 JSON")
         if name == "compare":
             sub.add_argument("other", type=Path, help="改版后的输入清单 JSON")
         if name in ("inspect", "compare"):
@@ -78,8 +98,14 @@ def _args(argv):
         if argv and argv[0] == "supply":
             raise ValueError("supply 参数错误，请查 supply --help 及相应子命令帮助") from None
         raise
+    if args.action == "plan" and args.sets is not None:
+        if not args.estimate or len(args.sets) != 1 or not 0 < args.sets[0] < 10**18:
+            parser.error("--sets 须配合 --estimate，且仅填一次正整数套数（最多 18 位）")
+        args.sets = args.sets[0]
     if args.action == "doctor" and args.cli is not None and not args.cli.strip():
         parser.error("--cli 不能为空")
+    if args.action == "check" and (args.circuit is None) != (args.bom is None):
+        parser.error("--circuit 和 --bom 须成对提供")
     if args.action == "check" and args.project is not None and args.cli is not None:
         parser.error("--project 离线核对，不使用 --cli")
     if args.action == "inspect" and args.current is not None:
@@ -143,6 +169,9 @@ def _cost(args):
 
     data = json.loads(args.input.read_text(encoding="utf-8-sig"), object_pairs_hook=_object,
                       parse_float=_invalid_number, parse_constant=_invalid_number)
+    if args.action == "plan" and args.estimate:
+        from supply_estimate import summarize
+        return summarize(data, args.sets)
     if isinstance(data, dict) and data.get("schema") == "plan-v2":
         from planner import evaluate
         try:
@@ -164,7 +193,12 @@ def _cost(args):
         report = estimate(data)
     ok = report["费用状态"] == "通过"
     board = None
+    extra = {}
     if args.action == "check":
+        if args.circuit:
+            from circuit import run
+            extra["circuit"] = run(args.circuit, args.bom)
+            ok = ok and extra["circuit"]["status"] != "error"
         if args.project is not None:
             from exports import reconcile
             board = reconcile(data["bom"], args.project)
@@ -178,8 +212,9 @@ def _cost(args):
         else:
             board = _reconcile(data["bom"], args.pcb, args.cli)
         ok = ok and board["判定"] == "通过"
+    label = "警告" if extra and extra["circuit"]["status"] == "warn" else "通过"
     return {
-        "命令": args.action, "检查结果": "通过" if ok else "未通过",
+        "命令": args.action, "检查结果": label if ok else "未通过", **extra,
         "范围": "仅核输入费用与所选对账项，不构成打样或制造放行建议。",
         "板图对账": board, **report,
     }, 0 if ok else 1
@@ -235,6 +270,19 @@ def _with_current(args):
 
 
 def _review(args):
+    if args.action in ("inspect", "compare", "guard"):
+        if args.action == "guard" and (args.other or args.locks):
+            if not args.other or len(args.locks or ()) != 1:
+                raise ValueError("guard PARENT CHILD 需要一个 --locks JSON")
+            args.locks = args.locks[0]
+        if (args.input.is_dir() or args.input.suffix.lower() in (".zip", ".eprj3", ".epcb2")
+                or args.action == "guard" and args.other):
+            if args.action == "guard" and not args.other:
+                raise ValueError("通用 guard 需要子工程和 --locks JSON")
+            if args.action == "inspect" and args.current:
+                raise ValueError("--current 需要登记的原版清单")
+            from emrgeo.general import review
+            return _verdict(args.action, review(args))
     if args.action == "guard":
         from guard import run
         result = run(args.input)
@@ -259,6 +307,9 @@ def _verdict(action, result):
 
 
 def _dispatch(args):
+    if args.action in ("build", "revise"):
+        from blueprint import execute
+        return execute(args)
     if args.action == "supply":
         if not hasattr(args, "supply_run"):
             raise ValueError("供货模块缺失，请检查安装")
@@ -271,6 +322,10 @@ def _dispatch(args):
     if args.action == "doctor":
         import doctor
         return doctor.run(args)
+    if args.action == "circuit":
+        from circuit import run
+        result = run(args.input, args.bom, args.max_decoupling_mm)
+        return result, int(result["status"] == "error")
     if args.action == "report":
         import report
         return report.run(args)

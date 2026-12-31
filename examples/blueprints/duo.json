@@ -1,0 +1,468 @@
+{
+  "size": [
+    32,
+    27
+  ],
+  "layers": 4,
+  "radius": 0,
+  "holes": [
+    [
+      3,
+      3,
+      2.2
+    ],
+    [
+      29,
+      24,
+      2.2
+    ]
+  ],
+  "parts": [
+    {
+      "ref": "R1",
+      "lcsc": "C25804",
+      "at": [
+        7,
+        6
+      ],
+      "layer": 1,
+      "angle": 0,
+      "nets": {
+        "1": "SRC1",
+        "2": "LP1"
+      },
+      "value": "10kΩ",
+      "footprint": "R0603"
+    },
+    {
+      "ref": "R2",
+      "lcsc": "C25804",
+      "at": [
+        7,
+        10
+      ],
+      "layer": 2,
+      "angle": 0,
+      "nets": {
+        "1": "SRC1",
+        "2": "LP1"
+      },
+      "value": "10kΩ",
+      "footprint": "R0603"
+    },
+    {
+      "ref": "C1",
+      "lcsc": "C14663",
+      "at": [
+        23,
+        6
+      ],
+      "layer": 1,
+      "angle": 0,
+      "nets": {
+        "1": "LP1",
+        "2": "GND"
+      },
+      "value": "100nF",
+      "footprint": "C0603"
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C25804",
+      "at": [
+        7,
+        17
+      ],
+      "layer": 1,
+      "angle": 0,
+      "nets": {
+        "1": "SRC2",
+        "2": "LP2"
+      },
+      "value": "10kΩ",
+      "footprint": "R0603"
+    },
+    {
+      "ref": "R4",
+      "lcsc": "C25804",
+      "at": [
+        7,
+        21
+      ],
+      "layer": 1,
+      "angle": 0,
+      "nets": {
+        "1": "SRC2",
+        "2": "LP2"
+      },
+      "value": "10kΩ",
+      "footprint": "R0603"
+    },
+    {
+      "ref": "C2",
+      "lcsc": "C14663",
+      "at": [
+        23,
+        17
+      ],
+      "layer": 1,
+      "angle": 0,
+      "nets": {
+        "1": "LP2",
+        "2": "GND"
+      },
+      "value": "100nF",
+      "footprint": "C0603"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "seg1",
+      "start": [
+        6.247,
+        6
+      ],
+      "end": [
+        6.247,
+        8
+      ],
+      "width": 0.3,
+      "net": "SRC1",
+      "layer": 1
+    },
+    {
+      "id": "seg2",
+      "start": [
+        7.753,
+        6
+      ],
+      "end": [
+        7.753,
+        8
+      ],
+      "width": 0.3,
+      "net": "LP1",
+      "layer": 1
+    },
+    {
+      "id": "seg3",
+      "start": [
+        7.753,
+        6
+      ],
+      "end": [
+        12,
+        6
+      ],
+      "width": 0.3,
+      "net": "LP1",
+      "layer": 1
+    },
+    {
+      "id": "seg4",
+      "start": [
+        12,
+        6
+      ],
+      "end": [
+        18,
+        6
+      ],
+      "width": 0.3,
+      "net": "LP1",
+      "layer": 2
+    },
+    {
+      "id": "seg5",
+      "start": [
+        18,
+        6
+      ],
+      "end": [
+        22.3,
+        6
+      ],
+      "width": 0.3,
+      "net": "LP1",
+      "layer": 1
+    },
+    {
+      "id": "seg6",
+      "start": [
+        23.7,
+        6
+      ],
+      "end": [
+        26,
+        6
+      ],
+      "width": 0.3,
+      "net": "GND",
+      "layer": 1
+    },
+    {
+      "id": "seg7",
+      "start": [
+        6.247,
+        17
+      ],
+      "end": [
+        6.247,
+        21
+      ],
+      "width": 0.3,
+      "net": "SRC2",
+      "layer": 1
+    },
+    {
+      "id": "seg8",
+      "start": [
+        7.753,
+        17
+      ],
+      "end": [
+        7.753,
+        21
+      ],
+      "width": 0.3,
+      "net": "LP2",
+      "layer": 1
+    },
+    {
+      "id": "seg9",
+      "start": [
+        7.753,
+        17
+      ],
+      "end": [
+        12,
+        17
+      ],
+      "width": 0.3,
+      "net": "LP2",
+      "layer": 1
+    },
+    {
+      "id": "seg10",
+      "start": [
+        12,
+        17
+      ],
+      "end": [
+        18,
+        17
+      ],
+      "width": 0.3,
+      "net": "LP2",
+      "layer": 2
+    },
+    {
+      "id": "seg11",
+      "start": [
+        18,
+        17
+      ],
+      "end": [
+        22.3,
+        17
+      ],
+      "width": 0.3,
+      "net": "LP2",
+      "layer": 1
+    },
+    {
+      "id": "seg12",
+      "start": [
+        23.7,
+        17
+      ],
+      "end": [
+        26,
+        17
+      ],
+      "width": 0.3,
+      "net": "GND",
+      "layer": 1
+    },
+    {
+      "id": "seg13",
+      "start": [
+        6.247,
+        8
+      ],
+      "end": [
+        6.247,
+        10
+      ],
+      "width": 0.3,
+      "net": "SRC1",
+      "layer": 2
+    },
+    {
+      "id": "seg14",
+      "start": [
+        7.753,
+        8
+      ],
+      "end": [
+        7.753,
+        10
+      ],
+      "width": 0.3,
+      "net": "LP1",
+      "layer": 2
+    }
+  ],
+  "vias": [
+    {
+      "net": "LP1",
+      "at": [
+        12,
+        6
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "GND",
+      "at": [
+        12,
+        7.5
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "LP1",
+      "at": [
+        18,
+        6
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "GND",
+      "at": [
+        18,
+        7.5
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "GND",
+      "at": [
+        26,
+        6
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "LP2",
+      "at": [
+        12,
+        17
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "GND",
+      "at": [
+        12,
+        18.5
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "LP2",
+      "at": [
+        18,
+        17
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "GND",
+      "at": [
+        18,
+        18.5
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "GND",
+      "at": [
+        26,
+        17
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "SRC1",
+      "at": [
+        6.247,
+        8
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "LP1",
+      "at": [
+        7.753,
+        8
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "GND",
+      "at": [
+        4.75,
+        8
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    },
+    {
+      "net": "GND",
+      "at": [
+        9.25,
+        8
+      ],
+      "hole": 0.35,
+      "diameter": 0.75
+    }
+  ],
+  "pours": [
+    {
+      "net": "GND",
+      "layer": 15,
+      "inset": 0.7,
+      "width": 0.254,
+      "name": "Return15"
+    },
+    {
+      "net": "GND",
+      "layer": 16,
+      "inset": 0.7,
+      "width": 0.254,
+      "name": "Return16"
+    }
+  ],
+  "locks": {
+    "refs": [
+      "R1"
+    ],
+    "tracks": [
+      "seg1"
+    ]
+  }
+}

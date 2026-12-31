@@ -11,12 +11,12 @@ from report_svg import drawing
 
 
 _TITLES = {"plan": "费用估算", "guard": "原件与改版保护", "inspect": "同版制造复核",
-           "compare": "跨版差分", "fit": "名义配合"}
+           "compare": "跨版差分", "fit": "名义配合", "circuit": "电路语义审查"}
 _LABEL = {"pass": "通过", "warn": "警告", "unknown": "未核完", "fail": "未通过"}
 _STAGE = {"intake": "资料与严格检查", "metal": "扣钻实铜", "assembly": "装配与开窗",
           "signals": "信号", "current": "孔束工况", "fixture": "合成试片"}
 _SCOPE = {"plan": "仅核计划内限额", "guard": "仅核已登记文件", "inspect": "仅核文件与名义几何",
-          "compare": "仅核两份快照", "fit": "仅核输入尺寸"}
+          "compare": "仅核两份快照", "fit": "仅核输入尺寸", "circuit": "仅核网表与实装 BOM"}
 
 
 def _need(valid):
@@ -140,6 +140,8 @@ def _findings(issues):
             "残膏" if code == "DNP_PASTE" else "报项")
         side = {"before": "前版", "after": "后版"}.get(issue.get("comparison_side"), "")
         location = [issue.get(k) for k in ("uid", "face", "pad", "ref")]
+        if issue.get("severity") in ("warn", "error"):
+            location.extend([issue.get("net"), issue["severity"]])
         title = " · ".join(map(_show, filter(None, [side, label, code, *location])))
         detail = _show(issue["message"])
         for k, name in (("actual_mm", "实导 mm"), ("rule_mm", "门限 mm"),
@@ -320,7 +322,30 @@ def _read(path):
     return data
 
 
+def _circuit(d):
+    from circuit import ERRORS, WARNINGS
+
+    summary, issues = d["summary"], d["issues"]
+    for key in ("components", "nets", "error", "warn"):
+        _need(type(summary[key]) is int and summary[key] >= 0)
+    _need(summary["components"] and summary["nets"])
+    _need(d["format"] in ("eprj3", "Protel2", "JLCEDA"))
+    keys = {"netlist", "bom"} | ({"sheet"} if d["format"] == "eprj3" else set())
+    _need(d["sha256"].keys() == keys and all(re.fullmatch("[0-9a-f]{64}", x) for x in d["sha256"].values()))
+    for issue in issues:
+        _need(issue["code"] in {"error": ERRORS, "warn": WARNINGS}[issue["severity"]]
+              and isinstance(issue["net"], str)
+              and isinstance(issue["ref"], str))
+    for level in ("error", "warn"):
+        _need(summary[level] == sum(i["severity"] == level for i in issues))
+    _need(d["status"] == ("error" if summary["error"] else "warn" if summary["warn"] else "pass"))
+    return _table(["格式", "元件", "网络", "硬缺陷", "提示"],
+                  [[d["format"], summary["components"], summary["nets"], summary["error"], summary["warn"]]])
+
+
 def _highlight(name, d):
+    if name == "circuit":
+        return f'硬缺陷 {d["summary"]["error"]} · 提示 {d["summary"]["warn"]}' 
     if name == "plan":
         value = _money(d["含板合计"])
         return "含板待核" if value is None else f"含板 {value} 元，预算另核"
@@ -358,12 +383,14 @@ def _section(name, path):
         d = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_unique)
         json.dumps(d, ensure_ascii=False, allow_nan=False).encode("utf-8")
         _need(isinstance(d, dict) and d["命令"] == name and d.get("release", False) is False)
-        if name != "plan":
+        if name == "circuit":
+            _need({"pass": "通过", "warn": "警告", "error": "未通过"}[d["status"]] == d["检查结果"])
+        elif name != "plan":
             _need(_LABEL[d["status"]] == d["检查结果"])
         if name not in ("plan", "fit"):
             _need(d["release"] is False and isinstance(d["issues"], list))
         body = {"plan": _plan, "guard": _guard, "fit": _fit,
-                "inspect": _inspect, "compare": _compare}[name](d)
+                "inspect": _inspect, "compare": _compare, "circuit": _circuit}[name](d)
         body += _findings(d.get("issues", []))
     except (OSError, TypeError, ValueError, KeyError, IndexError, AttributeError, RecursionError) as exc:
         raise ValueError(f"--{name} 需要该命令的有效 UTF-8 JSON 标准输出，"
@@ -385,7 +412,7 @@ def run(args):
             results[name], html, highlights[name] = _section(name, files[0])
             sections.append(html)
     if not sections:
-        raise ValueError("至少提供 plan、guard、inspect、compare、fit 中一类命令的 JSON 输出")
+        raise ValueError("至少提供 plan、guard、inspect、compare、fit、circuit 中一类命令的 JSON 输出")
     for index, path in enumerate(args.svg or [], 1):
         try:
             raw = _read(path)

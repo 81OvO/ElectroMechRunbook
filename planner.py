@@ -136,7 +136,8 @@ def _validate(data):
                 raise ValueError(f"{code} 预留及已损超过库存")
         for offer in part["offers"]:
             _fields(offer, code, ("store", "source", "sku", "package", "state", "quoted_on",
-                                  "valid_until", "available", "lead_days", "moq", "pack", "tiers"))
+                                  "valid_until", "available", "lead_days", "moq", "pack", "tiers"),
+                    ("reference",))
             for name in ("store", "source", "sku", "package"):
                 _label(offer[name], name)
             if offer["state"] not in ("orderable", "accepted", "quote", "sample", "out"):
@@ -154,6 +155,9 @@ def _validate(data):
             moq = _number(offer["moq"], "moq", 1)
             pack = _number(offer["pack"], "pack", 1)
             _tier(offer["tiers"], ((moq + pack - 1) // pack) * pack, code)
+            if "reference" in offer:
+                from supply_import import validate_reference
+                validate_reference(code, offer)
     _distinct(lots, "库存批号")
     _distinct(stores, "店名")
     if shops.keys() - stores:

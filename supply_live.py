@@ -26,10 +26,12 @@ def add_parser(commands):
                         help="仅国内，在 Windows 本机打开浏览器由本人授权本次查询，约 10 分钟内完成，可 Ctrl+C 取消")
     parser.add_argument("--market", action="append", choices=("domestic", "international"),
                         help="默认 domestic，international 仅供独立查询海外 LCSC，不作国内核价")
-    parser.add_argument("--lcsc", action="append", required=True, help="国内可重复 1–10 个精确 C 号，保留前导零")
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--model", action="append", help="国内授权查询，可重复 1–10 个精确原厂型号")
+    target.add_argument("--lcsc", action="append", help="国内可重复 1–10 个精确 C 号，保留前导零")
     parser.add_argument("--qty", action="append", help="每料所需件数，默认为 1")
     parser.add_argument("--delivery", action="count", default=0, help="国内授权后另核同号发货信息")
-    parser.add_argument("--quote", action="count", default=0, help="国内授权后另行发起指定量试算，未下单")
+    parser.add_argument("--quote", action="count", default=0, help="国内授权后试算，新版仅本地计算，旧版另发指定量试算，未下单")
     parser.add_argument("--export", action="append", help="仅试算，可写入新的国内 .json 或 .csv 快照")
 
 
@@ -162,16 +164,45 @@ def _prices(rows, buy):
     return tiers, unit
 
 
+def _quote_summary(report):
+    """仅重排已校验的国内试算字段，保留原始十进制字符串和未知项。"""
+    if report.get("quote_source") == "readonly_tiers":
+        lines = [dict(lcsc=row["lcsc"], SMT库别=row["smtLabel"], 近期销量=row["recentlySalesCount"],
+                      热门=row["isHot"], 发货时效=row["deliveryDate"], 需求量=row["requested"],
+                      起订量=row["moq"], 购买倍数=row["pack"], 适用量=row["buy_qty"],
+                      现货=row["available"], 短缺=row["shortfall"],
+                      参考单价=row["unit_price"], 参考小计=row["subtotal"])
+                 for row in report.get("items", [report])]
+        return dict(币种="CNY", 放行=False, 说明="只读阶梯参考。仅报价未受理，非正式放行。"
+                    "缺货行仅作算术比较，不含运费与板费。", 明细=lines)
+    lines = [
+        dict(lcsc=row["lcsc"], SMT库别=row["smtLabel"], 近期销量=row["recentlySalesCount"],
+             热门=row["isHot"], 发货时效=row["deliveryDate"], 需求量=row["requested"],
+             起订量=row["moq"], 购买倍数=row["pack"], 适用量=row["productOrderNumber"],
+             原价单价=row["productConsultPrice"], 原价小计=row["consult_subtotal"],
+             折扣单价=row["productDiscountPrice"], 折扣小计=row["discount_subtotal"])
+        for row in report.get("items", [report])
+    ]
+    return dict(币种="CNY", 放行=False, 说明="仅报价未受理，非正式放行。仅适用所列数量，不含运费与板费。", 明细=lines)
+
+
 def run(args):
     from supply_mcp import validate_codes, export_target, export_rows
-    validate_codes(args.lcsc)
+    targets = args.model or args.lcsc
+    if args.model:
+        from supply_mcp import validate_models
+        validate_models(targets)
+        if not args.authorize:
+            raise ValueError("--model 仅限国内 --authorize，未联网")
+    else:
+        validate_codes(targets)
     if args.quote > 1 or args.delivery > 1 or len(args.export or []) > 1:
         raise ValueError("请勿重复指定试算、时效或导出")
     if args.export and not args.quote:
         raise ValueError("--export 须配合 --quote")
-    if (args.quote or args.delivery or len(args.lcsc) > 1) and not args.authorize:
+    if (args.quote or args.delivery or len(targets) > 1) and not args.authorize:
         raise ValueError("批量、时效与试算仅限国内 --authorize，未联网")
-    number = args.lcsc[0]
+    number = targets[0]
     qty = args.qty or ["1"]
     if len(qty) != 1 or not re.fullmatch(r"[1-9][0-9]{0,9}", qty[0]) or int(qty[0]) > _MAX:
         raise ValueError("--qty 仅接受一个 1 至 2147483647 的正整数")
@@ -180,12 +211,15 @@ def run(args):
     if args.market is None or args.market == ["domestic"]:
         if args.authorize:
             from supply_oauth import lookup
-            if len(args.lcsc) == 1 and not args.quote and not args.delivery:
+            if not args.model and len(targets) == 1 and not args.quote and not args.delivery:
                 return lookup(number, int(qty[0]))
             target = export_target(args.export[0]) if args.export else None
-            result = lookup(args.lcsc, int(qty[0]), delivery=bool(args.delivery), quote=bool(args.quote))
+            result = lookup(targets, int(qty[0]), delivery=bool(args.delivery), quote=bool(args.quote),
+                            by_model=bool(args.model))
             if target:
                 export_rows(target, result)
+            if args.quote:
+                return {"试算摘要": _quote_summary(result), **result}
             return result
         raise ValueError("国内立创商城默认离线，未联网、未查价。"
                          "请本人按 https://www.szlcsc.com/lc_agent.html 核对官方 Agent 服务并用 --authorize 授权，"

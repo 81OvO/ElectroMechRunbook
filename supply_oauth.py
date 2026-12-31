@@ -315,7 +315,7 @@ def _authorize():
             yield response["access_token"]
 
 
-def _query(access, codes, qty, delivery, quote, alternatives, limit):
+def _query(access, codes, qty, delivery, quote, alternatives, limit, by_model):
     headers = {"Authorization": "Bearer " + access}
     seq = 0
 
@@ -343,7 +343,7 @@ def _query(access, codes, qty, delivery, quote, alternatives, limit):
         return result
 
     info = request("initialize", dict(protocolVersion=_VERSION, capabilities={},
-                                      clientInfo={"name": "EMR", "version": "0.5.0"}))
+                                      clientInfo={"name": "EMR", "version": "0.6.0"}))
     _check(info.get("protocolVersion") in ("2025-06-18", _VERSION))
     headers["MCP-Protocol-Version"] = info["protocolVersion"]
     request("notifications/initialized", {})
@@ -351,9 +351,11 @@ def _query(access, codes, qty, delivery, quote, alternatives, limit):
     needed = {mcp.ALTS if alternatives else details}
     if delivery:
         needed.add(mcp.MATCH)
-    if quote:
-        needed.add(mcp.QUOTE)
-    params, cursors, selected = {}, set(), set()
+    if alternatives and by_model:
+        needed.add(mcp.DETAIL)
+    # Defer legacy tool selection until all pages have supplied the detail declaration.
+    legacy = []
+    params, cursors, selected = {}, set(), {}
     for _ in range(5):
         page = request("tools/list", params)
         _check(isinstance(page.get("tools"), list))
@@ -361,7 +363,9 @@ def _query(access, codes, qty, delivery, quote, alternatives, limit):
             if spec.get("name") in needed:
                 _check(spec["name"] not in selected)
                 mcp.check_tool(spec, limit)
-                selected.add(spec["name"])
+                selected[spec["name"]] = "required" not in spec["inputSchema"]
+            elif quote and spec.get("name") == mcp.QUOTE:
+                legacy.append(spec)
         cursor = page.get("nextCursor")
         if cursor is None or cursor == "":
             break
@@ -370,11 +374,18 @@ def _query(access, codes, qty, delivery, quote, alternatives, limit):
         params = {"cursor": cursor}
     else:
         raise _Invalid()
-    _check(selected == needed)
+    _check(selected.keys() == needed)
+    if by_model:
+        mcp.check(selected[details] and (not alternatives or selected[mcp.ALTS]), "required_missing_target")
+    readonly = selected.get(details, False)
+    if quote and not readonly:
+        _check(len(legacy) == 1)
+        mcp.check_tool(legacy[0], limit)
+        selected[mcp.QUOTE] = False
 
     def call(name, arguments):
         _check(name in selected)
-        selected.remove(name)
+        del selected[name]
         payload = request("tools/call", {"name": name, "arguments": arguments})
         if name != mcp.QUOTE:
             _check(payload.get("isError", False) is False)
@@ -384,44 +395,70 @@ def _query(access, codes, qty, delivery, quote, alternatives, limit):
         return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     sid = headers.get("Mcp-Session-Id")
+    target = {"model" if by_model else "product_code": codes[0]}
+    if not alternatives or by_model:
+        if details == mcp.DETAIL:
+            from supply_detail import normalize
+            payload = call(details, target)
+            if by_model:
+                rows = [normalize(payload, None, qty, now(), model=codes[0])]
+            else:
+                rows = [normalize(payload, codes[0], qty, now())]
+        else:
+            payload = call(details, {"models" if by_model else "product_codes": codes})
+            rows = mcp.batch(payload, codes, qty, now(), by_model=by_model)
+        mcp.safe_projection(rows, payload)
+        if by_model:
+            mcp.check([row["mpn"] for row in rows] == codes, "国内型号不匹配")
+            codes = [row["lcsc"] for row in rows]
+            mcp.validate_codes(codes)
+        for row, code in zip(rows, codes, strict=True):
+            mcp.check(row.get("market") == "domestic" and row.get("lcsc") == code
+                      and row.get("source_status") == "live", "国内编号或来源不匹配")
     if alternatives:
-        args = {"product_code": codes[0]}
+        args = target.copy()
         if limit is not None:
             args["limit"] = limit
-        payload = call(mcp.ALTS, args)
-        report = mcp.alternatives(payload, codes[0], now())
-        mcp.safe_projection(report, payload)
+        response = call(mcp.ALTS, args)
+        report = mcp.alternatives(response, codes[0], now())
+        if by_model:
+            report["mpn"] = target["model"]
+            mcp.safe_projection(report, payload)
+        mcp.safe_projection(report, response)
         return report, sid
 
-    if details == mcp.DETAIL:
-        from supply_detail import normalize
-        payload = call(details, {"product_code": codes[0]})
-        rows = [normalize(payload, codes[0], qty, now())]
-    else:
-        payload = call(details, {"product_codes": codes})
-        rows = mcp.batch(payload, codes, qty, now())
-    mcp.safe_projection(rows, payload)
-    for row, code in zip(rows, codes, strict=True):
-        mcp.check(row.get("market") == "domestic" and row.get("lcsc") == code
-                  and row.get("source_status") == "live", "国内编号或来源不匹配")
     if delivery:
-        payload = call(mcp.MATCH, {"querys": codes})
-        mcp.delivery(payload, rows)
+        matched = call(mcp.MATCH, {"querys": codes})
+        mcp.delivery(matched, rows)
+        mcp.safe_projection(rows, matched)
         mcp.safe_projection(rows, payload)
-    if quote:
+    if quote and (readonly or any(row.get("detail_format") == "productVO" for row in rows)):
+        mcp.check(all(row.get("quote_source") == "readonly_tiers" for row in rows),
+                  "只读完整阶梯、库存或购买规则待核，未采用高量价")
+    elif quote:
         with mcp.protect_rows(rows):
             prices = call(mcp.QUOTE, mcp.spot(rows))
         mcp.apply_quote(prices, rows)
         stamp = now()
         for row in rows:
             row.update(queried_at=stamp, quoted_on=stamp[:10])
-    return (rows[0] if len(rows) == 1 else dict(market="domestic", source_status="live", items=rows)), sid
+    if len(rows) == 1:
+        return rows[0], sid
+    report = dict(market="domestic", source_status="live", items=rows)
+    if all(row.get("quote_source") == "readonly_tiers" for row in rows):
+        report["quote_source"] = "readonly_tiers"
+    return report, sid
 
 
-def lookup(number, qty, *, delivery=False, quote=False, alternatives=False, limit=None):
+def lookup(number, qty, *, delivery=False, quote=False, alternatives=False, limit=None, by_model=False):
     """校验本次选择，仅返回投影结果。捕获外部错误后在异常处理器之外生成中文原因。"""
     codes = [number] if type(number) is str else number
-    mcp.validate_codes(codes)
+    if type(by_model) is not bool:
+        raise ValueError("请核对型号选择")
+    if by_model:
+        mcp.validate_models(codes)
+    else:
+        mcp.validate_codes(codes)
     if (type(qty) is not int or not 1 <= qty <= 2147483647
             or any(type(value) is not bool for value in (delivery, quote, alternatives))
             or alternatives and (len(codes) != 1 or quote or delivery)
@@ -431,7 +468,7 @@ def lookup(number, qty, *, delivery=False, quote=False, alternatives=False, limi
         raise ValueError("本人交互授权仅支持 Windows 本机桌面，请用 supply import 导入国内快照")
     try:
         with _authorize() as access:
-            result, sid = _query(access, codes, qty, delivery, quote, alternatives, limit)
+            result, sid = _query(access, codes, qty, delivery, quote, alternatives, limit, by_model)
         rendered = json.dumps(result, ensure_ascii=False, allow_nan=False)
         _check(access not in rendered and (not sid or sid not in rendered))
         return result

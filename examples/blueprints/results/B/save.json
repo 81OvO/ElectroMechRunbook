@@ -1,0 +1,3574 @@
+{
+  "library": {
+    "C25804": {
+      "device": "b948db94476e4027ac8953235755ec96",
+      "library": "0819f05c4eef4c71ace90d822a990e87",
+      "symbol": "e23085a8f904493eb2ce369cbc1b267c",
+      "footprint": "50b4943912284dab97752312e589e9e2",
+      "model": "0603WAF1002T5E",
+      "value": "10kΩ"
+    },
+    "C14663": {
+      "device": "96b39256cc3f4d80bd3b503deb4f3328",
+      "library": "0819f05c4eef4c71ace90d822a990e87",
+      "symbol": "061a2c804ac94030b09af596bddca03c",
+      "footprint": "76d6c29a47804db487f8a92b2621751b",
+      "model": "CC0603KRX7R9BB104",
+      "value": "100nF"
+    }
+  },
+  "sch": [
+    {
+      "ref": "R1",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "766b555245b29c28",
+        "name": "0603WAF1002T5E"
+      },
+      "symbol": {
+        "uuid": "07df96fb1e4ab774",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0603WAF1002T5E"
+      },
+      "footprint": {
+        "uuid": "8ebc2ed67c6f7be6",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0603"
+      },
+      "bom": true,
+      "uid": "emr1"
+    },
+    {
+      "ref": "R2",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "766b555245b29c28",
+        "name": "0603WAF1002T5E"
+      },
+      "symbol": {
+        "uuid": "07df96fb1e4ab774",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0603WAF1002T5E"
+      },
+      "footprint": {
+        "uuid": "8ebc2ed67c6f7be6",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0603"
+      },
+      "bom": true,
+      "uid": "emr2"
+    },
+    {
+      "ref": "C1",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "a5ec4a103b524970",
+        "name": "CC0603KRX7R9BB104"
+      },
+      "symbol": {
+        "uuid": "b10ebbfd38650179",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CC0603KRX7R9BB104"
+      },
+      "footprint": {
+        "uuid": "5051ebfa699ebbdf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "C0603"
+      },
+      "bom": true,
+      "uid": "emr3"
+    },
+    {
+      "ref": "R3",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "766b555245b29c28",
+        "name": "0603WAF1002T5E"
+      },
+      "symbol": {
+        "uuid": "07df96fb1e4ab774",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0603WAF1002T5E"
+      },
+      "footprint": {
+        "uuid": "8ebc2ed67c6f7be6",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0603"
+      },
+      "bom": true,
+      "uid": "emr4"
+    },
+    {
+      "ref": "R4",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "766b555245b29c28",
+        "name": "0603WAF1002T5E"
+      },
+      "symbol": {
+        "uuid": "07df96fb1e4ab774",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "0603WAF1002T5E"
+      },
+      "footprint": {
+        "uuid": "8ebc2ed67c6f7be6",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0603"
+      },
+      "bom": true,
+      "uid": "emr5"
+    },
+    {
+      "ref": "C2",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "a5ec4a103b524970",
+        "name": "CC0603KRX7R9BB104"
+      },
+      "symbol": {
+        "uuid": "b10ebbfd38650179",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "CC0603KRX7R9BB104"
+      },
+      "footprint": {
+        "uuid": "5051ebfa699ebbdf",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "C0603"
+      },
+      "bom": true,
+      "uid": "emr6"
+    }
+  ],
+  "pcb": [
+    {
+      "ref": "C1",
+      "id": "889b48bb56c7fd6b",
+      "uid": "emr3",
+      "device": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": {
+          "name": "CC0603KRX7R9BB104",
+          "source": "",
+          "uuid": "a5ec4a103b524970"
+        }
+      },
+      "footprint": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": "5051ebfa699ebbdf",
+        "name": "C0603"
+      },
+      "bom": true,
+      "at": [
+        905.511811023622,
+        236.2204724409449
+      ],
+      "layer": 1,
+      "locked": false,
+      "pins": [
+        [
+          "2",
+          "GND",
+          933.1,
+          236.2,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": 0,
+            "bottomPasteMask": 0
+          }
+        ],
+        [
+          "1",
+          "LP1",
+          878,
+          236.2,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": 0,
+            "bottomPasteMask": 0
+          }
+        ]
+      ]
+    },
+    {
+      "ref": "C2",
+      "id": "93a8416a78a2901d",
+      "uid": "emr6",
+      "device": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": {
+          "name": "CC0603KRX7R9BB104",
+          "source": "",
+          "uuid": "a5ec4a103b524970"
+        }
+      },
+      "footprint": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": "5051ebfa699ebbdf",
+        "name": "C0603"
+      },
+      "bom": true,
+      "at": [
+        905.511811023622,
+        669.2913385826772
+      ],
+      "layer": 1,
+      "locked": false,
+      "pins": [
+        [
+          "2",
+          "GND",
+          933.1,
+          669.3,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": 0,
+            "bottomPasteMask": 0
+          }
+        ],
+        [
+          "1",
+          "LP2",
+          878,
+          669.3,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": 0,
+            "bottomPasteMask": 0
+          }
+        ]
+      ]
+    },
+    {
+      "ref": "R1",
+      "id": "9565a477e01dcbfa",
+      "uid": "emr1",
+      "device": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": {
+          "name": "0603WAF1002T5E",
+          "source": "",
+          "uuid": "766b555245b29c28"
+        }
+      },
+      "footprint": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": "8ebc2ed67c6f7be6",
+        "name": "R0603"
+      },
+      "bom": true,
+      "at": [
+        275.5905511811024,
+        236.2204724409449
+      ],
+      "layer": 1,
+      "locked": true,
+      "pins": [
+        [
+          "2",
+          "LP1",
+          305.3,
+          236.2,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": -3937,
+            "bottomPasteMask": -3937
+          }
+        ],
+        [
+          "1",
+          "SRC1",
+          245.9,
+          236.2,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": -3937,
+            "bottomPasteMask": -3937
+          }
+        ]
+      ]
+    },
+    {
+      "ref": "R2",
+      "id": "fe951102e2b2e18d",
+      "uid": "emr2",
+      "device": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": {
+          "name": "0603WAF1002T5E",
+          "source": "",
+          "uuid": "766b555245b29c28"
+        }
+      },
+      "footprint": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": "8ebc2ed67c6f7be6",
+        "name": "R0603"
+      },
+      "bom": true,
+      "at": [
+        275.5905511811024,
+        393.7007874015748
+      ],
+      "layer": 2,
+      "locked": false,
+      "pins": [
+        [
+          "2",
+          "LP1",
+          305.3,
+          393.7,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": -3937,
+            "bottomPasteMask": -3937
+          }
+        ],
+        [
+          "1",
+          "SRC1",
+          245.9,
+          393.7,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": -3937,
+            "bottomPasteMask": -3937
+          }
+        ]
+      ]
+    },
+    {
+      "ref": "R3",
+      "id": "db3979512eef7a69",
+      "uid": "emr4",
+      "device": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": {
+          "name": "0603WAF1002T5E",
+          "source": "",
+          "uuid": "766b555245b29c28"
+        }
+      },
+      "footprint": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": "8ebc2ed67c6f7be6",
+        "name": "R0603"
+      },
+      "bom": true,
+      "at": [
+        275.5905511811024,
+        669.2913385826772
+      ],
+      "layer": 1,
+      "locked": false,
+      "pins": [
+        [
+          "2",
+          "LP2",
+          305.3,
+          669.3,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": -3937,
+            "bottomPasteMask": -3937
+          }
+        ],
+        [
+          "1",
+          "SRC2",
+          245.9,
+          669.3,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": -3937,
+            "bottomPasteMask": -3937
+          }
+        ]
+      ]
+    },
+    {
+      "ref": "R4",
+      "id": "4a986405463662c7",
+      "uid": "emr5",
+      "device": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": {
+          "name": "0603WAF1002T5E",
+          "source": "",
+          "uuid": "766b555245b29c28"
+        }
+      },
+      "footprint": {
+        "libraryUuid": "43e6fee549f1c18be12b1c92d21562275b88a484a8908f871e60408da40701ce",
+        "uuid": "8ebc2ed67c6f7be6",
+        "name": "R0603"
+      },
+      "bom": true,
+      "at": [
+        275.5905511811024,
+        826.7716535433071
+      ],
+      "layer": 1,
+      "locked": false,
+      "pins": [
+        [
+          "2",
+          "LP2",
+          305.3,
+          826.8,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": -3937,
+            "bottomPasteMask": -3937
+          }
+        ],
+        [
+          "1",
+          "SRC2",
+          245.9,
+          826.8,
+          {
+            "topSolderMask": 2,
+            "bottomSolderMask": 2,
+            "topPasteMask": -3937,
+            "bottomPasteMask": -3937
+          }
+        ]
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d704e1242108f7f0",
+      "locked": true,
+      "net": "SRC1",
+      "layer": 1,
+      "start": [
+        245.9448818897638,
+        236.2204724409449
+      ],
+      "end": [
+        245.9448818897638,
+        314.96062992125985
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "52543dabacd534d0",
+      "locked": false,
+      "net": "LP1",
+      "layer": 1,
+      "start": [
+        305.23622047244095,
+        236.2204724409449
+      ],
+      "end": [
+        305.23622047244095,
+        314.96062992125985
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "249462ab115847a9",
+      "locked": false,
+      "net": "LP1",
+      "layer": 1,
+      "start": [
+        305.23622047244095,
+        236.2204724409449
+      ],
+      "end": [
+        472.4409448818898,
+        236.2204724409449
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "64fc617629d9931f",
+      "locked": false,
+      "net": "LP1",
+      "layer": 2,
+      "start": [
+        472.4409448818898,
+        236.2204724409449
+      ],
+      "end": [
+        708.6614173228347,
+        236.2204724409449
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "083449f9dc6debea",
+      "locked": false,
+      "net": "LP1",
+      "layer": 1,
+      "start": [
+        708.6614173228347,
+        236.2204724409449
+      ],
+      "end": [
+        877.9527559055118,
+        236.2204724409449
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "6c5137c7f17d81d7",
+      "locked": false,
+      "net": "GND",
+      "layer": 1,
+      "start": [
+        933.0708661417323,
+        236.2204724409449
+      ],
+      "end": [
+        1023.6220472440946,
+        236.2204724409449
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "648122eeaf2a78ec",
+      "locked": false,
+      "net": "SRC2",
+      "layer": 1,
+      "start": [
+        245.9448818897638,
+        669.2913385826772
+      ],
+      "end": [
+        245.9448818897638,
+        826.7716535433071
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "549f7b1a0ee08102",
+      "locked": false,
+      "net": "LP2",
+      "layer": 1,
+      "start": [
+        305.23622047244095,
+        669.2913385826772
+      ],
+      "end": [
+        305.23622047244095,
+        826.7716535433071
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "6b0cb5e6da7cdebc",
+      "locked": false,
+      "net": "LP2",
+      "layer": 1,
+      "start": [
+        305.23622047244095,
+        669.2913385826772
+      ],
+      "end": [
+        472.4409448818898,
+        669.2913385826772
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "c0ed05b9713e1fa3",
+      "locked": false,
+      "net": "LP2",
+      "layer": 2,
+      "start": [
+        472.4409448818898,
+        669.2913385826772
+      ],
+      "end": [
+        708.6614173228347,
+        669.2913385826772
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "2c3d09a7e0a8c57c",
+      "locked": false,
+      "net": "LP2",
+      "layer": 1,
+      "start": [
+        708.6614173228347,
+        669.2913385826772
+      ],
+      "end": [
+        877.9527559055118,
+        669.2913385826772
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "d119f37f6cd29968",
+      "locked": false,
+      "net": "GND",
+      "layer": 1,
+      "start": [
+        933.0708661417323,
+        669.2913385826772
+      ],
+      "end": [
+        1023.6220472440946,
+        669.2913385826772
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "ccdb3e00b435f6f2",
+      "locked": false,
+      "net": "SRC1",
+      "layer": 2,
+      "start": [
+        245.9448818897638,
+        314.96062992125985
+      ],
+      "end": [
+        245.9448818897638,
+        393.7007874015748
+      ],
+      "width": 11.811023622047244
+    },
+    {
+      "id": "fed2302b8f8e294b",
+      "locked": false,
+      "net": "LP1",
+      "layer": 2,
+      "start": [
+        305.23622047244095,
+        314.96062992125985
+      ],
+      "end": [
+        305.23622047244095,
+        393.7007874015748
+      ],
+      "width": 11.811023622047244
+    }
+  ],
+  "routes": {
+    "seg1": "d704e1242108f7f0",
+    "seg2": "52543dabacd534d0",
+    "seg3": "249462ab115847a9",
+    "seg4": "64fc617629d9931f",
+    "seg5": "083449f9dc6debea",
+    "seg6": "6c5137c7f17d81d7",
+    "seg7": "648122eeaf2a78ec",
+    "seg8": "549f7b1a0ee08102",
+    "seg9": "6b0cb5e6da7cdebc",
+    "seg10": "c0ed05b9713e1fa3",
+    "seg11": "2c3d09a7e0a8c57c",
+    "seg12": "d119f37f6cd29968",
+    "seg13": "ccdb3e00b435f6f2",
+    "seg14": "fed2302b8f8e294b"
+  },
+  "rebuilt": [
+    "5fe1c4aad4afe16f",
+    "d58165d1a219f2e7"
+  ],
+  "regions": [
+    [
+      "5fe1c4aad4afe16f",
+      15,
+      1
+    ],
+    [
+      "d58165d1a219f2e7",
+      16,
+      1
+    ]
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "SIGNAL",
+      "color": "#ff0000",
+      "transparency": -25400,
+      "inactiveColor": "#7f0000",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "SIGNAL",
+      "color": "#0000ff",
+      "transparency": -25400,
+      "inactiveColor": "#00007f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 3,
+      "name": "Top Silkscreen Layer",
+      "type": "SILKSCREEN",
+      "color": "#ffcc00",
+      "transparency": -25400,
+      "inactiveColor": "#7f6600",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 4,
+      "name": "Bottom Silkscreen Layer",
+      "type": "SILKSCREEN",
+      "color": "#66cc33",
+      "transparency": -25400,
+      "inactiveColor": "#336619",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 5,
+      "name": "Top Solder Mask Layer",
+      "type": "SOLDER_MASK",
+      "color": "#800080",
+      "transparency": -17800,
+      "inactiveColor": "#400040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 6,
+      "name": "Bottom Solder Mask Layer",
+      "type": "SOLDER_MASK",
+      "color": "#aa00ff",
+      "transparency": -17800,
+      "inactiveColor": "#55007f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 7,
+      "name": "Top Paste Mask Layer",
+      "type": "PASTE_MASK",
+      "color": "#808080",
+      "transparency": -25400,
+      "inactiveColor": "#404040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 8,
+      "name": "Bottom Paste Mask Layer",
+      "type": "PASTE_MASK",
+      "color": "#800000",
+      "transparency": -25400,
+      "inactiveColor": "#400000",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 9,
+      "name": "Top Assembly Layer",
+      "type": "ASSEMBLY",
+      "color": "#33cc99",
+      "transparency": -25400,
+      "inactiveColor": "#19664c",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 10,
+      "name": "Bottom Assembly Layer",
+      "type": "ASSEMBLY",
+      "color": "#5555ff",
+      "transparency": -25400,
+      "inactiveColor": "#2a2a7f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 11,
+      "name": "Board Outline Layer",
+      "type": "OTHER",
+      "color": "#ff00ff",
+      "transparency": -25400,
+      "inactiveColor": "#7f007f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 12,
+      "name": "Multi-Layer",
+      "type": "OTHER",
+      "color": "#c0c0c0",
+      "transparency": -25400,
+      "inactiveColor": "#606060",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 13,
+      "name": "Document Layer",
+      "type": "OTHER",
+      "color": "#ffffff",
+      "transparency": -25400,
+      "inactiveColor": "#7f7f7f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 14,
+      "name": "Mechanical Layer",
+      "type": "OTHER",
+      "color": "#f022f0",
+      "transparency": -25400,
+      "inactiveColor": "#781178",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 15,
+      "name": "Inner1",
+      "type": "SIGNAL",
+      "color": "#999966",
+      "transparency": -25400,
+      "inactiveColor": "#4c4c33",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 16,
+      "name": "Inner2",
+      "type": "SIGNAL",
+      "color": "#008000",
+      "transparency": -25400,
+      "inactiveColor": "#004000",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 17,
+      "name": "Inner3",
+      "type": "SIGNAL",
+      "color": "#00ff00",
+      "transparency": -25400,
+      "inactiveColor": "#007f00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 18,
+      "name": "Inner4",
+      "type": "SIGNAL",
+      "color": "#bc8e00",
+      "transparency": -25400,
+      "inactiveColor": "#5e4700",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 19,
+      "name": "Inner5",
+      "type": "SIGNAL",
+      "color": "#70dbfa",
+      "transparency": -25400,
+      "inactiveColor": "#386d7d",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 20,
+      "name": "Inner6",
+      "type": "SIGNAL",
+      "color": "#00cc66",
+      "transparency": -25400,
+      "inactiveColor": "#006633",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 21,
+      "name": "Inner7",
+      "type": "SIGNAL",
+      "color": "#9966ff",
+      "transparency": -25400,
+      "inactiveColor": "#4c337f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 22,
+      "name": "Inner8",
+      "type": "SIGNAL",
+      "color": "#800080",
+      "transparency": -25400,
+      "inactiveColor": "#400040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 23,
+      "name": "Inner9",
+      "type": "SIGNAL",
+      "color": "#008080",
+      "transparency": -25400,
+      "inactiveColor": "#004040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 24,
+      "name": "Inner10",
+      "type": "SIGNAL",
+      "color": "#15935f",
+      "transparency": -25400,
+      "inactiveColor": "#a.492f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 25,
+      "name": "Inner11",
+      "type": "SIGNAL",
+      "color": "#000080",
+      "transparency": -25400,
+      "inactiveColor": "#000040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 26,
+      "name": "Inner12",
+      "type": "SIGNAL",
+      "color": "#00b400",
+      "transparency": -25400,
+      "inactiveColor": "#005a00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 27,
+      "name": "Inner13",
+      "type": "SIGNAL",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 28,
+      "name": "Inner14",
+      "type": "SIGNAL",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 29,
+      "name": "Inner15",
+      "type": "SIGNAL",
+      "color": "#ffffaa",
+      "transparency": -25400,
+      "inactiveColor": "#7f7f55",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 30,
+      "name": "Inner16",
+      "type": "SIGNAL",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 31,
+      "name": "Inner17",
+      "type": "SIGNAL",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 32,
+      "name": "Inner18",
+      "type": "SIGNAL",
+      "color": "#3535ff",
+      "transparency": -25400,
+      "inactiveColor": "#1a1a7f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 33,
+      "name": "Inner19",
+      "type": "SIGNAL",
+      "color": "#8000bc",
+      "transparency": -25400,
+      "inactiveColor": "#40005e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 34,
+      "name": "Inner20",
+      "type": "SIGNAL",
+      "color": "#43ae5f",
+      "transparency": -25400,
+      "inactiveColor": "#21572f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 35,
+      "name": "Inner21",
+      "type": "SIGNAL",
+      "color": "#c3ecce",
+      "transparency": -25400,
+      "inactiveColor": "#617667",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 36,
+      "name": "Inner22",
+      "type": "SIGNAL",
+      "color": "#728978",
+      "transparency": -25400,
+      "inactiveColor": "#39443c",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 37,
+      "name": "Inner23",
+      "type": "SIGNAL",
+      "color": "#39503f",
+      "transparency": -25400,
+      "inactiveColor": "#1c281f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 38,
+      "name": "Inner24",
+      "type": "SIGNAL",
+      "color": "#0c715d",
+      "transparency": -25400,
+      "inactiveColor": "#06382e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 39,
+      "name": "Inner25",
+      "type": "SIGNAL",
+      "color": "#5a8a80",
+      "transparency": -25400,
+      "inactiveColor": "#2d4540",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 40,
+      "name": "Inner26",
+      "type": "SIGNAL",
+      "color": "#2b937e",
+      "transparency": -25400,
+      "inactiveColor": "#15493f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 41,
+      "name": "Inner27",
+      "type": "SIGNAL",
+      "color": "#23999d",
+      "transparency": -25400,
+      "inactiveColor": "#114c4e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 42,
+      "name": "Inner28",
+      "type": "SIGNAL",
+      "color": "#45b4e3",
+      "transparency": -25400,
+      "inactiveColor": "#225a71",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 43,
+      "name": "Inner29",
+      "type": "SIGNAL",
+      "color": "#215da1",
+      "transparency": -25400,
+      "inactiveColor": "#102e50",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 44,
+      "name": "Inner30",
+      "type": "SIGNAL",
+      "color": "#4564d7",
+      "transparency": -25400,
+      "inactiveColor": "#22326b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 45,
+      "name": "Inner31",
+      "type": "SIGNAL",
+      "color": "#6969e9",
+      "transparency": -25400,
+      "inactiveColor": "#343474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 46,
+      "name": "Inner32",
+      "type": "SIGNAL",
+      "color": "#9069e9",
+      "transparency": -25400,
+      "inactiveColor": "#483474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 47,
+      "name": "Hole Layer",
+      "type": "OTHER",
+      "color": "#222222",
+      "transparency": -25400,
+      "inactiveColor": "#111111",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 48,
+      "name": "Component Shape Layer",
+      "type": "OTHER",
+      "color": "#00cccc",
+      "transparency": -25400,
+      "inactiveColor": "#006666",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 49,
+      "name": "Component Marking Layer",
+      "type": "OTHER",
+      "color": "#66ffcc",
+      "transparency": -25400,
+      "inactiveColor": "#337f66",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 50,
+      "name": "Pin Soldering Layer",
+      "type": "OTHER",
+      "color": "#cc9999",
+      "transparency": -25400,
+      "inactiveColor": "#664c4c",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 51,
+      "name": "Pin Floating Layer",
+      "type": "OTHER",
+      "color": "#ff99ff",
+      "transparency": -25400,
+      "inactiveColor": "#7f4c7f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 52,
+      "name": "Component Model Layer",
+      "type": "OTHER",
+      "color": "#ffffff",
+      "transparency": -25400,
+      "inactiveColor": "#7f7f7f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 53,
+      "name": "3D Shell Outline Layer",
+      "type": "OTHER",
+      "color": "#66ff99",
+      "transparency": -25400,
+      "inactiveColor": "#337f4c",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 54,
+      "name": "3D Top Layer",
+      "type": "OTHER",
+      "color": "#ffccff",
+      "transparency": -25400,
+      "inactiveColor": "#7f667f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 55,
+      "name": "3D Bottom Layer",
+      "type": "OTHER",
+      "color": "#0066cc",
+      "transparency": -25400,
+      "inactiveColor": "#003366",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 56,
+      "name": "Drill Drawing Layer",
+      "type": "OTHER",
+      "color": "#008080",
+      "transparency": -25400,
+      "inactiveColor": "#004040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": false
+    },
+    {
+      "id": 57,
+      "name": "Ratline Layer",
+      "type": "OTHER",
+      "color": "#6464ff",
+      "transparency": -25400,
+      "inactiveColor": "#32327f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 1,
+      "locked": true
+    },
+    {
+      "id": 58,
+      "name": "Top Stiffener Layer",
+      "type": "OTHER",
+      "color": "#eee666",
+      "transparency": -25400,
+      "inactiveColor": "#777333",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 59,
+      "name": "Bottom Stiffener Layer",
+      "type": "OTHER",
+      "color": "#ccff00",
+      "transparency": -25400,
+      "inactiveColor": "#667f00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 71,
+      "name": "Custom1",
+      "type": "CUSTOM",
+      "color": "#9069e9",
+      "transparency": -25400,
+      "inactiveColor": "#483474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 72,
+      "name": "Custom2",
+      "type": "CUSTOM",
+      "color": "#6969e9",
+      "transparency": -25400,
+      "inactiveColor": "#343474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 73,
+      "name": "Custom3",
+      "type": "CUSTOM",
+      "color": "#4564d7",
+      "transparency": -25400,
+      "inactiveColor": "#22326b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 74,
+      "name": "Custom4",
+      "type": "CUSTOM",
+      "color": "#215da1",
+      "transparency": -25400,
+      "inactiveColor": "#102e50",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 75,
+      "name": "Custom5",
+      "type": "CUSTOM",
+      "color": "#45b4e3",
+      "transparency": -25400,
+      "inactiveColor": "#225a71",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 76,
+      "name": "Custom6",
+      "type": "CUSTOM",
+      "color": "#23999d",
+      "transparency": -25400,
+      "inactiveColor": "#114c4e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 77,
+      "name": "Custom7",
+      "type": "CUSTOM",
+      "color": "#2b937e",
+      "transparency": -25400,
+      "inactiveColor": "#15493f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 78,
+      "name": "Custom8",
+      "type": "CUSTOM",
+      "color": "#5a8a80",
+      "transparency": -25400,
+      "inactiveColor": "#2d4540",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 79,
+      "name": "Custom9",
+      "type": "CUSTOM",
+      "color": "#0c715d",
+      "transparency": -25400,
+      "inactiveColor": "#06382e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 80,
+      "name": "Custom10",
+      "type": "CUSTOM",
+      "color": "#39503f",
+      "transparency": -25400,
+      "inactiveColor": "#1c281f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 81,
+      "name": "Custom11",
+      "type": "CUSTOM",
+      "color": "#728978",
+      "transparency": -25400,
+      "inactiveColor": "#39443c",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 82,
+      "name": "Custom12",
+      "type": "CUSTOM",
+      "color": "#c3ecce",
+      "transparency": -25400,
+      "inactiveColor": "#617667",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 83,
+      "name": "Custom13",
+      "type": "CUSTOM",
+      "color": "#43ae5f",
+      "transparency": -25400,
+      "inactiveColor": "#21572f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 84,
+      "name": "Custom14",
+      "type": "CUSTOM",
+      "color": "#8000bc",
+      "transparency": -25400,
+      "inactiveColor": "#40005e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 85,
+      "name": "Custom15",
+      "type": "CUSTOM",
+      "color": "#3535ff",
+      "transparency": -25400,
+      "inactiveColor": "#1a1a7f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 86,
+      "name": "Custom16",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 87,
+      "name": "Custom17",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 88,
+      "name": "Custom18",
+      "type": "CUSTOM",
+      "color": "#ffffaa",
+      "transparency": -25400,
+      "inactiveColor": "#7f7f55",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 89,
+      "name": "Custom19",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 90,
+      "name": "Custom20",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 91,
+      "name": "Custom21",
+      "type": "CUSTOM",
+      "color": "#00b400",
+      "transparency": -25400,
+      "inactiveColor": "#005a00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 92,
+      "name": "Custom22",
+      "type": "CUSTOM",
+      "color": "#000080",
+      "transparency": -25400,
+      "inactiveColor": "#000040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 93,
+      "name": "Custom23",
+      "type": "CUSTOM",
+      "color": "#15935f",
+      "transparency": -25400,
+      "inactiveColor": "#a.492f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 94,
+      "name": "Custom24",
+      "type": "CUSTOM",
+      "color": "#008080",
+      "transparency": -25400,
+      "inactiveColor": "#004040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 95,
+      "name": "Custom25",
+      "type": "CUSTOM",
+      "color": "#800080",
+      "transparency": -25400,
+      "inactiveColor": "#400040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 96,
+      "name": "Custom26",
+      "type": "CUSTOM",
+      "color": "#9966ff",
+      "transparency": -25400,
+      "inactiveColor": "#4c337f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 97,
+      "name": "Custom27",
+      "type": "CUSTOM",
+      "color": "#00cc66",
+      "transparency": -25400,
+      "inactiveColor": "#006633",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 98,
+      "name": "Custom28",
+      "type": "CUSTOM",
+      "color": "#70dbfa",
+      "transparency": -25400,
+      "inactiveColor": "#386d7d",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 99,
+      "name": "Custom29",
+      "type": "CUSTOM",
+      "color": "#bc8e00",
+      "transparency": -25400,
+      "inactiveColor": "#5e4700",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 100,
+      "name": "Custom30",
+      "type": "CUSTOM",
+      "color": "#00ff00",
+      "transparency": -25400,
+      "inactiveColor": "#007f00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 101,
+      "name": "Custom31",
+      "type": "CUSTOM",
+      "color": "#008000",
+      "transparency": -25400,
+      "inactiveColor": "#004000",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 102,
+      "name": "Custom32",
+      "type": "CUSTOM",
+      "color": "#999966",
+      "transparency": -25400,
+      "inactiveColor": "#4c4c33",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 103,
+      "name": "Custom33",
+      "type": "CUSTOM",
+      "color": "#9069e9",
+      "transparency": -25400,
+      "inactiveColor": "#483474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 104,
+      "name": "Custom34",
+      "type": "CUSTOM",
+      "color": "#6969e9",
+      "transparency": -25400,
+      "inactiveColor": "#343474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 105,
+      "name": "Custom35",
+      "type": "CUSTOM",
+      "color": "#4564d7",
+      "transparency": -25400,
+      "inactiveColor": "#22326b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 106,
+      "name": "Custom36",
+      "type": "CUSTOM",
+      "color": "#215da1",
+      "transparency": -25400,
+      "inactiveColor": "#102e50",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 107,
+      "name": "Custom37",
+      "type": "CUSTOM",
+      "color": "#45b4e3",
+      "transparency": -25400,
+      "inactiveColor": "#225a71",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 108,
+      "name": "Custom38",
+      "type": "CUSTOM",
+      "color": "#23999d",
+      "transparency": -25400,
+      "inactiveColor": "#114c4e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 109,
+      "name": "Custom39",
+      "type": "CUSTOM",
+      "color": "#2b937e",
+      "transparency": -25400,
+      "inactiveColor": "#15493f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 110,
+      "name": "Custom40",
+      "type": "CUSTOM",
+      "color": "#5a8a80",
+      "transparency": -25400,
+      "inactiveColor": "#2d4540",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 111,
+      "name": "Custom41",
+      "type": "CUSTOM",
+      "color": "#0c715d",
+      "transparency": -25400,
+      "inactiveColor": "#06382e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 112,
+      "name": "Custom42",
+      "type": "CUSTOM",
+      "color": "#39503f",
+      "transparency": -25400,
+      "inactiveColor": "#1c281f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 113,
+      "name": "Custom43",
+      "type": "CUSTOM",
+      "color": "#728978",
+      "transparency": -25400,
+      "inactiveColor": "#39443c",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 114,
+      "name": "Custom44",
+      "type": "CUSTOM",
+      "color": "#c3ecce",
+      "transparency": -25400,
+      "inactiveColor": "#617667",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 115,
+      "name": "Custom45",
+      "type": "CUSTOM",
+      "color": "#43ae5f",
+      "transparency": -25400,
+      "inactiveColor": "#21572f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 116,
+      "name": "Custom46",
+      "type": "CUSTOM",
+      "color": "#8000bc",
+      "transparency": -25400,
+      "inactiveColor": "#40005e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 117,
+      "name": "Custom47",
+      "type": "CUSTOM",
+      "color": "#3535ff",
+      "transparency": -25400,
+      "inactiveColor": "#1a1a7f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 118,
+      "name": "Custom48",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 119,
+      "name": "Custom49",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 120,
+      "name": "Custom50",
+      "type": "CUSTOM",
+      "color": "#ffffaa",
+      "transparency": -25400,
+      "inactiveColor": "#7f7f55",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 121,
+      "name": "Custom51",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 122,
+      "name": "Custom52",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 123,
+      "name": "Custom53",
+      "type": "CUSTOM",
+      "color": "#00b400",
+      "transparency": -25400,
+      "inactiveColor": "#005a00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 124,
+      "name": "Custom54",
+      "type": "CUSTOM",
+      "color": "#000080",
+      "transparency": -25400,
+      "inactiveColor": "#000040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 125,
+      "name": "Custom55",
+      "type": "CUSTOM",
+      "color": "#15935f",
+      "transparency": -25400,
+      "inactiveColor": "#a.492f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 126,
+      "name": "Custom56",
+      "type": "CUSTOM",
+      "color": "#008080",
+      "transparency": -25400,
+      "inactiveColor": "#004040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 127,
+      "name": "Custom57",
+      "type": "CUSTOM",
+      "color": "#800080",
+      "transparency": -25400,
+      "inactiveColor": "#400040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 128,
+      "name": "Custom58",
+      "type": "CUSTOM",
+      "color": "#9966ff",
+      "transparency": -25400,
+      "inactiveColor": "#4c337f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 129,
+      "name": "Custom59",
+      "type": "CUSTOM",
+      "color": "#00cc66",
+      "transparency": -25400,
+      "inactiveColor": "#006633",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 130,
+      "name": "Custom60",
+      "type": "CUSTOM",
+      "color": "#70dbfa",
+      "transparency": -25400,
+      "inactiveColor": "#386d7d",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 131,
+      "name": "Custom61",
+      "type": "CUSTOM",
+      "color": "#bc8e00",
+      "transparency": -25400,
+      "inactiveColor": "#5e4700",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 132,
+      "name": "Custom62",
+      "type": "CUSTOM",
+      "color": "#00ff00",
+      "transparency": -25400,
+      "inactiveColor": "#007f00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 133,
+      "name": "Custom63",
+      "type": "CUSTOM",
+      "color": "#008000",
+      "transparency": -25400,
+      "inactiveColor": "#004000",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 134,
+      "name": "Custom64",
+      "type": "CUSTOM",
+      "color": "#999966",
+      "transparency": -25400,
+      "inactiveColor": "#4c4c33",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 135,
+      "name": "Custom65",
+      "type": "CUSTOM",
+      "color": "#9069e9",
+      "transparency": -25400,
+      "inactiveColor": "#483474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 136,
+      "name": "Custom66",
+      "type": "CUSTOM",
+      "color": "#6969e9",
+      "transparency": -25400,
+      "inactiveColor": "#343474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 137,
+      "name": "Custom67",
+      "type": "CUSTOM",
+      "color": "#4564d7",
+      "transparency": -25400,
+      "inactiveColor": "#22326b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 138,
+      "name": "Custom68",
+      "type": "CUSTOM",
+      "color": "#215da1",
+      "transparency": -25400,
+      "inactiveColor": "#102e50",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 139,
+      "name": "Custom69",
+      "type": "CUSTOM",
+      "color": "#45b4e3",
+      "transparency": -25400,
+      "inactiveColor": "#225a71",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 140,
+      "name": "Custom70",
+      "type": "CUSTOM",
+      "color": "#23999d",
+      "transparency": -25400,
+      "inactiveColor": "#114c4e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 141,
+      "name": "Custom71",
+      "type": "CUSTOM",
+      "color": "#2b937e",
+      "transparency": -25400,
+      "inactiveColor": "#15493f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 142,
+      "name": "Custom72",
+      "type": "CUSTOM",
+      "color": "#5a8a80",
+      "transparency": -25400,
+      "inactiveColor": "#2d4540",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 143,
+      "name": "Custom73",
+      "type": "CUSTOM",
+      "color": "#0c715d",
+      "transparency": -25400,
+      "inactiveColor": "#06382e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 144,
+      "name": "Custom74",
+      "type": "CUSTOM",
+      "color": "#39503f",
+      "transparency": -25400,
+      "inactiveColor": "#1c281f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 145,
+      "name": "Custom75",
+      "type": "CUSTOM",
+      "color": "#728978",
+      "transparency": -25400,
+      "inactiveColor": "#39443c",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 146,
+      "name": "Custom76",
+      "type": "CUSTOM",
+      "color": "#c3ecce",
+      "transparency": -25400,
+      "inactiveColor": "#617667",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 147,
+      "name": "Custom77",
+      "type": "CUSTOM",
+      "color": "#43ae5f",
+      "transparency": -25400,
+      "inactiveColor": "#21572f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 148,
+      "name": "Custom78",
+      "type": "CUSTOM",
+      "color": "#8000bc",
+      "transparency": -25400,
+      "inactiveColor": "#40005e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 149,
+      "name": "Custom79",
+      "type": "CUSTOM",
+      "color": "#3535ff",
+      "transparency": -25400,
+      "inactiveColor": "#1a1a7f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 150,
+      "name": "Custom80",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 151,
+      "name": "Custom81",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 152,
+      "name": "Custom82",
+      "type": "CUSTOM",
+      "color": "#ffffaa",
+      "transparency": -25400,
+      "inactiveColor": "#7f7f55",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 153,
+      "name": "Custom83",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 154,
+      "name": "Custom84",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 155,
+      "name": "Custom85",
+      "type": "CUSTOM",
+      "color": "#00b400",
+      "transparency": -25400,
+      "inactiveColor": "#005a00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 156,
+      "name": "Custom86",
+      "type": "CUSTOM",
+      "color": "#000080",
+      "transparency": -25400,
+      "inactiveColor": "#000040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 157,
+      "name": "Custom87",
+      "type": "CUSTOM",
+      "color": "#15935f",
+      "transparency": -25400,
+      "inactiveColor": "#a.492f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 158,
+      "name": "Custom88",
+      "type": "CUSTOM",
+      "color": "#008080",
+      "transparency": -25400,
+      "inactiveColor": "#004040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 159,
+      "name": "Custom89",
+      "type": "CUSTOM",
+      "color": "#800080",
+      "transparency": -25400,
+      "inactiveColor": "#400040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 160,
+      "name": "Custom90",
+      "type": "CUSTOM",
+      "color": "#9966ff",
+      "transparency": -25400,
+      "inactiveColor": "#4c337f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 161,
+      "name": "Custom91",
+      "type": "CUSTOM",
+      "color": "#00cc66",
+      "transparency": -25400,
+      "inactiveColor": "#006633",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 162,
+      "name": "Custom92",
+      "type": "CUSTOM",
+      "color": "#70dbfa",
+      "transparency": -25400,
+      "inactiveColor": "#386d7d",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 163,
+      "name": "Custom93",
+      "type": "CUSTOM",
+      "color": "#bc8e00",
+      "transparency": -25400,
+      "inactiveColor": "#5e4700",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 164,
+      "name": "Custom94",
+      "type": "CUSTOM",
+      "color": "#00ff00",
+      "transparency": -25400,
+      "inactiveColor": "#007f00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 165,
+      "name": "Custom95",
+      "type": "CUSTOM",
+      "color": "#008000",
+      "transparency": -25400,
+      "inactiveColor": "#004000",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 166,
+      "name": "Custom96",
+      "type": "CUSTOM",
+      "color": "#999966",
+      "transparency": -25400,
+      "inactiveColor": "#4c4c33",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 167,
+      "name": "Custom97",
+      "type": "CUSTOM",
+      "color": "#9069e9",
+      "transparency": -25400,
+      "inactiveColor": "#483474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 168,
+      "name": "Custom98",
+      "type": "CUSTOM",
+      "color": "#6969e9",
+      "transparency": -25400,
+      "inactiveColor": "#343474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 169,
+      "name": "Custom99",
+      "type": "CUSTOM",
+      "color": "#4564d7",
+      "transparency": -25400,
+      "inactiveColor": "#22326b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 170,
+      "name": "Custom100",
+      "type": "CUSTOM",
+      "color": "#215da1",
+      "transparency": -25400,
+      "inactiveColor": "#102e50",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 171,
+      "name": "Custom101",
+      "type": "CUSTOM",
+      "color": "#45b4e3",
+      "transparency": -25400,
+      "inactiveColor": "#225a71",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 172,
+      "name": "Custom102",
+      "type": "CUSTOM",
+      "color": "#23999d",
+      "transparency": -25400,
+      "inactiveColor": "#114c4e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 173,
+      "name": "Custom103",
+      "type": "CUSTOM",
+      "color": "#2b937e",
+      "transparency": -25400,
+      "inactiveColor": "#15493f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 174,
+      "name": "Custom104",
+      "type": "CUSTOM",
+      "color": "#5a8a80",
+      "transparency": -25400,
+      "inactiveColor": "#2d4540",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 175,
+      "name": "Custom105",
+      "type": "CUSTOM",
+      "color": "#0c715d",
+      "transparency": -25400,
+      "inactiveColor": "#06382e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 176,
+      "name": "Custom106",
+      "type": "CUSTOM",
+      "color": "#39503f",
+      "transparency": -25400,
+      "inactiveColor": "#1c281f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 177,
+      "name": "Custom107",
+      "type": "CUSTOM",
+      "color": "#728978",
+      "transparency": -25400,
+      "inactiveColor": "#39443c",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 178,
+      "name": "Custom108",
+      "type": "CUSTOM",
+      "color": "#c3ecce",
+      "transparency": -25400,
+      "inactiveColor": "#617667",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 179,
+      "name": "Custom109",
+      "type": "CUSTOM",
+      "color": "#43ae5f",
+      "transparency": -25400,
+      "inactiveColor": "#21572f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 180,
+      "name": "Custom110",
+      "type": "CUSTOM",
+      "color": "#8000bc",
+      "transparency": -25400,
+      "inactiveColor": "#40005e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 181,
+      "name": "Custom111",
+      "type": "CUSTOM",
+      "color": "#3535ff",
+      "transparency": -25400,
+      "inactiveColor": "#1a1a7f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 182,
+      "name": "Custom112",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 183,
+      "name": "Custom113",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 184,
+      "name": "Custom114",
+      "type": "CUSTOM",
+      "color": "#ffffaa",
+      "transparency": -25400,
+      "inactiveColor": "#7f7f55",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 185,
+      "name": "Custom115",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 186,
+      "name": "Custom116",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 187,
+      "name": "Custom117",
+      "type": "CUSTOM",
+      "color": "#00b400",
+      "transparency": -25400,
+      "inactiveColor": "#005a00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 188,
+      "name": "Custom118",
+      "type": "CUSTOM",
+      "color": "#000080",
+      "transparency": -25400,
+      "inactiveColor": "#000040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 189,
+      "name": "Custom119",
+      "type": "CUSTOM",
+      "color": "#15935f",
+      "transparency": -25400,
+      "inactiveColor": "#a.492f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 190,
+      "name": "Custom120",
+      "type": "CUSTOM",
+      "color": "#008080",
+      "transparency": -25400,
+      "inactiveColor": "#004040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 191,
+      "name": "Custom121",
+      "type": "CUSTOM",
+      "color": "#800080",
+      "transparency": -25400,
+      "inactiveColor": "#400040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 192,
+      "name": "Custom122",
+      "type": "CUSTOM",
+      "color": "#9966ff",
+      "transparency": -25400,
+      "inactiveColor": "#4c337f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 193,
+      "name": "Custom123",
+      "type": "CUSTOM",
+      "color": "#00cc66",
+      "transparency": -25400,
+      "inactiveColor": "#006633",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 194,
+      "name": "Custom124",
+      "type": "CUSTOM",
+      "color": "#70dbfa",
+      "transparency": -25400,
+      "inactiveColor": "#386d7d",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 195,
+      "name": "Custom125",
+      "type": "CUSTOM",
+      "color": "#bc8e00",
+      "transparency": -25400,
+      "inactiveColor": "#5e4700",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 196,
+      "name": "Custom126",
+      "type": "CUSTOM",
+      "color": "#00ff00",
+      "transparency": -25400,
+      "inactiveColor": "#007f00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 197,
+      "name": "Custom127",
+      "type": "CUSTOM",
+      "color": "#008000",
+      "transparency": -25400,
+      "inactiveColor": "#004000",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 198,
+      "name": "Custom128",
+      "type": "CUSTOM",
+      "color": "#999966",
+      "transparency": -25400,
+      "inactiveColor": "#4c4c33",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 199,
+      "name": "Custom129",
+      "type": "CUSTOM",
+      "color": "#9069e9",
+      "transparency": -25400,
+      "inactiveColor": "#483474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 200,
+      "name": "Custom130",
+      "type": "CUSTOM",
+      "color": "#6969e9",
+      "transparency": -25400,
+      "inactiveColor": "#343474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 201,
+      "name": "Custom131",
+      "type": "CUSTOM",
+      "color": "#4564d7",
+      "transparency": -25400,
+      "inactiveColor": "#22326b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 202,
+      "name": "Custom132",
+      "type": "CUSTOM",
+      "color": "#215da1",
+      "transparency": -25400,
+      "inactiveColor": "#102e50",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 203,
+      "name": "Custom133",
+      "type": "CUSTOM",
+      "color": "#45b4e3",
+      "transparency": -25400,
+      "inactiveColor": "#225a71",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 204,
+      "name": "Custom134",
+      "type": "CUSTOM",
+      "color": "#23999d",
+      "transparency": -25400,
+      "inactiveColor": "#114c4e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 205,
+      "name": "Custom135",
+      "type": "CUSTOM",
+      "color": "#2b937e",
+      "transparency": -25400,
+      "inactiveColor": "#15493f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 206,
+      "name": "Custom136",
+      "type": "CUSTOM",
+      "color": "#5a8a80",
+      "transparency": -25400,
+      "inactiveColor": "#2d4540",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 207,
+      "name": "Custom137",
+      "type": "CUSTOM",
+      "color": "#0c715d",
+      "transparency": -25400,
+      "inactiveColor": "#06382e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 208,
+      "name": "Custom138",
+      "type": "CUSTOM",
+      "color": "#39503f",
+      "transparency": -25400,
+      "inactiveColor": "#1c281f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 209,
+      "name": "Custom139",
+      "type": "CUSTOM",
+      "color": "#728978",
+      "transparency": -25400,
+      "inactiveColor": "#39443c",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 210,
+      "name": "Custom140",
+      "type": "CUSTOM",
+      "color": "#c3ecce",
+      "transparency": -25400,
+      "inactiveColor": "#617667",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 211,
+      "name": "Custom141",
+      "type": "CUSTOM",
+      "color": "#43ae5f",
+      "transparency": -25400,
+      "inactiveColor": "#21572f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 212,
+      "name": "Custom142",
+      "type": "CUSTOM",
+      "color": "#8000bc",
+      "transparency": -25400,
+      "inactiveColor": "#40005e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 213,
+      "name": "Custom143",
+      "type": "CUSTOM",
+      "color": "#3535ff",
+      "transparency": -25400,
+      "inactiveColor": "#1a1a7f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 214,
+      "name": "Custom144",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 215,
+      "name": "Custom145",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 216,
+      "name": "Custom146",
+      "type": "CUSTOM",
+      "color": "#ffffaa",
+      "transparency": -25400,
+      "inactiveColor": "#7f7f55",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 217,
+      "name": "Custom147",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 218,
+      "name": "Custom148",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 219,
+      "name": "Custom149",
+      "type": "CUSTOM",
+      "color": "#00b400",
+      "transparency": -25400,
+      "inactiveColor": "#005a00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 220,
+      "name": "Custom150",
+      "type": "CUSTOM",
+      "color": "#000080",
+      "transparency": -25400,
+      "inactiveColor": "#000040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 221,
+      "name": "Custom151",
+      "type": "CUSTOM",
+      "color": "#15935f",
+      "transparency": -25400,
+      "inactiveColor": "#a.492f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 222,
+      "name": "Custom152",
+      "type": "CUSTOM",
+      "color": "#008080",
+      "transparency": -25400,
+      "inactiveColor": "#004040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 223,
+      "name": "Custom153",
+      "type": "CUSTOM",
+      "color": "#800080",
+      "transparency": -25400,
+      "inactiveColor": "#400040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 224,
+      "name": "Custom154",
+      "type": "CUSTOM",
+      "color": "#9966ff",
+      "transparency": -25400,
+      "inactiveColor": "#4c337f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 225,
+      "name": "Custom155",
+      "type": "CUSTOM",
+      "color": "#00cc66",
+      "transparency": -25400,
+      "inactiveColor": "#006633",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 226,
+      "name": "Custom156",
+      "type": "CUSTOM",
+      "color": "#70dbfa",
+      "transparency": -25400,
+      "inactiveColor": "#386d7d",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 227,
+      "name": "Custom157",
+      "type": "CUSTOM",
+      "color": "#bc8e00",
+      "transparency": -25400,
+      "inactiveColor": "#5e4700",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 228,
+      "name": "Custom158",
+      "type": "CUSTOM",
+      "color": "#00ff00",
+      "transparency": -25400,
+      "inactiveColor": "#007f00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 229,
+      "name": "Custom159",
+      "type": "CUSTOM",
+      "color": "#008000",
+      "transparency": -25400,
+      "inactiveColor": "#004000",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 230,
+      "name": "Custom160",
+      "type": "CUSTOM",
+      "color": "#999966",
+      "transparency": -25400,
+      "inactiveColor": "#4c4c33",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 231,
+      "name": "Custom161",
+      "type": "CUSTOM",
+      "color": "#9069e9",
+      "transparency": -25400,
+      "inactiveColor": "#483474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 232,
+      "name": "Custom162",
+      "type": "CUSTOM",
+      "color": "#6969e9",
+      "transparency": -25400,
+      "inactiveColor": "#343474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 233,
+      "name": "Custom163",
+      "type": "CUSTOM",
+      "color": "#4564d7",
+      "transparency": -25400,
+      "inactiveColor": "#22326b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 234,
+      "name": "Custom164",
+      "type": "CUSTOM",
+      "color": "#215da1",
+      "transparency": -25400,
+      "inactiveColor": "#102e50",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 235,
+      "name": "Custom165",
+      "type": "CUSTOM",
+      "color": "#45b4e3",
+      "transparency": -25400,
+      "inactiveColor": "#225a71",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 236,
+      "name": "Custom166",
+      "type": "CUSTOM",
+      "color": "#23999d",
+      "transparency": -25400,
+      "inactiveColor": "#114c4e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 237,
+      "name": "Custom167",
+      "type": "CUSTOM",
+      "color": "#2b937e",
+      "transparency": -25400,
+      "inactiveColor": "#15493f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 238,
+      "name": "Custom168",
+      "type": "CUSTOM",
+      "color": "#5a8a80",
+      "transparency": -25400,
+      "inactiveColor": "#2d4540",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 239,
+      "name": "Custom169",
+      "type": "CUSTOM",
+      "color": "#0c715d",
+      "transparency": -25400,
+      "inactiveColor": "#06382e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 240,
+      "name": "Custom170",
+      "type": "CUSTOM",
+      "color": "#39503f",
+      "transparency": -25400,
+      "inactiveColor": "#1c281f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 241,
+      "name": "Custom171",
+      "type": "CUSTOM",
+      "color": "#728978",
+      "transparency": -25400,
+      "inactiveColor": "#39443c",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 242,
+      "name": "Custom172",
+      "type": "CUSTOM",
+      "color": "#c3ecce",
+      "transparency": -25400,
+      "inactiveColor": "#617667",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 243,
+      "name": "Custom173",
+      "type": "CUSTOM",
+      "color": "#43ae5f",
+      "transparency": -25400,
+      "inactiveColor": "#21572f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 244,
+      "name": "Custom174",
+      "type": "CUSTOM",
+      "color": "#8000bc",
+      "transparency": -25400,
+      "inactiveColor": "#40005e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 245,
+      "name": "Custom175",
+      "type": "CUSTOM",
+      "color": "#3535ff",
+      "transparency": -25400,
+      "inactiveColor": "#1a1a7f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 246,
+      "name": "Custom176",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 247,
+      "name": "Custom177",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 248,
+      "name": "Custom178",
+      "type": "CUSTOM",
+      "color": "#ffffaa",
+      "transparency": -25400,
+      "inactiveColor": "#7f7f55",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 249,
+      "name": "Custom179",
+      "type": "CUSTOM",
+      "color": "#99842f",
+      "transparency": -25400,
+      "inactiveColor": "#4c4217",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 250,
+      "name": "Custom180",
+      "type": "CUSTOM",
+      "color": "#2e4756",
+      "transparency": -25400,
+      "inactiveColor": "#17232b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 251,
+      "name": "Custom181",
+      "type": "CUSTOM",
+      "color": "#00b400",
+      "transparency": -25400,
+      "inactiveColor": "#005a00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 252,
+      "name": "Custom182",
+      "type": "CUSTOM",
+      "color": "#000080",
+      "transparency": -25400,
+      "inactiveColor": "#000040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 253,
+      "name": "Custom183",
+      "type": "CUSTOM",
+      "color": "#15935f",
+      "transparency": -25400,
+      "inactiveColor": "#a.492f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 254,
+      "name": "Custom184",
+      "type": "CUSTOM",
+      "color": "#008080",
+      "transparency": -25400,
+      "inactiveColor": "#004040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 255,
+      "name": "Custom185",
+      "type": "CUSTOM",
+      "color": "#800080",
+      "transparency": -25400,
+      "inactiveColor": "#400040",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 256,
+      "name": "Custom186",
+      "type": "CUSTOM",
+      "color": "#9966ff",
+      "transparency": -25400,
+      "inactiveColor": "#4c337f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 257,
+      "name": "Custom187",
+      "type": "CUSTOM",
+      "color": "#00cc66",
+      "transparency": -25400,
+      "inactiveColor": "#006633",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 258,
+      "name": "Custom188",
+      "type": "CUSTOM",
+      "color": "#70dbfa",
+      "transparency": -25400,
+      "inactiveColor": "#386d7d",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 259,
+      "name": "Custom189",
+      "type": "CUSTOM",
+      "color": "#bc8e00",
+      "transparency": -25400,
+      "inactiveColor": "#5e4700",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 260,
+      "name": "Custom190",
+      "type": "CUSTOM",
+      "color": "#00ff00",
+      "transparency": -25400,
+      "inactiveColor": "#007f00",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 261,
+      "name": "Custom191",
+      "type": "CUSTOM",
+      "color": "#008000",
+      "transparency": -25400,
+      "inactiveColor": "#004000",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 262,
+      "name": "Custom192",
+      "type": "CUSTOM",
+      "color": "#999966",
+      "transparency": -25400,
+      "inactiveColor": "#4c4c33",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 263,
+      "name": "Custom193",
+      "type": "CUSTOM",
+      "color": "#9069e9",
+      "transparency": -25400,
+      "inactiveColor": "#483474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 264,
+      "name": "Custom194",
+      "type": "CUSTOM",
+      "color": "#6969e9",
+      "transparency": -25400,
+      "inactiveColor": "#343474",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 265,
+      "name": "Custom195",
+      "type": "CUSTOM",
+      "color": "#4564d7",
+      "transparency": -25400,
+      "inactiveColor": "#22326b",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 266,
+      "name": "Custom196",
+      "type": "CUSTOM",
+      "color": "#215da1",
+      "transparency": -25400,
+      "inactiveColor": "#102e50",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 267,
+      "name": "Custom197",
+      "type": "CUSTOM",
+      "color": "#45b4e3",
+      "transparency": -25400,
+      "inactiveColor": "#225a71",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 268,
+      "name": "Custom198",
+      "type": "CUSTOM",
+      "color": "#23999d",
+      "transparency": -25400,
+      "inactiveColor": "#114c4e",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 269,
+      "name": "Custom199",
+      "type": "CUSTOM",
+      "color": "#2b937e",
+      "transparency": -25400,
+      "inactiveColor": "#15493f",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 270,
+      "name": "Custom200",
+      "type": "CUSTOM",
+      "color": "#5a8a80",
+      "transparency": -25400,
+      "inactiveColor": "#2d4540",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    },
+    {
+      "id": 361,
+      "name": "Dielectric1",
+      "type": "OTHER",
+      "color": "#000000",
+      "transparency": -25400,
+      "inactiveColor": "#000000",
+      "inactiveTransparency": -12700,
+      "layerStatus": 0,
+      "locked": false
+    }
+  ],
+  "schDrc": [],
+  "schStrict": true,
+  "drc": [],
+  "pcbStrict": true,
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "sha256": {
+    "JLCEDA.net": "316944762fc9aa2576be1ab59ed7af664ea49c8fd369848c6381150dfdc83f52",
+    "Protel2.net": "f5836df2294060d94c079e18a345aef60ecf68af0d39f210bf7c6fec1e81ab6c",
+    "default.csv": "af2d21a2b789d0dbd87b1de5e65ffa61b0a376bf23208d71f5dcd9996a20a907",
+    "bom.csv": "1a78a67ee1419fcb4b02f3aeec0abd2f4a9470de824b7efd5116c31a6fe43aa0",
+    "pnp.csv": "baf5e468fe9196e9a9b62e546f5e6e8d1345ca22e34faaddf21d71afe4e3f98d",
+    "mil.csv": "b96bbff536dfbb6027c52ef36ea02d2e2a794cb3ef3120e392a3eff4883aa7cd",
+    "gerber.zip": "2600e001b9f3eb37b0e671969b117a7fe28c8918a3f4721415a274b577aa9f88"
+  }
+}

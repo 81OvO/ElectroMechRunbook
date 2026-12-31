@@ -331,6 +331,34 @@ def _verify(plan):
         raise ValueError("计划未通过 plan-v2 输入检查，请单独运行 plan 核对格式、渠道及组合数") from None
 
 
+def _fingerprint(code, offer, unit, tiers):
+    # 检出误改、串料或档位漂移。原表摘要由导入者留存复核，这里不证明来源真实。
+    fields = {k: v for k, v in offer.items() if k != "reference"}
+    raw = json.dumps([code, fields, unit, tiers], sort_keys=True, separators=(",", ":"))
+    return sha256(raw.encode("ascii")).hexdigest()
+
+
+def validate_reference(code, offer):
+    ref = offer["reference"]
+    error = "国内报价参考字段不一致，请从核价原表重新导入"
+    if not isinstance(ref, dict) or set(ref) != {"unit", "tiers", "sha256"}:
+        raise ValueError(error)
+    unit, tiers = ref["unit"], ref["tiers"]
+    if (unit not in ("CNY", "fen") or not isinstance(tiers, list)
+            or ref["sha256"] != _fingerprint(code, offer, unit, tiers)
+            or not re.fullmatch(r"C[0-9]+", offer["sku"])
+            or _domestic_store(offer["store"]) != offer["store"]):
+        raise ValueError(error)
+    source = re.fullmatch(r"(live|snapshot|verified_order) ([0-9-]+) 国内 CNY 用户声明 SHA256 [a-f0-9]{64}",
+                          offer["source"])
+    if (not source or source[2] != offer["quoted_on"]
+            or (offer["state"] not in ("quote", "out") and source[1] != "verified_order")):
+        raise ValueError(error)
+    key = "tiers_yuan" if unit == "CNY" else "tiers"
+    if _prices({key: tiers}, offer["moq"], offer["pack"]) != (offer["tiers"], tiers, unit):
+        raise ValueError(error)
+
+
 def _merge(plan, quotes, digest):
     # 先核对整份计划，防止未匹配旧行或备选渠道借用国际站供货及运费。
     _check_source(plan["source"])
@@ -363,6 +391,8 @@ def _merge(plan, quotes, digest):
                 "valid_until", "store", "package")
         offer = {key: q[key] for key in keys}
         offer.update(sku=sku, source=f"{q['source_status']} {q['quoted_on']} 国内 CNY 用户声明 SHA256 {digest}")
+        unit, tiers = q["original_unit"], q["original_tiers"]
+        offer["reference"] = dict(unit=unit, tiers=tiers, sha256=_fingerprint(code, offer, unit, tiers))
         offers.append(offer)
         plan["shipping_fen"].setdefault(store, None)
         if q["available"] is None:
@@ -407,6 +437,6 @@ def run(args):
         "as_of": plan["as_of"], "费用状态": report["费用状态"], "阻塞": report["阻塞"],
         "market": "domestic", "currency": "CNY",
         "说明": "仅按用户声明导入，缺省国内立创商城、人民币，未联网核实。保留计划核价日、其他国内渠道及已填运费，请另核。"
-              "草案按每型号一件。缺价或非整数分不计价。不确认订单、到货或放行。",
+              "草案按每型号一件。严格核价不计缺价或非整数分。plan --estimate 可按原始精度参考估算。不确认订单、到货或放行。",
     }
 

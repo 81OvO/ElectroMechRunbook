@@ -136,6 +136,16 @@ WPT 是 WM 的父版。WM 的 `save.source_project` 绑定 WPT，`pre_save` 记�
 
 WM 全装 23 件。WU 与 WD 各装 20 件，实装 BOM、派装和全量坐标应相同。不能拿 WM 的全装清单当作撤装对照。按实例撤 Q2、R8、C7 的采购与机贴，保留全量位置、AUX、原针位、阻焊和实铜。单路固件应停采 PA1，保持模拟高阻且不启上下拉。逐盘检查 Q2.E1、Q2.E2、Q2.C、R8.1、R8.2、C7.1、C7.2，确认七处留铜无膏，共用模板的 Q1、R5、C5 仍照常印膏。
 
+**撤装后怎样读电路原报？** 先用 [`circuit`](circuit.md) 比较 WM、WU 和 WD 的同版网表与 BOM。
+
+```console
+python -B -X utf8 emr.py circuit examples/WM/native/JLCEDA.net --bom examples/WM/native/bom.csv
+python -B -X utf8 emr.py circuit examples/WU/native/JLCEDA.net --bom examples/WU/native/bom.csv
+python -B -X utf8 emr.py circuit examples/WD/native/JLCEDA.net --bom examples/WD/native/bom.csv
+```
+
+WM 的 AUX 接四个引脚。WU、WD 撤下 Q2、R8、C7，AUX 在实装态只剩 U1.8，网表也没有把它显式标成 NC。两版均保留 `FLOATING_NET` 硬缺陷（`error`，退出 1），禁印修正不会改变该结果。单独复核该版固件是否停采 PA1、保持模拟高阻并禁用上下拉。网表无法证明固件配置正确或错误。其余未标 NC 的空脚、KEY_N 和 NRST 的偏置提示要分别核对。
+
 先检查混入另一版膏层是否触发版本或摘要错误。再用同版撤装未禁印的对照复查七窗。另作两组只读注错，均撤去 F1.1 的窗，在 Q2.E2 中心分别按原尺寸平移、按匹配的小光圈替换。两者总数仍为 75。必须查漏印、受影响的每个禁印盘、与其他窗的重叠及越窗。修正回到工程副本，重开后整批重导，留原始失败。
 
 下表每次都把 F1.1 的 5.607 mm² 原窗从 (18.185,10) 移走，在 (49.225,25.45) 另作一窗。两次都和其余 74 窗无面积重叠。“盘外”按元件铜盘计算，未扣走线。“开口外”按阻焊开口计算。原尺寸平移连总面积也不变。
