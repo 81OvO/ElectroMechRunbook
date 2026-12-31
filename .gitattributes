@@ -19,3 +19,12 @@ examples/** -text !eol
 /emrgeo/general.py -text !eol
 /emrgeo/plots.py -text !eol
 /tests/test_general_geometry.py -text !eol
+/docs/active.md -text !eol
+/docs/interactive.md -text !eol
+/interactive.css -text !eol
+/interactive.js -text !eol
+/interactive.py -text !eol
+/interactive_view.py -text !eol
+/tests/test_active.py -text !eol
+/tests/test_active_geo.py -text !eol
+/tests/test_interactive.py -text !eol

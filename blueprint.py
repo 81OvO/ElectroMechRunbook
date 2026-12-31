@@ -67,7 +67,8 @@ def compile_board(b):
         require(all(x < y for x, y in zip(lo, hi)), "分区为空")
     refs, nets, ids, positions = set(), set(), set(), set()
     for c in b["parts"]:
-        fields(c, ["ref", "at", "layer", "angle", "nets"], ["zone", "lcsc", "pads", "value", "footprint"])
+        fields(c, ["ref", "at", "layer", "angle", "nets"],
+               ["zone", "lcsc", "pads", "value", "footprint", "terminals"])
         ref = label(c["ref"])
         require(re.fullmatch(r"[A-Za-z]+[1-9][0-9]*", ref) and ref not in refs, "位号错误或重复")
         refs.add(ref)
@@ -84,6 +85,14 @@ def compile_board(b):
         for pin, net in c["nets"].items():
             label(pin)
             nets.add(label(net))
+        if "terminals" in c:
+            terminals = c["terminals"]
+            require(type(terminals) is dict and terminals.keys() == c["nets"].keys(),
+                    "端子表必须覆盖全部脚号 " + ref)
+            for pin, entry in terminals.items():
+                fields(entry, ["name", "net"])
+                label(entry["name"])
+                require(entry["net"] == c["nets"][pin], "端子网络或极性不符 " + ref + "." + pin)
         if "lcsc" in c:
             require(re.fullmatch(r"C[1-9][0-9]{0,14}", label(c["lcsc"])), "无效 C 编号")
         if "footprint" in c:
@@ -135,7 +144,8 @@ def preflight(b, out):
         props = {"Designator": p["ref"], "Footprint": p.get("footprint",""), "Name": p.get("lcsc", "standard"),
                  "Value": p.get("value", ""), "EMR_Fitted": "yes", "Add into BOM": "yes"}
         components[p["ref"]] = dict(props=props, pinInfoMap={
-            pin: dict(number=pin, net=net) for pin, net in p["nets"].items()})
+            pin: dict(number=pin, net=net, name=p.get("terminals", {}).get(pin, {}).get("name"))
+            for pin, net in p["nets"].items()})
     path = out/"preflight.net"
     write(path, dict(version="2.0.0", components=components))
     import csv

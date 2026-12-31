@@ -1,0 +1,39 @@
+{
+  "cavity": [
+    -1,
+    -1,
+    41,
+    25
+  ],
+  "wall": 1.5,
+  "top": 8,
+  "bottom": 3,
+  "allowance": 0.2,
+  "openings": [
+    {
+      "ref": "J1",
+      "wall": "south",
+      "u": 20,
+      "z": 2,
+      "w": 9,
+      "h": 5.8,
+      "radius": 0.5,
+      "plug": {
+        "w": 7,
+        "h": 5,
+        "reach": 3
+      }
+    }
+  ],
+  "posts": [
+    {
+      "hole": "H1",
+      "x": 4,
+      "y": 4,
+      "diameter": 4,
+      "bolt": 3,
+      "flange": 5,
+      "keepout": 0.3
+    }
+  ]
+}

@@ -190,6 +190,23 @@ def strict(r):
             and r["ratlines"] == {"total": 0, "hasMore": False, "items": []})
 
 
+def check_terminals(parts, netlist, pcb):
+    """Verify the symbol names, all terminal nets and the physical pads independently."""
+    exported = list(netlist["components"].values())
+    for part in parts:
+        if "terminals" not in part:
+            continue
+        ref = part["ref"]
+        component, = (r for r in exported if r["props"]["Designator"] == ref)
+        pins = list(component["pinInfoMap"].values())
+        actual = {str(p["number"]): {"name": str(p["name"]), "net": p["net"]} for p in pins}
+        require(len(actual) == len(pins) and actual == part["terminals"], "网表端子不符 " + ref)
+        placed, = (r for r in pcb if r["ref"] == ref)
+        pads = placed["pins"]
+        require(len(pads) == len(actual) and {str(p[0]): p[1] for p in pads} == part["nets"],
+                "实板端子不符 " + ref)
+
+
 def check_library(project, plan, save, reopen):
     from emrgeo.discovery import discover
     b = discover(project)
@@ -264,6 +281,8 @@ def produce(out, source, plan, result):
         write(out/(cmd[0]+".json"), report)
         verdicts[cmd[0]] = report["status"]
     if not source:
+        for directory, snapshot in ((parent, save), (native, reopen)):
+            check_terminals(plan["parts"], json.loads((directory/"JLCEDA.net").read_bytes()), snapshot["pcb"])
         check_library(native/"project", plan, save, reopen)
         require(all(any(p["id"] == k and p["locked"] for p in reopen["lines"]) for k in locks["tracks"])
                 and all(any(p["ref"] == k and p["locked"] for p in reopen["pcb"]) for k in plan["locks"]["refs"]),

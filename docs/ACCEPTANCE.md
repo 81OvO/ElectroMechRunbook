@@ -1,4 +1,10 @@
-# 0.6.0 目标、证据与未覆盖项
+# 0.7.0 目标、证据与未覆盖项
+
+## 板壳、审图和有源板
+
+- [板壳检查](mech.md)要同时复查正常样本、开孔偏移、换件撞盖和孔柱错位。按位号比对毫米差值，分开记录缺失参数与已确认干涉。俯视和剖面只覆盖输入定义的几何范围。
+- 按板壳示例生成 moved.json，移位反例预期退出 1。运行 `python -B -X utf8 emr.py report --interactive --mech moved.json --output review.html`，离线打开[交互报告](interactive.md)检查偏移位号。另按图层和成本示例切换母版、改版和叠加显示，核对图层、缺陷位置、规则筛选与套数和良率试算。叠图只显示顶面铜、阻焊、锡膏、丝印和钻孔，底面另查制造文件。默认静态页继续禁用脚本。
+- [有源板](active.md)按原生建板、连通关系、电路规则和配壳分别核查。本例保存与重开后的图板严检均通过，独立格式诊断均未通过。铜、阻焊与膏层存在微差。板壳检查有一项异形焊盘铜边警告，交互报告仍需人工复核。图框含编辑器附带署名与邮箱，工程和导出仅留本地。费用按合成条件试算，未核真实报价、供货、保护能力或实物功能。
 
 ## 蓝图、原生工程和制造文件
 
@@ -12,14 +18,17 @@
 
 先查[通用几何与改版](general-geometry.md)和[电路语义](circuit.md)。同一设计要分别保留网表与 BOM、几何层与钻孔、父子版与锁定规范的原报和退出码。未识别层、网络、电源角色或装配信息按缺口记录。下文各代演练的固定样本范围仅适用于对应入口。
 
-在 Python 3.12 和几何依赖齐备的环境运行 `python -B -X utf8 -m unittest discover -s tests -v`。在中文 Windows 下用 `-X utf8=0` 替换 `-X utf8` 并确认系统默认编码确为 CP936。两组各应保留原有 918 测，加上建板与改版 55 测、供货 54 测，预期各 1,027 项。逐项核对标识，不允许失败、错误或跳过。
+在 Python 3.12 和几何依赖齐备的环境运行 `python -B -X utf8 -m unittest discover -s tests -v`。在中文 Windows 下用 `-X utf8=0` 替换 `-X utf8` 并确认系统默认编码确为 CP936。两种编码各保留原有 1,027 项，新增`test_mech` 75 项、`test_active` 21 项、`test_interactive` 33 项、`test_active_geo` 12 项，每组预期共 1,168 项。逐项核对标识，不允许失败、错误或跳过。
 
-纯标准库在工具根分三次运行，预期合计 454 项。Revision 的 14 项依赖几何库，仅计入全测。
+在工具根依次执行以下纯标准库命令，预期合计 583 项。Revision 的 14 项依赖几何库，仅计入全测。
 
 ~~~console
 python -B -S -X utf8 -m unittest discover -s tests -p "test_supply*.py" -v
 python -B -S -X utf8 -m unittest discover -s tests -p "test_circuit.py" -v
 python -B -S -X utf8 -c "import sys,unittest; sys.path.insert(0,'tests'); unittest.main(module=None,argv=['unittest','-v','test_blueprint.Blueprint'])"
+python -B -S -X utf8 -m unittest discover -s tests -p "test_mech.py" -v
+python -B -S -X utf8 -m unittest discover -s tests -p "test_active.py" -v
+python -B -S -X utf8 -m unittest discover -s tests -p "test_interactive.py" -v
 ~~~
 
 ## 国内供货离线复验

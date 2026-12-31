@@ -11,12 +11,13 @@ from report_svg import drawing
 
 
 _TITLES = {"plan": "费用估算", "guard": "原件与改版保护", "inspect": "同版制造复核",
-           "compare": "跨版差分", "fit": "名义配合", "circuit": "电路语义审查"}
+           "compare": "跨版差分", "fit": "名义配合", "circuit": "电路语义审查", "mech": "板壳协同"}
 _LABEL = {"pass": "通过", "warn": "警告", "unknown": "未核完", "fail": "未通过"}
 _STAGE = {"intake": "资料与严格检查", "metal": "扣钻实铜", "assembly": "装配与开窗",
           "signals": "信号", "current": "孔束工况", "fixture": "合成试片"}
 _SCOPE = {"plan": "仅核计划内限额", "guard": "仅核已登记文件", "inspect": "仅核文件与名义几何",
-          "compare": "仅核两份快照", "fit": "仅核输入尺寸", "circuit": "仅核网表与实装 BOM"}
+          "compare": "仅核两份快照", "fit": "仅核输入尺寸", "circuit": "仅核网表与实装 BOM",
+          "mech": "仅核所给板壳模型"}
 
 
 def _need(valid):
@@ -343,8 +344,16 @@ def _circuit(d):
                   [[d["format"], summary["components"], summary["nets"], summary["error"], summary["warn"]]])
 
 
+def _mech(d):
+    from mech import report_svg
+    svg = report_svg(d)
+    return ('<figure>' + svg + '</figure>' +
+            _table(["项目", "对象", "结论", "测量与待核项"],
+                   [[r["code"], r["ref"], r["status"], r["message"]] for r in d["rules"]]))
+
+
 def _highlight(name, d):
-    if name == "circuit":
+    if name in ("circuit", "mech"):
         return f'硬缺陷 {d["summary"]["error"]} · 提示 {d["summary"]["warn"]}' 
     if name == "plan":
         value = _money(d["含板合计"])
@@ -383,14 +392,14 @@ def _section(name, path):
         d = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_unique)
         json.dumps(d, ensure_ascii=False, allow_nan=False).encode("utf-8")
         _need(isinstance(d, dict) and d["命令"] == name and d.get("release", False) is False)
-        if name == "circuit":
+        if name in ("circuit", "mech"):
             _need({"pass": "通过", "warn": "警告", "error": "未通过"}[d["status"]] == d["检查结果"])
         elif name != "plan":
             _need(_LABEL[d["status"]] == d["检查结果"])
         if name not in ("plan", "fit"):
             _need(d["release"] is False and isinstance(d["issues"], list))
         body = {"plan": _plan, "guard": _guard, "fit": _fit,
-                "inspect": _inspect, "compare": _compare, "circuit": _circuit}[name](d)
+                "inspect": _inspect, "compare": _compare, "circuit": _circuit, "mech": _mech}[name](d)
         body += _findings(d.get("issues", []))
     except (OSError, TypeError, ValueError, KeyError, IndexError, AttributeError, RecursionError) as exc:
         raise ValueError(f"--{name} 需要该命令的有效 UTF-8 JSON 标准输出，"
@@ -403,8 +412,14 @@ def _section(name, path):
 
 
 def run(args):
+    if getattr(args, "interactive", False):
+        from interactive import run as dashboard
+        return dashboard(args)
+    if any(getattr(args, name, None) for name in ("before", "after", "markers", "pricing")):
+        raise ValueError("叠图、定位与批量试算需要 --interactive")
     sections, results, figures, highlights = [], {}, [], {}
-    for name in _TITLES:
+    names = [k for k in _TITLES if k != "mech" or getattr(args, k, None)]
+    for name in names:
         files = getattr(args, name)
         if files:
             if len(files) != 1:
@@ -412,7 +427,7 @@ def run(args):
             results[name], html, highlights[name] = _section(name, files[0])
             sections.append(html)
     if not sections:
-        raise ValueError("至少提供 plan、guard、inspect、compare、fit、circuit 中一类命令的 JSON 输出")
+        raise ValueError("至少提供 plan、guard、inspect、compare、fit、circuit、mech 中一类命令的 JSON 输出")
     for index, path in enumerate(args.svg or [], 1):
         try:
             raw = _read(path)
@@ -426,14 +441,14 @@ def run(args):
                         + "".join(figures) + "</section>")
     blocked = sum(r in ("未通过", "未核完") for r in results.values())
     warnings = sum(r == "警告" for r in results.values())
-    missing = [k for k in _TITLES if k not in results]
+    missing = [k for k in names if k not in results]
     badge = "有阻塞" if blocked else "有警告" if warnings else "已提供项未报阻塞"
     tone = "block" if blocked else "warn" if warnings or missing else "info"
     counts = [(len(results), "已提供报告"), (blocked, "阻塞或未核完"),
               (warnings, "仅警告的报告"), (len(missing), "缺少报告")]
     stats = "".join(f'<div class="stat"><strong>{n}</strong><span>{label}</span></div>' for n, label in counts)
     summary = _table(["命令", "局部结论", "重点", "范围"],
-                     [[k, results.get(k, "未提供"), highlights.get(k, "—"), _SCOPE[k]] for k in _TITLES])
+                     [[k, results.get(k, "未提供"), highlights.get(k, "—"), _SCOPE[k]] for k in names])
     page = f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -454,6 +469,6 @@ def run(args):
     except OSError as exc:
         raise ValueError("无法新建 HTML。请检查父目录和权限，已有文件不覆盖") from exc
     return {"命令": "report", "检查结果": "未通过" if blocked else "警告" if warnings else "通过",
-            "局部结论": results, "未提供": missing, "图数": len(figures),
+            "局部结论": results, "未提供": missing, "图数": len(figures) + int("mech" in results),
             "html_sha256": sha256(data).hexdigest(), "release": False,
             "范围": "已生成 HTML，仅汇总所给报告，不作整案或实物放行。"}, int(bool(blocked))

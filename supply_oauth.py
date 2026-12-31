@@ -343,7 +343,7 @@ def _query(access, codes, qty, delivery, quote, alternatives, limit, by_model):
         return result
 
     info = request("initialize", dict(protocolVersion=_VERSION, capabilities={},
-                                      clientInfo={"name": "EMR", "version": "0.6.0"}))
+                                      clientInfo={"name": "EMR", "version": "0.7.0"}))
     _check(info.get("protocolVersion") in ("2025-06-18", _VERSION))
     headers["MCP-Protocol-Version"] = info["protocolVersion"]
     request("notifications/initialized", {})

@@ -30,7 +30,7 @@ def _supply_parser(parser):
 
 def _args(argv):
     parser = _Parser(description="先用 doctor --no-eda 自检，再分项检查。report 汇总已保存的 JSON。", allow_abbrev=False)
-    parser.add_argument("--version", action="version", version="%(prog)s 0.6.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.7.0")
     commands = parser.add_subparsers(dest="action", required=True)
     for name in ("build", "revise"):
         build = commands.add_parser(name, allow_abbrev=False, help="编译蓝图或保护性改版，默认离线")
@@ -52,10 +52,14 @@ def _args(argv):
     mode.add_argument("--no-eda", action="store_true", help="跳过专业版 CLI 探测")
     mode.add_argument("--cli", help="指定可信的专业版 CLI 可执行文件，仅运行 --help")
     report = commands.add_parser("report", help="汇总已保存的命令输出为离线 HTML", allow_abbrev=False)
-    for name in ("plan", "guard", "inspect", "compare", "fit", "circuit"):
+    for name in ("plan", "guard", "inspect", "compare", "fit", "circuit", "mech"):
         report.add_argument("--" + name, metavar="JSON", type=Path, action="append",
-                            help=f"{name} 的标准输出，非输入清单。六类至少选一类")
+                            help=f"{name} 的标准输出，非输入清单。至少选一类")
     report.add_argument("--svg", type=Path, action="append", help="静态同尺度图，可重复")
+    report.add_argument("--interactive", action="store_true", help="生成离线交互工作台")
+    for option, info in (("before", "母版制造目录"), ("after", "改版或当前制造目录"),
+                         ("markers", "补充定位 JSON"), ("pricing", "批量试算 JSON")):
+        report.add_argument("--" + option, type=Path, action="append", help="仅交互模式，" + info)
     report.add_argument("--output", required=True, type=Path, action="append", metavar="HTML",
                         help="新建 .html 文件，已有文件不覆盖")
     plan = commands.add_parser("plan", help="用候选清单估算费用，含板预算须另核", allow_abbrev=False,
@@ -71,6 +75,11 @@ def _args(argv):
     circuit.add_argument("--bom", required=True, type=Path, help="实装 BOM CSV 或 TSV")
     check.add_argument("--circuit", type=Path, help="附加电路检查，配合 --bom 使用")
     check.add_argument("--bom", type=Path, help="电路检查所用 BOM")
+    check.add_argument("--mech", type=Path, metavar="ENC", help="配合 --project 核对参数化外壳")
+    mech = commands.add_parser("mech", help="离线复核板壳开孔、限高与螺柱", allow_abbrev=False)
+    mech.add_argument("input", type=Path, help="布局提取物 JSON、单板 .eprj3 或 .epcb2")
+    mech.add_argument("--enclosure", required=True, type=Path, help="参数化外壳 JSON")
+    mech.add_argument("--svg", type=Path, help="新建俯视与剖面 .svg")
     source = check.add_mutually_exclusive_group(required=True)
     source.add_argument("--pcb", type=Path, help="用专业版 CLI 校验 .epcb2 文件")
     source.add_argument("--project", type=Path, help="离线核对 .eprj3 工程及同版导出")
@@ -108,6 +117,8 @@ def _args(argv):
         parser.error("--circuit 和 --bom 须成对提供")
     if args.action == "check" and args.project is not None and args.cli is not None:
         parser.error("--project 离线核对，不使用 --cli")
+    if args.action == "check" and args.mech and not args.project:
+        parser.error("--mech 需配合 --project")
     if args.action == "inspect" and args.current is not None:
         if not args.full or len(args.current) != 1:
             parser.error("--current 只能提供一次，且须配合 inspect --full")
@@ -212,7 +223,15 @@ def _cost(args):
         else:
             board = _reconcile(data["bom"], args.pcb, args.cli)
         ok = ok and board["判定"] == "通过"
-    label = "警告" if extra and extra["circuit"]["status"] == "warn" else "通过"
+        if args.mech:
+            from mech import run
+            try:
+                extra["mech"] = run(args.project, args.mech)
+                ok = ok and extra["mech"]["status"] != "error"
+            except (OSError, ValueError, RecursionError, ArithmeticError) as exc:
+                return {"命令": "check", "检查结果": "错误", "原因": str(exc),
+                        "板图对账": board, **extra, **report}, 2
+    label = "警告" if any(r["status"] == "warn" for r in extra.values()) else "通过"
     return {
         "命令": args.action, "检查结果": label if ok else "未通过", **extra,
         "范围": "仅核输入费用与所选对账项，不构成打样或制造放行建议。",
@@ -322,6 +341,16 @@ def _dispatch(args):
     if args.action == "doctor":
         import doctor
         return doctor.run(args)
+    if args.action == "mech":
+        from mech import run, report_svg
+        result = run(args.input, args.enclosure)
+        if args.svg:
+            if args.svg.suffix.lower() != ".svg":
+                raise ValueError("--svg 需要新的 .svg 文件")
+            image = report_svg(result).encode("utf-8")
+            with args.svg.open("xb") as stream:
+                stream.write(image)
+        return result, int(result["status"] == "error")
     if args.action == "circuit":
         from circuit import run
         result = run(args.input, args.bom, args.max_decoupling_mm)

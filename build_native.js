@@ -37,9 +37,14 @@ if(build){
     must(await eda.sch_PrimitiveComponent.modify(id(part),props(c,i)),"set "+c.ref);
     const pins=await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(id(part));
     must(pins.length===Object.keys(c.nets).length,"pin count "+c.ref);
+    must(new Set(pins.map(p=>String(p.getState_PinNumber()))).size===pins.length,"duplicate pin "+c.ref);
     for(const p of pins){
       const angle=p.getState_Rotation()*Math.PI/180, x=p.getState_X(), y=p.getState_Y();
-      const net=must(c.nets[p.getState_PinNumber()],"unknown pin");
+      const pin=String(p.getState_PinNumber());
+      must(Object.hasOwn(c.nets,pin),"unknown pin "+c.ref+"."+pin);
+      const net=c.nets[pin];
+      if(c.terminals)must(c.terminals[pin].name===String(p.getState_PinName()) &&
+        c.terminals[pin].net===net,"terminal mismatch "+c.ref+"."+pin);
       must(await eda.sch_PrimitiveWire.create([x,y,x+40*Math.round(Math.cos(angle)),y+40*Math.round(Math.sin(angle))],net),"wire "+net);
     }
   }
@@ -56,6 +61,8 @@ for(const p of await eda.sch_PrimitiveComponent.getAll("part"))
             footprint:p.getState_Footprint(),bom:p.getState_AddIntoBom(),uid:p.getState_UniqueId()});
 const schDrc=await eda.sch_Drc.check(true,false,true);
 const schStrict=await eda.sch_Drc.check(true,false,false);
+if(build && (schStrict!==true || schDrc.length))
+  throw Error("schematic review before import "+JSON.stringify({schDrc,schStrict}));
 for(const k of ["JLCEDA","Protel2"])
   await collect(k+".net",await eda.sch_ManufactureData.getNetlistFile("nets",k));
 await tab(board.pcb.uuid);
@@ -67,17 +74,33 @@ if(build){
   must(await eda.pcb_PrimitivePolyline.create("",11,poly,6,false),"outline");
   for(const [x,y,d] of plan.holes.map(row=>row.map(mil)))
     must(await eda.pcb_PrimitivePad.create(12,"",x,y,0,["ELLIPSE",d,d],"",["ROUND",d],0,0,0,false,0),"hole");
-  must(await eda.pcb_Document.importChanges(undefined,true),"import schematic");
-  const synced=await eda.pcb_PrimitiveComponent.getAll();
+  // Explicit terminal tables allow deterministic placement and pin assignment
+  // even where the editor's bulk ECO import cannot complete headlessly.
+  const direct=plan.parts.every(c=>c.terminals);
+  if(!direct)must(await eda.pcb_Document.importChanges(undefined,true),"import schematic");
+  const synced=direct?[]:await eda.pcb_PrimitiveComponent.getAll();
   for(const [i,c] of plan.parts.entries()){
-    const comp=must(synced.find(p=>p.getState_Designator()===c.ref),c.ref);
     const [x,y]=c.at.map(mil);
-    must(await eda.pcb_PrimitiveComponent.modify(id(comp),{layer:c.layer,x,y,rotation:c.angle}),"place "+c.ref);
+    const comp=must(direct?await eda.pcb_PrimitiveComponent.create(devices.get(c.lcsc),c.layer,x,y,c.angle)
+                          :synced.find(p=>p.getState_Designator()===c.ref),c.ref);
+    must(await eda.pcb_PrimitiveComponent.modify(id(comp),direct?props(c,i):{layer:c.layer,x,y,rotation:c.angle}),"place "+c.ref);
+    if(direct){
+      const pads=await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id(comp));
+      must(pads.length===Object.keys(c.nets).length,"pad count "+c.ref);
+      for(const pad of pads){
+        const key=String(pad.getState_PadNumber());
+        must(Object.hasOwn(c.nets,key),"unknown pad "+key);
+        must(await eda.pcb_PrimitivePad.modify(id(pad),{net:c.nets[key]}),"pad net "+c.ref+"."+key);
+      }
+    }
     for(const v of await eda.pcb_PrimitiveAttribute.getAll(id(comp)))
       if(v.getState_ValueVisible()||v.getState_KeyVisible())
         must(await eda.pcb_PrimitiveAttribute.modify(id(v),{valueVisible:false,keyVisible:false}),"attribute");
     if(plan.locks.refs.includes(c.ref))must(await eda.pcb_PrimitiveComponent.modify(id(comp),{primitiveLock:true}),"lock");
   }
+  // Reconcile editor-only channel properties after the footprint/pad bindings
+  // are in place. Do not accept the import return flag as proof of agreement.
+  if(direct)must(await eda.pcb_Document.importChanges(undefined,true),"synchronize schematic");
   for(const v of plan.vias)
     must(await eda.pcb_PrimitiveVia.create(v.net,...v.at.map(mil),mil(v.hole),mil(v.diameter)),"via");
   for(const line of plan.tracks){
@@ -115,7 +138,8 @@ if(edit){
 }
 let rebuilt=null;
 if(build||edit){
-  rebuilt=(await eda.pcb_PrimitivePour.rebuildAllCopperRegions()).map(id);
+  rebuilt=build && !plan.pours.length ? [] :
+    (await eda.pcb_PrimitivePour.rebuildAllCopperRegions()).map(id);
   must(await eda.pcb_Document.save(),"PCB save");
 }
 for(const p of await eda.pcb_PrimitiveComponent.getAll()){

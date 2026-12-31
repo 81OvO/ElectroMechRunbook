@@ -256,7 +256,7 @@ def native(board, text):
                     dy = -dy  # native bottom reflects Y before rotation
                 c, sn = math.cos(math.radians(angle)), math.sin(math.radians(angle))
                 point = (round(x+c*dx-sn*dy, 6), round(y+sn*dx+c*dy, 6))
-                board.pad((r, pin), point, "*" if p.get("hole") else s, links[uid].get(pin, ""))
+                board.pad((r, pin), point, pad_side(p,s), links[uid].get(pin, ""))
             board.refs[r]["footprint"] = fp
         elif typ == "LINE" and v["layerId"] in layers:
             pts = [(_mil(v[k+"X"]), _mil(v[k+"Y"])) for k in ("start", "end")]
@@ -267,6 +267,20 @@ def native(board, text):
         elif typ not in ("ATTR", "PAD_NET", "META", "CANVAS"):
             board.other[f"{typ}/{uid}"] = v
     require(board.poses or board.tracks, "empty PCB")
+
+
+def pad_side(p, face):
+    hole = p.get("hole")
+    if hole is None:
+        return face
+    require(type(hole) is dict and all(type(hole.get(k)) in (int,float)
+            for k in ("width","height")), "invalid native hole geometry")
+    # Some SMD libraries store an empty drill as a zero-diameter circle.
+    if (type(p.get("layerId")) is int and p["layerId"] in (1, 2)
+            and hole.get("holeType") == "ROUND" and hole["width"] == hole["height"] == 0):
+        return face
+    require(min(hole["width"],hole["height"]) > 0, "invalid native drill dimensions")
+    return "*"
 
 
 class Evidence:
@@ -338,7 +352,8 @@ class Evidence:
                 if tag.startswith("L"):
                     if match := re.search(r"(?i)TF\.FileFunction,Copper,L\d+,(Top|Inr|Bot)", text):
                         self.positions[int(tag[1:])] = match[1].lower()
-            elif not low.endswith((".gdd", ".gda", ".gd1", ".gd2")):
+            elif not low.endswith((".gdd", ".gda", ".gd1", ".gd2")) and not (
+                    low.endswith(".gdl") and text.startswith("G04 Layer: DocumentLayer*")):
                 self.issue("LAYER_UNKNOWN", True, file=name)
         else:
             return
