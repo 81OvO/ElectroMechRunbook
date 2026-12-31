@@ -10,8 +10,8 @@ import json
 from pathlib import Path, PureWindowsPath
 import re
 
-from supply_detail import (_MAX, _brand, _check_detail, _check_errors, _has_business, _identifier, _nonfinite, _numeric,
-                           _quantity, _unique, _url, project)
+from supply_detail import (_MAX, product_brand, _check_detail, _check_errors, _has_business, _identifier, _nonfinite, _numeric,
+                           _quantity, _unique, _url, delivery_date, project)
 
 
 class Rejected(Exception):
@@ -147,6 +147,26 @@ _MISMATCH = "国内商品编号或数量不匹配，拒绝采用"
 _SENSITIVE = re.compile("pcurl|linkkey|urlsign", re.I)
 
 
+_PRIVATE_FIELD = re.compile(
+    r"accessToken|refreshToken|idToken|token|secret|clientSecret|authorization|cookie|setCookie|"
+    r"sessionId|user(?:Name|Id|Email|Phone|Info)?|realName|nickName|loginName|account(?:Name|Id)?|"
+    r"mobile(?:Phone)?|phone(?:Number)?|email|address|contact(?:Name|Phone)?|customer(?:Name|Id)?", re.I)
+
+
+def _private_values(value):
+    pending = [value]
+    while pending:
+        part = pending.pop()
+        if isinstance(part, dict):
+            pending.extend(part.values())
+        elif isinstance(part, list):
+            pending.extend(part)
+        elif isinstance(part, str) and part:
+            yield part
+        elif type(part) is int and part >= 100000:
+            yield str(part)
+
+
 _VISIBLE = ContextVar("visible", default="")
 
 
@@ -172,6 +192,9 @@ def safe_projection(output, payload):
             for key, value in obj.items():
                 if _SENSITIVE.fullmatch(key) and value is not None:
                     check(isinstance(value, str) and (not value or value not in rendered))
+                if _PRIVATE_FIELD.fullmatch(re.sub("[-_]", "", key)):
+                    for private in _private_values(value):
+                        check(private not in rendered)
                 if key == "text" and isinstance(value, str) and value.lstrip().startswith(("{", "[")):
                     try:
                         stack.append(json.loads(value, object_pairs_hook=_unique, parse_float=Decimal))
@@ -219,7 +242,7 @@ def delivery(payload, rows):
         row = remaining.pop(code)
         date = item.get("deliveryDate")
         channel = item.get("channelType", match.get("channelType"))
-        if isinstance(date, str) and re.fullmatch(r"(?:[0-9]{1,4}(?:-[0-9]{1,4})?(?:个工作日|工作日|天|小时|分钟)内?|当日|当天|次日|今日|明日)发货", date):
+        if delivery_date(date):
             row["deliveryDate"] = date
         else:
             row["warnings"].append("未识别发货时效，须另核。")
@@ -304,6 +327,12 @@ def alternatives(payload, code, at):
     result = _business(payload)
     groups = ("domestic", "internation", "sameBrand")
     check(isinstance(result, dict), "替代料 result 应为分组对象")
+    result = dict(result)
+    check(result.pop("mainProductCode", code) == code, _MISMATCH)
+    # The domestic endpoint changed the spelling. Preserve the existing report key.
+    if "international" in result:
+        check("internation" not in result, "替代料分组重复")
+        result["internation"] = result.pop("international")
     check(result, "替代料 result 缺少分组")
     check(all(key in groups for key in result), "替代料 result 含未知分组")
     report = dict(market="domestic", source_status="live", lcsc=code, queried_at=at,
@@ -341,7 +370,7 @@ def _alternative(candidate, code):
     check(isinstance(labels, list), "替代料标签应为列表或空值")
     return dict(
         lcsc=number, mpn=_identifier(item.get("productModel")),
-        brand=_brand(item.get("productGradePlateName")), package=_identifier(item.get("encapsulationModel")),
+        brand=product_brand(item), package=_identifier(item.get("encapsulationModel")),
         stock_status=stock if stock in ("充足", "有货", "无货") else None,
         moq=_quantity(item.get("minOrderQuantity")), pack=_quantity(item.get("theRatio")),
         subLabel=["封装相同"] if "封装相同" in labels else [], simScore=format(score, "f"),

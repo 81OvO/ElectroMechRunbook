@@ -138,13 +138,18 @@ def _jlc(data):
 
 
 def _protel(text):
-    lines = [x.strip() for x in text.splitlines() if x.strip()]
+    lines = [x.strip() for x in text.splitlines() ]
+    while lines and not lines[0]:
+        lines.pop(0)
     if lines and lines[0].upper().startswith("PROTEL NETLIST"):
         lines.pop(0)
     parts, by_ref, nets = [], {}, set()
     i = 0
     while i < len(lines):
         tag = lines[i]
+        if not tag:
+            i += 1
+            continue
         need(tag in ("[", "("), "无法辨认 Protel2 块")
         end = lines.index("]" if tag == "[" else ")", i + 1)
         block = lines[i+1:end]
@@ -153,8 +158,13 @@ def _protel(text):
         if tag == "[":
             if block[-1] == "*":
                 block.pop()
+                # The editor emits one separator blank before '*'.
+                # Retain empty values inside key/value pairs.
+                if block and not block[-1]:
+                    block.pop()
+            need(block)
             if block[0].upper() == "DESIGNATOR":
-                need(len(block) % 2 == 0)
+                need(len(block) % 2 == 0 and all(block[::2]))
                 row = _pairs(list(zip(block[::2], block[1::2])))
                 need(row.get("DESIGNATOR", row.get("Designator")) == row.get("Designator", row.get("DESIGNATOR")))
             else:
@@ -164,6 +174,8 @@ def _protel(text):
             parts.append(part)
             by_ref[part.ref] = part
         else:
+            block = [line for line in block if line]
+            need(block)
             net = _text(block[0])
             need(net not in nets and len(block) >= 2, "Protel2 网络重复或为空")
             nets.add(net)
@@ -181,7 +193,13 @@ def _docs(text):
     for line in text.splitlines():
         if not line.strip():
             continue
-        head, data = map(_loads, line.removesuffix("|").split("||", 1))
+        raw, payload = line.split("||", 1)
+        payload = payload.removesuffix("|")
+        head = _loads(raw)
+        if not payload:
+            need(docs and head["type"] != "DOCHEAD" and head["id"] not in records.get(head["type"], {}))
+            continue  # tombstone, not a live record
+        data = _loads(payload)
         kind = head["type"]
         if kind == "DOCHEAD":
             key = data["docType"], data["uuid"]
@@ -240,7 +258,15 @@ def _native(index, path, read):
     for cid, comp in page["COMPONENT"].items():
         row = attrs[cid]
         symbol = docs["SYMBOL", row["Symbol"]]
+        if symbol["META"]["META"].get("docType") == 20 and not symbol["PIN"]:
+            need(symbol["META"]["META"]["title"] == "Drawing-Symbol_A4"
+                 and not row.get("Designator") and not row.get("Footprint"), "图框属性异常")
+            continue
         names = _attrs(symbol)
+        if row.get("Device"):
+            defaults = docs["DEVICE", row["Device"]]["META"]["META"]["attributes"]
+            need(defaults["Symbol"] == row["Symbol"], "器件符号不符")
+            row = {**defaults, **{k:v for k,v in row.items() if v is not None}}
         footprint = docs["FOOTPRINT", row["Footprint"]]["META"]["META"]["title"]
         part = _part({**row, "FootprintName": footprint})
         angle = comp.get("rotation", 0)
@@ -275,6 +301,10 @@ def load(source, bom):
             return raw.decode("gb18030")
 
     try:
+        if source.is_dir():
+            indices = [f for f in source.iterdir() if f.is_file() and f.suffix.lower() == ".eprj3"]
+            need(len(indices) == 1, "工程目录须恰有一个 .eprj3 索引")
+            source, = indices
         text = read(source, "netlist")
         if source.suffix.lower() == ".eprj3":
             fmt, parts = "eprj3", list(_native(_loads(text), source, read))
@@ -285,6 +315,9 @@ def load(source, bom):
         need(parts and any(p.nets for p in parts), "没有可核网络")
         for part in parts:
             need(len({p.number for p in part.pins}) == len(part.pins), "引脚重复或同时分属多个网络")
+        if bom is None:
+            need(fmt == "eprj3", "独立网表须提供 --bom")
+            return fmt, parts, None, hashes
         rows = list(_bom(read(bom, "bom")))
         need(rows, "BOM 没有数据行")
         return fmt, parts, rows, hashes

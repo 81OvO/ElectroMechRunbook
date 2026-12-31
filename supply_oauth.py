@@ -1,4 +1,4 @@
-"""国内供货查询。授权只在本次调用中有效，不缓存或自动扩权。"""
+"""国内供货查询。默认仅本次授权。显式指定独立缓存时只复用，绝不再次弹窗。"""
 
 import base64
 import supply_mcp as mcp
@@ -106,6 +106,11 @@ def _exchange(path, payload=None, *, headers=None):
     agent = path == "/mcp"
     _check(path in (_DISCOVERY, "/oauth/register", "/oauth/token", "/mcp"))
     _check((headers is not None) == agent and (payload is None) == (path == _DISCOVERY))
+    if agent and "EMR_DOMESTIC_CACHE" in os.environ:
+        method = payload.get("method")
+        _check(method in {"initialize", "notifications/initialized", "tools/list", "tools/call"})
+        if method == "tools/call":
+            _check(payload["params"]["name"] in {mcp.DETAIL, mcp.BATCH, mcp.ALTS, mcp.MATCH})
     fields = {"Accept": "application/json"}
     body = None
     if path == "/oauth/token":
@@ -150,6 +155,8 @@ def _metadata():
         _check(doc.get(key) == _ISSUER + "/oauth/" + suffix)
     methods = doc.get("code_challenge_methods_supported")
     _check(isinstance(methods, list) and "S256" in methods)
+    grants = doc.get("grant_types_supported")
+    return isinstance(grants, list) and "refresh_token" in grants
 
 
 def _callback(target, state):
@@ -263,6 +270,8 @@ def _listener(gate):
     try:
         # 仅向 Windows 默认浏览器传本机入口，不信任 BROWSER 指定的命令。
         os.startfile("http://" + gate.host + "/start")
+        if getattr(gate, "opened", None):
+            gate.opened()
         if not _until(gate.ready, _WAIT):
             raise TimeoutError()
         if gate.denied:
@@ -285,14 +294,15 @@ def _listener(gate):
 
 
 @contextmanager
-def _authorize():
-    _metadata()
+def _authorize(cache=None, opened=None):
+    refresh = _metadata() and cache is not None
+    grants = ["authorization_code"] + (["refresh_token"] if refresh else [])
     with _Loopback(("127.0.0.1", 0), _Return) as gate:
         gate.host = "127.0.0.1:" + str(gate.server_address[1])
         redirect = "http://" + gate.host + "/callback"
         registration = dict(client_name="EMR component lookup", scope=_SCOPE,
                             redirect_uris=[redirect], token_endpoint_auth_method="none",
-                            grant_types=["authorization_code"], response_types=["code"])
+                            grant_types=grants, response_types=["code"])
         client, _ = _exchange("/oauth/register", registration)
         for field in ("scope", "token_endpoint_auth_method", "redirect_uris", "grant_types", "response_types"):
             _check(client.get(field, registration[field]) == registration[field])
@@ -307,12 +317,26 @@ def _authorize():
         gate.destination = _ISSUER + "/oauth/authorize?" + urlencode(dict(
             **common, response_type="code", scope=_SCOPE, state=gate.state,
             code_challenge_method="S256", code_challenge=challenge))
+        gate.opened = opened
         with _listener(gate) as code:
             response, _ = _exchange("/oauth/token", dict(**common, grant_type="authorization_code",
                                                         code=code, code_verifier=verifier))
             _check(response["token_type"].lower() == "bearer" and response.get("scope", _SCOPE) == _SCOPE)
             _check("error" not in response and re.fullmatch(r"[a-zA-Z0-9._~+/-]{1,16384}={0,2}", response["access_token"]))
+            if cache is not None:
+                import supply_cache
+                supply_cache.save(cache, common["client_id"], response)
             yield response["access_token"]
+
+
+@contextmanager
+def _access():
+    if "EMR_DOMESTIC_CACHE" in os.environ:
+        import supply_cache
+        yield supply_cache.reuse(os.environ["EMR_DOMESTIC_CACHE"], _exchange)
+    else:
+        with _authorize() as access:
+            yield access
 
 
 def _query(access, codes, qty, delivery, quote, alternatives, limit, by_model):
@@ -343,7 +367,7 @@ def _query(access, codes, qty, delivery, quote, alternatives, limit, by_model):
         return result
 
     info = request("initialize", dict(protocolVersion=_VERSION, capabilities={},
-                                      clientInfo={"name": "EMR", "version": "0.7.0"}))
+                                      clientInfo={"name": "EMR", "version": "0.8.0"}))
     _check(info.get("protocolVersion") in ("2025-06-18", _VERSION))
     headers["MCP-Protocol-Version"] = info["protocolVersion"]
     request("notifications/initialized", {})
@@ -379,6 +403,7 @@ def _query(access, codes, qty, delivery, quote, alternatives, limit, by_model):
         mcp.check(selected[details] and (not alternatives or selected[mcp.ALTS]), "required_missing_target")
     readonly = selected.get(details, False)
     if quote and not readonly:
+        mcp.check("EMR_DOMESTIC_CACHE" not in os.environ, "缓存模式仅支持国内只读阶梯价")
         _check(len(legacy) == 1)
         mcp.check_tool(legacy[0], limit)
         selected[mcp.QUOTE] = False
@@ -467,7 +492,7 @@ def lookup(number, qty, *, delivery=False, quote=False, alternatives=False, limi
     if not hasattr(os, "startfile"):
         raise ValueError("本人交互授权仅支持 Windows 本机桌面，请用 supply import 导入国内快照")
     try:
-        with _authorize() as access:
+        with _access() as access:
             result, sid = _query(access, codes, qty, delivery, quote, alternatives, limit, by_model)
         rendered = json.dumps(result, ensure_ascii=False, allow_nan=False)
         _check(access not in rendered and (not sid or sid not in rendered))

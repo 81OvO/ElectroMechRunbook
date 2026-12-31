@@ -447,14 +447,16 @@
       "layer": 15,
       "inset": 0.7,
       "width": 0.254,
-      "name": "Return15"
+      "name": "Return15",
+      "cornerCut": 5.5
     },
     {
       "net": "GND",
       "layer": 16,
       "inset": 0.7,
       "width": 0.254,
-      "name": "Return16"
+      "name": "Return16",
+      "cornerCut": 5.5
     }
   ],
   "locks": {

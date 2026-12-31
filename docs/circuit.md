@@ -22,6 +22,7 @@ python -B -X utf8 emr.py circuit examples/circuit/JLCEDA.net --bom examples/circ
 ## 换成同版工程
 
 ```console
+python -B -X utf8 emr.py circuit examples/AD/native/project
 python -B -X utf8 emr.py circuit examples/A/native/JLCEDA.net --bom examples/A/native/bom.csv
 python -B -X utf8 emr.py circuit examples/A/native/Protel2.net --bom examples/A/native/bom.csv
 python -B -X utf8 emr.py circuit examples/A/native/project/project.eprj3 --bom examples/A/native/bom.csv
@@ -29,9 +30,13 @@ python -B -X utf8 emr.py check examples/plans/A.json --project examples/A/native
 ```
 
 - **JLCEDA** 读取 JSON 的 `components`。各项的 `props` 提供 `Designator`、`FootprintName`、`Name`、`Value` 和实装属性，`pinInfoMap` 给出脚号、脚名与 `net`。用明确的 NC 脚名、NC 网络或引脚属性 `NO_CONNECT=yes` 表达有意不接。勿把丢失的连接批量填成 NC。
-- **Protel2** 支持示例的 `PROTEL NETLIST 2.0` 键值块，以及方括号内逐行列位号、封装、值的普通元件块。圆括号内先写网名，再逐行写 `位号-脚号`。保留引脚名和实装属性。简单网表若省略这些信息，电源角色、悬空脚和撤装状态需回图核实。
-- **原生索引** 传文件夹工程内的 `.eprj3` 文件，保留相邻的 `sch` 目录。读取单张 `.esch2` 图页、内嵌符号、封装、引脚、导线及显式命名网络。支持无镜像、90° 整数倍旋转。多页、镜像、未命名导线等情况请另备同版网表。图纸坐标不能代替板上坐标。
+- **Protel2** 支持示例的 `PROTEL NETLIST 2.0` 键值块，以及方括号内逐行列位号、封装、值的普通元件块。圆括号内先写网名，再逐行写 `位号-脚号`。保留引脚名、实装属性和空的属性值。若整行引脚被省略，无法从此格式确证总脚数。仅识别到 VOUT 类电源脚时提示核实输入供电。简单网表若省略这些信息，电源角色、悬空脚和撤装状态需回图核实。
+- **原生索引** 传文件夹工程本身（直属目录恰有一个 `.eprj3`）或其索引文件，保留相邻的 `sch` 目录。读取单张 `.esch2` 图页、内嵌符号、封装、引脚、导线及显式命名网络。支持无镜像、90° 整数倍旋转。多页、镜像、未命名导线等情况请另备同版网表。图纸坐标不能代替板上坐标。
 - **BOM** 支持 UTF-8 或 GB18030 的 CSV / TSV。带字节序标记（BOM）的 UTF-16 TSV 也已用合成样例验证，小端和大端均可。推荐每行一个位号。对照样例填写 `Designator`、`Footprint`、`Value`、`EMR_Fitted`（yes/no）或 `DNP`、`Voltage`。区分撤装、裸触点与缺行。电容耐压也可在参数列写为 `100nF 16V`。有板上坐标时成对给出同一原点下的 `X_mm` 和 `Y_mm`，按中心距和默认 5 mm 阈值筛查。缺坐标时不要推断物理距离合格。
+
+原生工程可省略 `--bom`，此时只核图页属性和连通性，标为 `bom_source=sheet-only`。没有实装表对账，也不自动寻找相邻 BOM。工程内按实例符号、器件定义及内嵌封装追溯真实库件，跳过删除记录和已识别的无引脚系统图框。独立网表必须显式传 BOM。
+
+双面稳压指示板与触发板三种入口均为通过。补光灯三种入口均为警告，退出 0。KEY_N 与 NRST 的偏置仍需核查，JLCEDA 网表还保留三个未标 NC 的引脚提示。连通脚网一致不能代替缺脚和未接脚复核。
 
 **[联合检查](check.md)不会自动证明两组输入同版。** `check` 分别执行原计划与工程的实装对账，以及 `--circuit`、`--bom` 成对指定的附加网表与 BOM 电路检查。后者单列在 `circuit` 项。即使两项均通过，仍须将附加文件的导出来源、版次和 SHA-256 摘要与所选工程同次重开导出记录逐项核对。缺少对应记录时，同版关系仍未证实。
 

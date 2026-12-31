@@ -34,6 +34,19 @@ function connect(doc) {
     for (const node of all("[data-layer]"))
       if (node.dataset.layer === el.dataset.switch) node.classList.toggle("off", !el.checked);
   });
+  listen("[data-side]", "click", el => {
+    for (const button of all("[data-side]"))
+      button.setAttribute("aria-pressed", String(button.dataset.side === el.dataset.side));
+    for (const group of all("[data-face]"))
+      group.classList.toggle("off", group.dataset.face !== el.dataset.side);
+  });
+  listen("[data-bottom]", "change", el => {
+    for (const node of all("[data-layer]"))
+      if (node.dataset.layer === el.dataset.bottom) node.classList.toggle("off", !el.checked);
+  });
+  listen("[data-ref-toggle]", "change", el => {
+    for (const ref of all("[data-bottom-ref]")) ref.classList.toggle("off", !el.checked);
+  });
   listen("#spot", "change", el => {
     for (const node of all("[data-point]"))
       node.classList.toggle("off", el.value !== "all" && node.dataset.point !== el.value);

@@ -1,0 +1,35 @@
+{
+  "release": false,
+  "scope": "仅核实装中心和板面，未核角度、机台原点或工装",
+  "fitted": {
+    "R1": {
+      "layer": "T",
+      "x": "8mm",
+      "y": "6mm"
+    },
+    "R2": {
+      "layer": "B",
+      "x": "8mm",
+      "y": "10mm"
+    },
+    "R3": {
+      "layer": "T",
+      "x": "17mm",
+      "y": "6mm"
+    },
+    "R4": {
+      "layer": "T",
+      "x": "17mm",
+      "y": "11mm"
+    }
+  },
+  "excluded": [
+    "C1"
+  ],
+  "sha256": {
+    "JLCEDA.net": "c7f9ea7ddb448106119b960d280c0a1c5192307aa4e318871947ed2e65749d66",
+    "bom.csv": "66fd64aa44963e604c2e69048f6921db67a49ccbaf3153837258ce97c3fe3f84",
+    "pnp.csv": "aaaf24712f6d3c58248456bf5780095407cc5a940aca348f50e477b57cbcbc8b",
+    "mil.csv": "969f20c00f71723ef42dfc3c6ac06ccae1975ce0f554b9bfae7e8974ec6f8078"
+  }
+}

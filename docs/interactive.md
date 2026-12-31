@@ -9,7 +9,7 @@ python -B -S -X utf8 emr.py report --interactive --circuit examples/blueprints/r
 python -B -X utf8 emr.py report --interactive --compare examples/blueprints/results/Rev/compare.json --before examples/blueprints/results/A/native --after examples/blueprints/results/Rev/native --markers examples/active/markers.json --output layers.html
 ~~~
 
-首例只需标准库。第二例从已有母版与改版读取顶面铜、阻焊开窗、锡膏、丝印及钻孔，需要 [几何依赖](../requirements-geometry.txt)。单版也可只给 `--after`。选择母版、改版、叠加或单项图层，所有几何共用同一毫米坐标，不单独缩放或自动配准。颜色与透明度用于辨识重叠，图形不作工艺测量。底层和内层另看制造检查及原始文件。普通 `--svg` 仍按白名单作为附图单独展示。
+首例只需标准库。第二例从已有母版与改版读取顶面和底面铜、阻焊开窗、锡膏、丝印及钻孔，需要 [几何依赖](../requirements-geometry.txt)。单版也可只给 `--after`。选择母版、改版、叠加或单项图层，所有几何共用同一毫米坐标，不单独缩放或自动配准。颜色与透明度用于辨识重叠，图形不作工艺测量。底面按顶视对齐，不镜像。顶底开关独立，钻孔开关共用。底面粉圈标器件中心，青色为底膏连通窗口。关掉锡膏可单看底件位置。缺层或空层须回查制造资料，不能据此断言零残膏。内层另看原始文件。普通 `--svg` 仍按白名单作为附图单独展示。
 
 `--markers` 是含 label、xy 的对象数组，xy 为同坐标毫米点。[三处补注](../examples/active/markers.json) 只对应上述两版，标记了 C1 撤装、R4 旧位和 R1 保护位置。它们是人工复核点，不代表已发生事故。报项另按位号、焊盘或锁线 ID 取位置，开关版本时同步切换。定位不全时回查原文。坐标越界、重复报告、输入错误或输出已存在时拒绝生成。
 

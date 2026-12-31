@@ -23,6 +23,7 @@ const devices=new Map();
 const props=(c,i)=>({designator:c.ref,uniqueId:"emr"+(i+1),addIntoBom:true,
                      otherProperty:{EMR_Fitted:"yes"}});
 if(build){
+  must((plan.frame ?? "blank")==="blank","unsupported frame");
   for(const [i,c] of plan.parts.entries()){
     if(!devices.has(c.lcsc)){
       const d=must(await eda.lib_Device.getByLcscIds(c.lcsc),"no library "+c.lcsc);
@@ -110,9 +111,17 @@ if(build){
   }
   for(const p of plan.pours){
     const m=mil(p.inset);
-    const path=eda.pcb_MathPolygon.createPolygon([m,m,"L",m,h-m,w-m,h-m,w-m,m,m,m]);
+    const cut=mil(p.cornerCut ?? 0);
+    // Only remove the lower-left and upper-right squares from the pour.
+    const path=eda.pcb_MathPolygon.createPolygon(cut ?
+      [m,cut,"L",m,h-m,w-cut,h-m,w-cut,h-cut,w-m,h-cut,w-m,m,cut,m,cut,cut,m,cut] :
+      [m,m,"L",m,h-m,w-m,h-m,w-m,m,m,m]);
     must(await eda.pcb_PrimitivePour.create(p.net,p.layer,path,"solid",false,p.name,0,mil(p.width),false),"plane");
   }
+}
+if(a.action==="sync"){
+  must(await eda.pcb_Document.importChanges(undefined,true),"sync channels after frame removal");
+  must(await eda.pcb_Document.save(),"save channel updates");
 }
 if(edit){
   const parts=await eda.pcb_PrimitiveComponent.getAll();

@@ -30,21 +30,44 @@ def _board(path, version):
     _need("edge" in b.plots and "L1" in b.plots)
     groups = [f'<g class="{version}" data-version="{version}">']
     missing = []
-    for key, layer in (("edge","edge"), ("metal","L1"), ("mask","maskT"),
-                       ("paste","pasteT"), ("silk","silkT"), ("holes", None)):
-        if layer is None:
-            geometry = union_all([_stroke(*row[:3]) for row in b.holes])
-            if b.drill_unknown or not b.holes:
-                missing.append("钻孔待核")
-        elif layer not in b.plots:
-            missing.append(LAYERS[key]+"缺层")
-            continue
-        else:
-            geometry = b.plots[layer].image
-        if not geometry.is_empty:
-            groups.append(f'<path data-layer="{key}" fill-rule="evenodd" d="{_path(geometry)}"/>')
-        elif key != "edge" and layer:
-            missing.append(LAYERS[key]+"空层")
+    groups.append(f'<path data-layer="edge" fill-rule="evenodd" d="{_path(b.plots["edge"].image)}"/>')
+    bottom = "L" + str(len(b.stack)) if len(b.stack) >= 2 else None
+    for face, copper, title in (("T", "L1", "顶面"), ("B", bottom, "底面")):
+        extra = "" if face == "T" else "B"
+        groups.append(f'<g data-face="{face}" class="{"off" if extra else ""}">')
+        windows = []
+        for key, layer in (("metal", copper), ("mask", "mask"+face),
+                           ("paste", "paste"+face), ("silk", "silk"+face)):
+            if layer not in b.plots:
+                missing.append(title+LAYERS[key]+"缺层")
+                continue
+            image = b.plots[layer].image
+            if image.is_empty:
+                missing.append(title+LAYERS[key]+"空层")
+                continue
+            if key == "paste" and extra:
+                from shapely import get_parts
+                windows = list(get_parts(image))
+                for i, polygon in enumerate(windows):
+                    groups.append(f'<path data-layer="pasteB" data-window="{i}" '
+                                  f'fill-rule="evenodd" d="{_path(polygon)}"/>')
+            else:
+                groups.append(f'<path data-layer="{key+extra}" fill-rule="evenodd" d="{_path(image)}"/>')
+        if extra:
+            count = 0
+            for ref, (xy, side, _) in sorted(b.poses.items()):
+                if side == "B":
+                    x, y = _point(xy)
+                    count += 1
+                    groups.append(f'<g data-bottom-ref="{_show(ref)}"><circle cx="{x}" cy="{y}" r="1.25"/>'
+                                  f'<text x="{x}" y="{1.7-y}" transform="scale(1 -1)">{_show(ref)}</text></g>')
+            missing.append(f'底面器件中心 {count} 处，底膏连通窗口 {len(windows)} 处')
+        groups.append("</g>")
+    holes = union_all([_stroke(*row[:3]) for row in b.holes])
+    if not holes.is_empty:
+        groups.append(f'<path data-layer="holes" fill-rule="evenodd" d="{_path(holes)}"/>')
+    if b.drill_unknown or not b.holes:
+        missing.append("钻孔待核")
     if b.issues:
         missing.append(f"另有 {len(b.issues)} 条读取提示，见 inspect")
     return b, "".join(groups)+"</g>", "、".join(missing)
@@ -105,14 +128,22 @@ def overlay(inputs, reports, marks):
     title = {"before":"母版", "after":"改版", "both":"叠加"}
     modes = "".join(f'<button data-mode="{k}" aria-pressed="true">{v}</button>'
                     for k,v in title.items() if k in inputs or k=="both" and len(inputs)==2)
-    layers = "".join(f'<label><input type="checkbox" data-switch="{k}" checked>{v}</label>'
-                     for k,v in LAYERS.items())
+    layers = "".join(f'<label><input type="checkbox" data-switch="{k}" checked>顶{v}</label>'
+                     for k,v in LAYERS.items() if k!="holes")
+    bottom = "".join(f'<label><input type="checkbox" data-bottom="{k}B" checked>底{v}</label>'
+                     for k,v in LAYERS.items() if k!="holes")
     select = ('<label>缺陷定位 <select id="spot"><option value="all">全部位置</option>'+
               "".join(options)+'</select></label>') if options else "未定位到报项"
     box = f"{x-2*unit} {-t-2*unit} {r-x+4*unit} {t-y+4*unit}"
     return f"""<div class="tools">{modes}<span>{select}</span></div>
-    <svg id="board" role="img" aria-label="同尺度顶面与钻孔" viewBox="{box}">
+    <div class="tools"><button data-side="T" aria-pressed="true">顶面</button>
+    <button data-side="B" aria-pressed="false">底面</button>
+    <span>顶视对齐 · 底面未镜像</span></div>
+    <svg id="board" role="img" aria-label="同尺度双面与钻孔" viewBox="{box}">
     <g transform="scale(1 -1)">{''.join(groups)}{''.join(circles)}</g></svg>
-    <div class="tools">{layers}</div>
-    <p>顶面 CAM 与钻孔 · 母版蓝，改版橙 · 同原点，未重配准。仅按位号、脚号与线号辅助定位，
+    <div class="tools"><label><input type="checkbox" data-switch="holes" checked>钻孔</label>
+    <div class="tools" data-face="T">{layers}</div>
+    <div class="tools off" data-face="B">{bottom}
+    <label><input type="checkbox" data-ref-toggle checked>底面器件中心</label></div></div>
+    <p>双面 CAM 与钻孔 · 青色底膏，粉圈底件 · 母版蓝，改版橙 · 同原点，未重配准。仅按位号、脚号与线号辅助定位，
     补注来自输入。请另核同版及未定位项。{'。'.join(notes)}</p>"""

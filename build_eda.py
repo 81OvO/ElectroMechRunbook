@@ -126,11 +126,13 @@ def suppress(root, refs, cli, snapshot):
                 require(all(type(v) in (int, float) for v in pair) and
                         expansion.setdefault((fp, pin), pair) == pair, "焊盘阻焊回读不一致")
     for path in [*root.rglob("*.epcb2"), *root.rglob("*.esch2")]:
-        raw = path.read_text(encoding="utf8")
+        raw = path.read_bytes().decode("utf8")
         rows = []
         active = False
         count = 0
-        for line in raw.splitlines():
+        for record in raw.splitlines(keepends=True):
+            line = record.rstrip("\r\n")
+            ending = record[len(line):]
             h, sep, text = line.partition("||")
             header = json.loads(h)
             body = json.loads(text.removesuffix("|") or "null")
@@ -146,18 +148,18 @@ def suppress(root, refs, cli, snapshot):
                     body["bottomSolderExpansion"] = bottom
                 body["topPasteExpansion"] = -max(body["defaultPad"]["width"], body["defaultPad"]["height"])
                 body["bottomPasteExpansion"] = body["topPasteExpansion"]
-                line = h + sep + json.dumps(body, ensure_ascii=False, separators=(",", ":")) + "|"
+                line = h + sep + json.dumps(body, ensure_ascii=False, separators=(",", ":")) + ("|" if text.endswith("|") else "")
                 count += 1
             if active and body and body.get("layerId") == 7 and header["type"] not in ("LAYER", "LAYER_PHYS"):
                 raise ValueError("独立膏图形需要人工处理")
-            rows.append(line)
+            rows.append(line + ending)
         if count:
             def problems():
                 data = cli.call("format", "validate", "--file", path.resolve().as_posix())
                 return [(p["severity"], p["code"], p.get("field"), p.get("id"), p.get("docUuid"))
                         for p in data["problems"]]
             before = problems()
-            path.write_bytes(("\n".join(rows)+"\n").encode())
+            path.write_bytes("".join(rows).encode())
             require(before == problems(), "撤膏导致格式校验报告变化")
 
 
@@ -188,6 +190,47 @@ def strict(r):
     return (r["schStrict"] is True and r["pcbStrict"] is True
             and r["schDrc"] == r["drc"] == []
             and r["ratlines"] == {"total": 0, "hasMore": False, "items": []})
+
+
+def check_routes(plan, draft, snapshot):
+    """Cover every planned segment, including any split at a T junction."""
+    tol = .000003  # mm, above rounding of a 0.0001 mil coordinate
+    def index(stage):
+        lines = {line["id"]: line for line in stage["lines"]}
+        require(len(lines) == len(stage["lines"]), "重复线号")
+        return lines
+
+    def vector(line):
+        return (*line["start"], *line["end"], line["width"])
+
+    original, live = index(draft), index(snapshot)
+    require(live.keys() == original.keys(), "原生线段增减或标识变化")
+    for key, line in original.items():
+        actual = live[key]
+        require(all(line[k] == actual[k] for k in ("net", "layer", "locked"))
+                and all(abs(a-b)*.0254 <= tol for a,b in zip(vector(line), vector(actual), strict=True)),
+                "原生线段属性或几何变化 " + key)
+
+    for track in plan["tracks"]:
+        x, y = track["start"]
+        u, v = track["end"]
+        length = math.hypot(u-x, v-y)
+        require(length > tol, "计划线过短")
+        dx, dy = (u-x)/length, (v-y)/length
+        intervals = []
+        for line in live.values():
+            if (line["net"] != track["net"] or line["layer"] != track["layer"]
+                    or abs(line["width"]*.0254-track["width"]) > tol):
+                continue
+            points = [(a*.0254-x,b*.0254-y) for a,b in (line["start"],line["end"])]
+            if all(abs(a*dy-b*dx) <= tol for a,b in points):
+                intervals.append(sorted(a*dx+b*dy for a,b in points))
+        end = 0.
+        for lo, hi in sorted(intervals):
+            if lo > end + tol:
+                break
+            end = max(end,hi)
+        require(end + tol >= length, "布线未覆盖 " + track["id"])
 
 
 def check_terminals(parts, netlist, pcb):
@@ -244,6 +287,7 @@ def check_library(project, plan, save, reopen):
 def produce(out, source, plan, result):
     import shutil
     from emr import _args, _dispatch
+    from native_format import finish, validate
     from emrgeo.discovery import discover
     edit = out/"saved"/"project"
     edit.parent.mkdir()
@@ -255,24 +299,40 @@ def produce(out, source, plan, result):
         require(strict(stages["parent"]), "原版严检未过，停止改版")
         shutil.copytree(parent/"project", edit)
         bridge = Bridge(out/"save-log")
+        formatter = Bridge(out/"format-log")
+        result["format"] = {"parent": validate(parent/"project", formatter)}
         suppress(edit, plan["dnp"], bridge, stages["parent"])
         locks = plan["locks"]
     else:
         parent = edit.parent
         blank(edit)
         bridge = None
-    save = stages["save"] = run_stage(out, "save", edit, result["action"], plan, bridge)
-    if not source:
+    if source:
+        save = stages["save"] = run_stage(out, "save", edit, result["action"], plan, bridge)
+    else:
+        raw = out/"raw"/"project"
+        raw.parent.mkdir()
+        edit.rename(raw)
+        draft = stages["raw"] = run_stage(out, "raw", raw, result["action"], plan)
+        require(strict(draft), "原始建板严检未过")
+        formatter = Bridge(out/"format-log")
+        for path in (*raw.rglob("*.epcb2"), *raw.rglob("*.esch2")):
+            formatter.call("format", "validate", "--file", path.resolve().as_posix())
+        shutil.copytree(raw, edit)
+        finish(edit)
+        result["format"] = {"before_sync": validate(edit, formatter)}
+        save = stages["save"] = run_stage(out, "save", edit, "sync", {})
         locks = dict(refs=[c["ref"] for c in plan["parts"]],
-                     tracks=[save["routes"][k] for k in plan["locks"]["tracks"]])
-    if not source:
+                     tracks=[draft["routes"][k] for k in plan["locks"]["tracks"]])
         original = discover(edit)
         require(not original.issues, "保存副本解析不完整")
         locks["tracks"] = sorted(set(locks["tracks"]) | {k for k,t in original.tracks.items() if t["source"].get("locked")})
+    result["format"]["saved"] = validate(edit, formatter)
     write(out/"locks.json", locks)
     native = out/"native"
     shutil.copytree(edit, native/"project")
     reopen = stages["reopen"] = run_stage(out, "reopen", native/"project", "capture", {})
+    result["format"]["native"] = validate(native/"project", formatter)
     target = discover(native/"project")
     verdicts = {}
     for cmd in (["inspect", native], ["circuit", native/"JLCEDA.net", "--bom", native/"bom.csv"],
@@ -281,9 +341,11 @@ def produce(out, source, plan, result):
         write(out/(cmd[0]+".json"), report)
         verdicts[cmd[0]] = report["status"]
     if not source:
+        for snapshot in (draft, save, reopen):
+            check_routes(plan, draft, snapshot)
         for directory, snapshot in ((parent, save), (native, reopen)):
             check_terminals(plan["parts"], json.loads((directory/"JLCEDA.net").read_bytes()), snapshot["pcb"])
-        check_library(native/"project", plan, save, reopen)
+        check_library(native/"project", plan, draft, reopen)
         require(all(any(p["id"] == k and p["locked"] for p in reopen["lines"]) for k in locks["tracks"])
                 and all(any(p["ref"] == k and p["locked"] for p in reopen["pcb"]) for k in plan["locks"]["refs"]),
                 "锁定未落盘")

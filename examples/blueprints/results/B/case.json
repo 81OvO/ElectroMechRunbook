@@ -1,0 +1,66 @@
+{
+  "thickness": 1.6,
+  "cavity": [
+    -1,
+    -1,
+    33,
+    28
+  ],
+  "wall": 1.5,
+  "top": 4,
+  "bottom": 4,
+  "allowance": 0.3,
+  "parts": {
+    "R1": {
+      "w": 1.8,
+      "d": 1,
+      "height": 1.1
+    },
+    "R2": {
+      "w": 1.8,
+      "d": 1,
+      "height": 1.1
+    },
+    "C1": {
+      "w": 1.8,
+      "d": 1,
+      "height": 1.1
+    },
+    "R3": {
+      "w": 1.8,
+      "d": 1,
+      "height": 1.1
+    },
+    "R4": {
+      "w": 1.8,
+      "d": 1,
+      "height": 1.1
+    },
+    "C2": {
+      "w": 1.8,
+      "d": 1,
+      "height": 1.1
+    }
+  },
+  "openings": [],
+  "posts": [
+    {
+      "hole": "H1",
+      "x": 3,
+      "y": 3,
+      "diameter": 3.6,
+      "bolt": 1.8,
+      "flange": 4,
+      "keepout": 0.25
+    },
+    {
+      "hole": "H2",
+      "x": 29,
+      "y": 24,
+      "diameter": 3.6,
+      "bolt": 1.8,
+      "flange": 4,
+      "keepout": 0.25
+    }
+  ]
+}

@@ -87,7 +87,8 @@ class Review:
     def __init__(self, parts, bom, distance):
         self.issues = []
         self.parts = self.index(parts, "NETLIST_DUPLICATE")
-        self.bom = self.index(bom, "BOM_DUPLICATE")
+        self.external = bom is not None
+        self.bom = self.index(bom or [], "BOM_DUPLICATE")
         self.distance = distance
         self.network = defaultdict(list)
         self.rails, self.grounds = set(), set()
@@ -147,7 +148,7 @@ class Review:
                 self.issue("BOM_EXTRA", "网表无此位号", ref)
                 continue
             if not row:
-                if part.fitted:
+                if self.external and part.fitted:
                     self.issue("BOM_MISSING", "BOM 遗漏实装位号", ref)
             else:
                 if part.fitted != row.fitted:
@@ -222,7 +223,9 @@ class Review:
         ground = [p for p in part.pins if _ground(p.name) or p.name.upper() == "G"]
         if not supply and ground and {"IN", "OUT"} <= {p.name.upper() for p in part.pins}:
             supply = [p for p in part.pins if p.name.upper() in ("IN", "OUT")]
-        if not supply or not ground:
+        if supply and all(p.name.upper().startswith("VOUT") for p in supply):
+            self.warn("PIN_ROLES_UNKNOWN", "仅识别到输出电源脚，须核实输入供电及网表是否漏脚", part.ref)
+        elif not supply or not ground:
             self.warn("PIN_ROLES_UNKNOWN", "供电脚名不完整，部分角色只能按网名推断", part.ref)
         rails = ({p.net for p in supply if p.net and not p.nc} if supply else part.nets & self.rails)
         for pins, connected, code, message in (
@@ -279,7 +282,7 @@ class Review:
                     self.warn("LED_LIMIT_MISSING", "未见明确串联限流电阻，核实恒流驱动", part.ref)
 
 
-def run(source, bom, distance=5.0):
+def run(source, bom=None, distance=5.0):
     need(math.isfinite(distance) and distance > 0, "去耦参考距离须为有限正数")
     fmt, parts, rows, hashes = load(source, bom)
     review = Review(parts, rows, distance)
@@ -289,7 +292,8 @@ def run(source, bom, distance=5.0):
     counts = {s: sum(i["severity"] == s for i in review.issues) for s in ("error", "warn")}
     status = "error" if counts["error"] else "warn" if counts["warn"] else "pass"
     return {"命令": "circuit", "检查结果": {"pass": "通过", "warn": "警告", "error": "未通过"}[status],
+            **({"bom_source": "sheet-only"} if bom is None else {}),
             "status": status, "format": fmt, "sha256": hashes, "release": False,
             "summary": dict(components=len(parts), nets=len(review.network), **counts),
             "issues": review.issues, "max_decoupling_mm": distance,
-            "范围": "按标注与已识别网络核对。仅有板上毫米坐标时检查中心距，未证保护能力、布局或同版。"}
+            "范围": ("" if bom is not None else "仅用图页实装属性，未与独立 BOM 对账。") + "按标注与已识别网络核对。仅有板上毫米坐标时检查中心距，未证保护能力、布局或同版。"}

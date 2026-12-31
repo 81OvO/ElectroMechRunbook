@@ -30,8 +30,12 @@ def _supply_parser(parser):
 
 def _args(argv):
     parser = _Parser(description="先用 doctor --no-eda 自检，再分项检查。report 汇总已保存的 JSON。", allow_abbrev=False)
-    parser.add_argument("--version", action="version", version="%(prog)s 0.7.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 0.8.0")
     commands = parser.add_subparsers(dest="action", required=True)
+    demo = commands.add_parser("demo", allow_abbrev=False, help="离线复算样板，生成总览和双面工作台")
+    demo.add_argument("--case", choices=("beam", "all"), default="beam", help="默认 beam，all 追加 A、B、Rev")
+    demo.add_argument("--out", type=Path, default=Path("demo-out"), help="新目录或空目录")
+    demo.add_argument("--with-faults", action="store_true", help="注入耐压与缺货故障，预期退出 1")
     for name in ("build", "revise"):
         build = commands.add_parser(name, allow_abbrev=False, help="编译蓝图或保护性改版，默认离线")
         build.add_argument("input", type=Path)
@@ -72,7 +76,7 @@ def _args(argv):
     circuit = commands.add_parser("circuit", help="核对原理图网表与实装 BOM", allow_abbrev=False)
     circuit.add_argument("input", type=Path, help="JLCEDA.net、Protel2.net 或 .eprj3 单页原理图工程")
     circuit.add_argument("--max-decoupling-mm", type=float, default=5.0, help="去耦中心距离参考值，默认 5 mm")
-    circuit.add_argument("--bom", required=True, type=Path, help="实装 BOM CSV 或 TSV")
+    circuit.add_argument("--bom", type=Path, help="实装 BOM CSV 或 TSV，单页工程可省略")
     check.add_argument("--circuit", type=Path, help="附加电路检查，配合 --bom 使用")
     check.add_argument("--bom", type=Path, help="电路检查所用 BOM")
     check.add_argument("--mech", type=Path, metavar="ENC", help="配合 --project 核对参数化外壳")
@@ -326,6 +330,9 @@ def _verdict(action, result):
 
 
 def _dispatch(args):
+    if args.action == "demo":
+        import offline_demo
+        return offline_demo.run(args)
     if args.action in ("build", "revise"):
         from blueprint import execute
         return execute(args)

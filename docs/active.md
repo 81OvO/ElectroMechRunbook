@@ -4,18 +4,20 @@
 
 ## 复现
 
-在工具根运行。首行仅离线预审。第二行起仅限有系统库及本地编辑授权的串行操作者，参阅 [建板说明](build.md)。其余命令读取本次生成的文件。新工程及报告请使用尚不存在的输出名。
+[附带的离线样例](../examples/blueprints/results/beam/native/)采用合成库件、重建网表和制造几何子集，见[样例边界](build.md#复核附带成果)。下列步骤从工具根运行。首行仅离线预审。第二行起仅限有系统库及本地编辑授权的串行操作者，参阅 [建板说明](build.md)。其余命令读取本次生成的文件。新工程及报告请使用尚不存在的输出名。
 
 ~~~console
 python -B -S -X utf8 emr.py build examples/active/beam.json --dry-run --out beam-plan
 python -B -X utf8 emr.py build examples/active/beam.json --run-eda --out beam
 python -B -X utf8 emr.py inspect beam/native --full > inspected.json
+python -B -X utf8 emr.py circuit beam/native/project
+python -B -X utf8 emr.py circuit beam/native/Protel2.net --bom beam/native/bom.csv
 python -B -X utf8 emr.py circuit beam/native/JLCEDA.net --bom beam/native/bom.csv > circuit.json
 python -B -X utf8 emr.py mech beam/native/project/project.eprj3 --enclosure examples/active/case.json --svg shell.svg > shell.json
 python -B -X utf8 emr.py report --interactive --before beam/saved --after beam/native --inspect inspected.json --circuit circuit.json --mech shell.json --compare beam/compare.json --guard beam/guard.json --pricing examples/active/pricing.json --output beam.html
 ~~~
 
-重定向须保存 UTF-8。本例 circuit 使用同版 JLCEDA.net 与 bom.csv，独验改用原生 .eprj3 索引或 Protel2.net 输入均退出 2，结论仅限上述已验组合。两个叠图输入是同板保存与重开快照。真正的母版与改版对照见 [交互审图](interactive.md)。
+重定向须保存 UTF-8。本例三种电路输入均通过。工程直读只按图页实装标志审查，另两条与独立 BOM 对账。两个叠图输入是同板保存与重开快照。选底面，对照 ESD1、ESD2 和四处正常底膏窗。真正的母版与改版对照见 [交互审图](interactive.md)。
 
 ## 通用端子约束
 
@@ -28,4 +30,4 @@ parts 中可增加 terminals 对象，键是全量引脚号，值如 `{"name":"V
 - 本次导出 11 颗、23 脚、6 网。两次专业版 4.1.128.eafc08c8 图板严检均无报项且飞线为零，顶膏 15、底膏 4，两个安装孔、四个排针镀孔。实导文件电路检查通过，U1 至 C1、C2 中心距分别约 3.57 和 3.51 mm，中心距按原生位置另算。PPTC 库描述保持 250 mA、跳闸 500 mA，均高于 LDO 标称 200 mA，不能证明其能保护 LDO。双向器件库描述钳位 8.6 V，不能据此保证 6 V 工作电压项的器件受保护。瞬态、电容偏压和稳定性、温升、倒灌、反插、信号指示亮度仍待核。
 - [外壳](../examples/active/case.json) 假设厚板 1.6 mm、顶净 10、底净 4、壁厚 1.5、工艺余量 0.3。两只直排针按塑高 2.5 加配合针 6 mm，顶部插拔；插头外廓及其余包络均为假设。两口插头单侧最小净隙约 0.59 和 0.60 mm，底面抑制器净余 2.7 mm。安装孔配两根螺柱。保留异形、偏移或圆角焊盘铜边人工复核。焊点、排针尾、线束、完整插合与实物未核。
 - [价格模型](../examples/active/pricing.json) 逐行对应 U1、C1/C2、R1、LED1、J1/J2、F1/F2、ESD1/ESD2。2026-12-30 合成试算，5 片 2 套，每套器件净用 1.45 元，首次备料 3.82 元、板费 12 元、运费 5 元、翻面操作两套 1 元，合计 21.82 元。相对全顶贴增 1 元，换得两面膏层实证与靠端口的短回路。同条件较另一款需换封装及电容的候选少 0.70 元。未给用户预算，余量未知，未核实真实报价、库存和供货，不作锁料。
-- 严检与独立格式诊断分列。保存及重开均有 PCB 10 项、图纸 6 项必填字段诊断，图页缺 CANVAS 警告及两处跨文件引用待核。保存与重开版的板框、丝印和钻孔复核无差，铜、阻焊与膏层有微差，抽取轮廓的离散边界距离最大约 0.00164 mm，仍需原生与制造端核对。系统图框含编辑器附带署名和邮箱，原生工程及导出仅留本机档案，不随样例再分发。
+- 以下是原件历史，严检与独立格式诊断分列。新建原始快照有 PCB 10 项、图纸 6 项必填字段错误，图页缺 CANVAS。移除系统图框并补字段、同步通道后，保存和异址重开均为零错误、零警告，各保留两处跨文档引用提示。计划 24 段，编辑器在分支点拆为 29 条原生走线。初建到同步的铜、阻焊与膏层仍有微差，同步后保存与重开两版的九层平面轮廓和钻孔本次未见差异。原始快照与库件不随包分发。附带样例未重新执行编辑器检查。

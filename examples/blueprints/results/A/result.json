@@ -8,7 +8,7 @@
     "status": "pass",
     "format": "JLCEDA",
     "sha256": {
-      "netlist": "227a5ddce93ee1e4da0113b3d380b1e94387787858a24cd6f138642238af96b6",
+      "netlist": "99558ffa3c347eccc95c530456464d4a532a8602f8033895f6d8b48fec5c6bb6",
       "bom": "0d6b18a2d1ddaadb48d452123b7d7ecb2b8ae2d39ad87adeba13573fc6f1e827"
     },
     "release": false,
@@ -20,10 +20,68 @@
     },
     "issues": [],
     "max_decoupling_mm": 5.0,
-    "范围": "按标注与已识别网络核对。仅有板上毫米坐标时检查中心距，未证保护能力、布局或同版。"
+    "范围": "按标注与已识别网络核对。仅有板上毫米坐标时检查中心距，未证保护能力、布局或同版。",
+    "evidence_scope": "原始蓝图预检，摘要对应原始预检输入，不是同目录工程导出。"
   },
   "geometry_only": [],
+  "format": {
+    "before_sync": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "saved": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "native": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    }
+  },
   "strict": {
+    "raw": true,
     "save": true,
     "reopen": true
   },
@@ -33,5 +91,9 @@
     "guard": "pass",
     "compare": "pass"
   },
-  "status": "pass"
+  "status": "pass",
+  "provenance": "synthetic offline fixture",
+  "native_run": false,
+  "scope_note": "仅离线回归。严检及格式字段是历史回归期望值。本副本未在编辑器中打开、保存、严检或导出。",
+  "evidence_scope": "预期结果源于原件。列出的摘要绑定离线副本，本副本未在编辑器中验证。"
 }

@@ -1,0 +1,99 @@
+{
+  "action": "build",
+  "release": false,
+  "dry_run": false,
+  "circuit": {
+    "命令": "circuit",
+    "检查结果": "通过",
+    "status": "pass",
+    "format": "JLCEDA",
+    "sha256": {
+      "netlist": "5a6788d97ebac5e75aac365291615bd4ad5aa67646eacb660675d37c0985a459",
+      "bom": "5110c3d92532c2ff7ce89f0f5124241e45ac3dacb62390d561af1beb8922dcff"
+    },
+    "release": false,
+    "summary": {
+      "components": 11,
+      "nets": 6,
+      "error": 0,
+      "warn": 0
+    },
+    "issues": [],
+    "max_decoupling_mm": 5.0,
+    "范围": "按标注与已识别网络核对。仅有板上毫米坐标时检查中心距，未证保护能力、布局或同版。",
+    "evidence_scope": "原始蓝图预检，摘要对应原始预检输入，不是同目录工程导出。"
+  },
+  "geometry_only": [],
+  "format": {
+    "before_sync": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "saved": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "native": {
+      "epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    }
+  },
+  "strict": {
+    "raw": true,
+    "save": true,
+    "reopen": true
+  },
+  "reviews": {
+    "inspect": "pass",
+    "circuit": "pass",
+    "guard": "pass",
+    "compare": "pass"
+  },
+  "status": "pass",
+  "provenance": "synthetic offline fixture",
+  "native_run": false,
+  "scope_note": "仅离线回归。严检及格式字段是历史回归期望值。本副本未在编辑器中打开、保存、严检或导出。",
+  "evidence_scope": "预期结果源于原件。列出的摘要绑定离线副本，本副本未在编辑器中验证。"
+}

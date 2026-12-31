@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "issues": [],
+  "summary": {
+    "layers": 2,
+    "native": true,
+    "pads": 23,
+    "holes": 6,
+    "tracks": 58,
+    "fitted": 11,
+    "limits_mm": {
+      "clearance": 0.15,
+      "edge": 0.25,
+      "return_via": 2,
+      "antipad_exclusion": 0.7
+    },
+    "islands": 9,
+    "connected_components": 6,
+    "nets": 6,
+    "bounds_mm": [
+      0.0,
+      0.0,
+      44.0,
+      24.0
+    ],
+    "edge_mm": 4.994400000000001,
+    "clearance_mm": 0.5400000000000009,
+    "returns": [],
+    "paste_T": 15,
+    "paste_B": 4
+  },
+  "release": false,
+  "complete": true,
+  "scope": "仅核提供的文件、名义几何或指定改版锁。未核公差、实物、电性能和原生重开。",
+  "命令": "inspect",
+  "检查结果": "通过",
+  "provenance": "synthetic offline fixture",
+  "native_run": false,
+  "scope_note": "仅离线回归。严检及格式字段是历史回归期望值。本副本未在编辑器中打开、保存、严检或导出。",
+  "evidence_scope": "预期结果源于原件。列出的摘要绑定离线副本，本副本未在编辑器中验证。"
+}

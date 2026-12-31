@@ -281,10 +281,30 @@ def _brand(value):
     return None
 
 
+def product_brand(item):
+    legacy = _brand(item.get("productGradePlateName"))
+    current = _brand(item.get("brandName"))
+    if legacy and current and legacy != current:
+        raise ValueError(_INVALID)
+    return current or legacy
+
+
 def _url(value):
     if isinstance(value, str) and re.fullmatch(r"https://item\.szlcsc\.com/[0-9]+\.html", value):
         return value
     return None
+
+
+def delivery_date(value):
+    pattern = r"(?:[0-9]{1,4}(?:-[0-9]{1,4})?(?:个工作日|工作日|天|小时|分钟)内?|当日|当天|次日|今日|明日)发货"
+    return value if isinstance(value, str) and re.fullmatch(pattern, value) else None
+
+
+def _adjacent(left, right, pack):
+    end = left["endPurchasedNumber"]
+    start = right["startPurchasedNumber"]
+    # Some tables list only legal pack multiples. Never bridge a missing buyable quantity.
+    return start == end + 1 or (start == end + pack and end % pack == 0)
 
 
 def project(result, number, qty, queried_at, day):
@@ -336,9 +356,14 @@ def project(result, number, qty, queried_at, day):
     hot = result.get("isHot", item.get("isHot") if unified else None)
     sales = result.get("recentlySalesCount", item.get("recentlySalesCount") if unified else None)
     label = item.get("smtLabel")
+    if unified:
+        for key in ("smtLabel", "recentlySalesCount", "isHot", "deliveryDate"):
+            if key in item and key in result and result[key] != item[key]:
+                raise ValueError(_INVALID)
+        label = result.get("smtLabel", label)
     url = _url(result.get("productUrl", item.get("productUrl") if unified else None))
     row = dict(
-        brand=_brand(item.get("productGradePlateName")),
+        brand=product_brand(item),
         smtLabel=label if label in ("SMT基础库", "SMT扩展库", "SMT优选库") else None,
         recentlySalesCount=_count(sales, 0) if sales is not None else None,
         isHot=hot if type(hot) is bool else None,
@@ -354,6 +379,11 @@ def project(result, number, qty, queried_at, day):
         isShowPrice=visible, **facts,
     )
     if unified:
+        row["deliveryDate"] = delivery_date(result.get("deliveryDate", item.get("deliveryDate")))
+        missing = [name for key, name in (("smtLabel", "SMT 库别"), ("recentlySalesCount", "近期销量"),
+                                          ("deliveryDate", "发货时效")) if row[key] is None]
+        if missing:
+            warnings.append("、".join(missing) + "未知，须另核。")
         _readonly(row, result, item)
     return row
 
@@ -408,7 +438,7 @@ def _readonly(row, result, item):
     tiers = row["tiers"]
     if (len(tiers) < 2 or tiers[0]["startPurchasedNumber"] > first
             or any(t["productPrice"] is None for t in tiers)
-            or any(a["endPurchasedNumber"] + 1 != b["startPurchasedNumber"]
+            or any(not _adjacent(a, b, pack)
                    for a, b in zip(tiers, tiers[1:]))):
         warnings.append("未获从起购档连续覆盖的多档价，不能套用高量报价。")
         return
@@ -418,6 +448,9 @@ def _readonly(row, result, item):
                                  for obj in (item, result, *item["productPriceList"]))):
         warnings.append("请另核现货、币种与计价单位，未试算。")
         return
+    if "currency" not in item and "currency" not in result and any(
+            "currency" not in tier for tier in item["productPriceList"]):
+        warnings.append("未逐档标明币种，按国内站人民币 CNY 参考，实际结算币种须另核。")
     for tier in tiers:
         if (tier["startPurchasedNumber"] <= buy
                 and (tier["endPurchasedNumber"] == -1 or buy <= tier["endPurchasedNumber"])):

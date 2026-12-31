@@ -1,0 +1,327 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "emr1": {
+      "props": {
+        "Designator": "J1",
+        "Unique ID": "emr1",
+        "Manufacturer Part": "KH-2.54PH180-1X2P-L11.5",
+        "Supplier Part": "C2905434",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes",
+        "DeviceName": "KH-2.54PH180-1X2P-L11.5",
+        "FootprintName": "HDR-TH_2P-P2.54-V-M",
+        "Symbol": "173fcb8cc0a54ad8",
+        "Device": "2ec33c65eba6d5f4",
+        "Footprint": "1451dc791df1d92d",
+        "Name": "KH-2.54PH180-1X2P-L11.5"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "5V_IN"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "emr2": {
+      "props": {
+        "Designator": "ESD1",
+        "Unique ID": "emr2",
+        "Manufacturer Part": "TPESD5D5.0CT1G",
+        "Supplier Part": "C2827714",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes",
+        "DeviceName": "TPESD5D5.0CT1G",
+        "FootprintName": "SOD-523_L1.2-W0.8-LS1.6-BI",
+        "Symbol": "262c934c3f573db5",
+        "Device": "e82f1e784869947c",
+        "Footprint": "a8c7d77e6964e6a6",
+        "Name": "TPESD5D5.0CT1G"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "5V_IN"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "emr3": {
+      "props": {
+        "Designator": "F1",
+        "Unique ID": "emr3",
+        "Manufacturer Part": "nSMD025-24V",
+        "Supplier Part": "C70069",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes",
+        "DeviceName": "nSMD025-24V",
+        "FootprintName": "F1206",
+        "Symbol": "24d72f37f9f53d3b",
+        "Device": "3cd1d25094c3d519",
+        "Footprint": "cce99f0e73df1443",
+        "Name": "nSMD025-24V"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "5V_IN"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "5V"
+        }
+      }
+    },
+    "emr4": {
+      "props": {
+        "Designator": "C1",
+        "Unique ID": "emr4",
+        "Value": "1uF",
+        "Voltage Rating": "50V",
+        "Manufacturer Part": "CL10A105KB8NNNC",
+        "Supplier Part": "C15849",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes",
+        "DeviceName": "CL10A105KB8NNNC",
+        "FootprintName": "C0603",
+        "Symbol": "1c85f42dfc801f01",
+        "Device": "265c453062e52022",
+        "Footprint": "a6e0435ec348a616",
+        "Name": "1uF"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "5V"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "emr5": {
+      "props": {
+        "Designator": "U1",
+        "Unique ID": "emr5",
+        "Manufacturer Part": "XC6206P332MR-G",
+        "Supplier Part": "C5446",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes",
+        "DeviceName": "XC6206P332MR-G_C5446",
+        "FootprintName": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+        "Symbol": "bd68ccbf12ca83e2",
+        "Device": "de6f8fbbe842ae97",
+        "Footprint": "c858356e28f9ad9f",
+        "Name": "XC6206P332MR-G"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "GND",
+          "number": "1",
+          "net": "GND"
+        },
+        "2": {
+          "name": "Vout",
+          "number": "2",
+          "net": "3V3"
+        },
+        "3": {
+          "name": "Vin",
+          "number": "3",
+          "net": "5V"
+        }
+      }
+    },
+    "emr6": {
+      "props": {
+        "Designator": "C2",
+        "Unique ID": "emr6",
+        "Value": "1uF",
+        "Voltage Rating": "50V",
+        "Manufacturer Part": "CL10A105KB8NNNC",
+        "Supplier Part": "C15849",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes",
+        "DeviceName": "CL10A105KB8NNNC",
+        "FootprintName": "C0603",
+        "Symbol": "1c85f42dfc801f01",
+        "Device": "265c453062e52022",
+        "Footprint": "a6e0435ec348a616",
+        "Name": "1uF"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "emr7": {
+      "props": {
+        "Designator": "R1",
+        "Unique ID": "emr7",
+        "Value": "1kΩ",
+        "Manufacturer Part": "0603WAF1001T5E",
+        "Supplier Part": "C21190",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes",
+        "DeviceName": "0603WAF1001T5E",
+        "FootprintName": "R0603",
+        "Symbol": "62a7b2e1e97bc490",
+        "Device": "8e9059b09a14d7a4",
+        "Footprint": "697201cb1a83ce45",
+        "Name": "1kΩ"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "LAMP"
+        }
+      }
+    },
+    "emr8": {
+      "props": {
+        "Designator": "LED1",
+        "Unique ID": "emr8",
+        "Manufacturer Part": "KT-0603R",
+        "Supplier Part": "C2286",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes",
+        "DeviceName": "KT-0603R",
+        "FootprintName": "LED-SMD_L1.6-W0.8-R-RD_KT-0603R",
+        "Symbol": "e8da80dbf32a0093",
+        "Device": "aae717424b9c9979",
+        "Footprint": "5f0fab01eea39aaa",
+        "Name": "KT-0603R"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "number": "1",
+          "net": "LAMP"
+        },
+        "2": {
+          "name": "K",
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "emr9": {
+      "props": {
+        "Designator": "F2",
+        "Unique ID": "emr9",
+        "Manufacturer Part": "nSMD025-24V",
+        "Supplier Part": "C70069",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes",
+        "DeviceName": "nSMD025-24V",
+        "FootprintName": "F1206",
+        "Symbol": "24d72f37f9f53d3b",
+        "Device": "3cd1d25094c3d519",
+        "Footprint": "cce99f0e73df1443",
+        "Name": "nSMD025-24V"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "3V3_OUT"
+        }
+      }
+    },
+    "emr10": {
+      "props": {
+        "Designator": "ESD2",
+        "Unique ID": "emr10",
+        "Manufacturer Part": "TPESD5D5.0CT1G",
+        "Supplier Part": "C2827714",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes",
+        "DeviceName": "TPESD5D5.0CT1G",
+        "FootprintName": "SOD-523_L1.2-W0.8-LS1.6-BI",
+        "Symbol": "262c934c3f573db5",
+        "Device": "e82f1e784869947c",
+        "Footprint": "a8c7d77e6964e6a6",
+        "Name": "TPESD5D5.0CT1G"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "3V3_OUT"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "emr11": {
+      "props": {
+        "Designator": "J2",
+        "Unique ID": "emr11",
+        "Manufacturer Part": "KH-2.54PH180-1X2P-L11.5",
+        "Supplier Part": "C2905434",
+        "EMR_Fitted": "yes",
+        "Add into BOM": "yes",
+        "DeviceName": "KH-2.54PH180-1X2P-L11.5",
+        "FootprintName": "HDR-TH_2P-P2.54-V-M",
+        "Symbol": "173fcb8cc0a54ad8",
+        "Device": "2ec33c65eba6d5f4",
+        "Footprint": "1451dc791df1d92d",
+        "Name": "KH-2.54PH180-1X2P-L11.5"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "3V3_OUT"
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    }
+  },
+  "provenance": "synthetic offline fixture",
+  "native_run": false,
+  "release": false,
+  "scope_note": "仅离线回归。严检及格式字段是历史回归期望值。本副本未在编辑器中打开、保存、严检或导出。"
+}

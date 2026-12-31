@@ -40,7 +40,8 @@ def validate_locks(locks, refs, tracks):
 
 
 def compile_board(b):
-    fields(b, ["size", "layers", "parts", "tracks", "vias", "pours", "locks", "holes", "radius"], ["zones"])
+    fields(b, ["size", "layers", "parts", "tracks", "vias", "pours", "locks", "holes", "radius"], ["zones", "frame"])
+    require(b.get("frame", "blank") == "blank", "新建工程只支持空白图框")
     size = point(b["size"], [1000, 1000])
     require(min(size) >= 1, "板框过小")
     quantity(b["radius"], 0, min(size)/2)
@@ -126,12 +127,19 @@ def compile_board(b):
                 < 2*min(x, y, size[0]-x, size[1]-y), "过孔尺寸或位置")
     names = set()
     for p in b["pours"]:
-        fields(p, ["name", "net", "layer", "inset", "width"])
+        fields(p, ["name", "net", "layer", "inset", "width"], ["cornerCut"])
         require(label(p["name"]) not in names, "重复铺铜名")
         names.add(p["name"])
         layer(p["layer"], copper)
         quantity(p["width"], .001)
         require(quantity(p["inset"]) < min(size)/2, "铺铜为空")
+        if "cornerCut" in p:
+            cut = quantity(p["cornerCut"])
+            require(p["inset"] < cut < min(size)/2, "铺铜角部切口越界")
+            for v in b["vias"]:
+                for x, y in (v["at"], [m-u for m,u in zip(size,v["at"])]):
+                    require(math.hypot(max(x-cut, 0), max(y-cut, 0)) > v["diameter"]/2,
+                            "铺铜角部切口触及过孔")
     validate_locks(b["locks"], refs, ids)
     fallback(b)
     return b

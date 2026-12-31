@@ -332,6 +332,9 @@ def _circuit(d):
     _need(summary["components"] and summary["nets"])
     _need(d["format"] in ("eprj3", "Protel2", "JLCEDA"))
     keys = {"netlist", "bom"} | ({"sheet"} if d["format"] == "eprj3" else set())
+    if "bom_source" in d:
+        _need(d["format"] == "eprj3" and d["bom_source"] == "sheet-only")
+        keys.remove("bom")
     _need(d["sha256"].keys() == keys and all(re.fullmatch("[0-9a-f]{64}", x) for x in d["sha256"].values()))
     for issue in issues:
         _need(issue["code"] in {"error": ERRORS, "warn": WARNINGS}[issue["severity"]]
@@ -340,7 +343,8 @@ def _circuit(d):
     for level in ("error", "warn"):
         _need(summary[level] == sum(i["severity"] == level for i in issues))
     _need(d["status"] == ("error" if summary["error"] else "warn" if summary["warn"] else "pass"))
-    return _table(["格式", "元件", "网络", "硬缺陷", "提示"],
+    note = "<p>仅用图页实装属性，未与独立 BOM 对账。</p>" if "bom_source" in d else ""
+    return note + _table(["格式", "元件", "网络", "硬缺陷", "提示"],
                   [[d["format"], summary["components"], summary["nets"], summary["error"], summary["warn"]]])
 
 
@@ -386,7 +390,7 @@ def _highlight(name, d):
     return f'未核 {d["summary"]["unknown"]} 项'
 
 
-def _section(name, path):
+def _section(name, path, scopes=None):
     try:
         raw = _read(path)
         d = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_unique)
@@ -400,6 +404,8 @@ def _section(name, path):
             _need(d["release"] is False and isinstance(d["issues"], list))
         body = {"plan": _plan, "guard": _guard, "fit": _fit,
                 "inspect": _inspect, "compare": _compare, "circuit": _circuit, "mech": _mech}[name](d)
+        if scopes is not None and name == "circuit" and "bom_source" in d:
+            scopes[name] = "仅核图页，未核独立 BOM"
         body += _findings(d.get("issues", []))
     except (OSError, TypeError, ValueError, KeyError, IndexError, AttributeError, RecursionError) as exc:
         raise ValueError(f"--{name} 需要该命令的有效 UTF-8 JSON 标准输出，"
@@ -417,6 +423,7 @@ def run(args):
         return dashboard(args)
     if any(getattr(args, name, None) for name in ("before", "after", "markers", "pricing")):
         raise ValueError("叠图、定位与批量试算需要 --interactive")
+    scopes = _SCOPE.copy()
     sections, results, figures, highlights = [], {}, [], {}
     names = [k for k in _TITLES if k != "mech" or getattr(args, k, None)]
     for name in names:
@@ -424,7 +431,7 @@ def run(args):
         if files:
             if len(files) != 1:
                 raise ValueError(f"--{name} 只接受一份报告")
-            results[name], html, highlights[name] = _section(name, files[0])
+            results[name], html, highlights[name] = _section(name, files[0], scopes)
             sections.append(html)
     if not sections:
         raise ValueError("至少提供 plan、guard、inspect、compare、fit、circuit、mech 中一类命令的 JSON 输出")
@@ -448,7 +455,7 @@ def run(args):
               (warnings, "仅警告的报告"), (len(missing), "缺少报告")]
     stats = "".join(f'<div class="stat"><strong>{n}</strong><span>{label}</span></div>' for n, label in counts)
     summary = _table(["命令", "局部结论", "重点", "范围"],
-                     [[k, results.get(k, "未提供"), highlights.get(k, "—"), _SCOPE[k]] for k in names])
+                     [[k, results.get(k, "未提供"), highlights.get(k, "—"), scopes[k]] for k in names])
     page = f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">

@@ -1,0 +1,2769 @@
+{
+  "命令": "mech",
+  "检查结果": "警告",
+  "status": "warn",
+  "release": false,
+  "rules": [
+    {
+      "code": "NATIVE",
+      "ref": "PCB",
+      "message": "异形、偏移或圆角焊盘按标称中心与外形，需复核实际铜边",
+      "status": "warn",
+      "metrics": {}
+    },
+    {
+      "code": "OUTLINE",
+      "ref": "PCB",
+      "message": "板框至内壁 · 净隙 1.00 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 0.9999991,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WINDOW",
+      "ref": "J1",
+      "message": "开孔至壁面边界 · 净隙 4.50 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 4.5,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WALL",
+      "ref": "J1",
+      "message": "实体至非开孔侧壁 · 净隙 5.72 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 5.7244,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "ALIGN",
+      "ref": "J1",
+      "message": "中心偏移容差余量 · 净隙 0.14 mm",
+      "status": "pass",
+      "metrics": {
+        "offset": 0.01252198,
+        "clearance": 0.13747802,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "OPENING",
+      "ref": "J1",
+      "message": "top 开孔偏移 0.01 mm · 净隙 1.22 mm",
+      "status": "pass",
+      "metrics": {
+        "du": -0.0056,
+        "dv": -0.0112,
+        "offset": 0.01252198,
+        "width": 5.08,
+        "height": 2.54,
+        "rotation": -90,
+        "radius": 0,
+        "clearance": 1.2244,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "PLUG",
+      "ref": "J1",
+      "message": "插头直线插拔 · 净隙 0.59 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 0.5944,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "REACH",
+      "ref": "J1",
+      "message": "外壁至接口插合余量 · 净隙 4.00 mm",
+      "status": "pass",
+      "metrics": {
+        "required": 3.0,
+        "clearance": 4.0,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WALL",
+      "ref": "ESD1",
+      "message": "实体至非开孔侧壁 · 净隙 9.29 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 9.2884,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "HEIGHT",
+      "ref": "ESD1",
+      "message": "底盖 · 实高 1.00，容许 3.70 mm · 净隙 2.70 mm",
+      "status": "pass",
+      "metrics": {
+        "height": 1,
+        "allowance": 0.3,
+        "allowed": 3.7,
+        "required": 1.3,
+        "clearance": 2.7,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WALL",
+      "ref": "F1",
+      "message": "实体至非开孔侧壁 · 净隙 10.79 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 10.7912,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "HEIGHT",
+      "ref": "F1",
+      "message": "顶盖 · 实高 1.50，容许 9.70 mm · 净隙 8.20 mm",
+      "status": "pass",
+      "metrics": {
+        "height": 1.5,
+        "allowance": 0.3,
+        "allowed": 9.7,
+        "required": 1.8,
+        "clearance": 8.2,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WALL",
+      "ref": "C1",
+      "message": "实体至非开孔侧壁 · 净隙 11.40 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 11.403,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "HEIGHT",
+      "ref": "C1",
+      "message": "顶盖 · 实高 1.10，容许 9.70 mm · 净隙 8.60 mm",
+      "status": "pass",
+      "metrics": {
+        "height": 1.1,
+        "allowance": 0.3,
+        "allowed": 9.7,
+        "required": 1.4,
+        "clearance": 8.6,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WALL",
+      "ref": "U1",
+      "message": "实体至非开孔侧壁 · 净隙 11.44 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 11.4388,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "HEIGHT",
+      "ref": "U1",
+      "message": "顶盖 · 实高 1.40，容许 9.70 mm · 净隙 8.30 mm",
+      "status": "pass",
+      "metrics": {
+        "height": 1.4,
+        "allowance": 0.3,
+        "allowed": 9.7,
+        "required": 1.7,
+        "clearance": 8.3,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WALL",
+      "ref": "C2",
+      "message": "实体至非开孔侧壁 · 净隙 11.86 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 11.8572,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "HEIGHT",
+      "ref": "C2",
+      "message": "顶盖 · 实高 1.10，容许 9.70 mm · 净隙 8.60 mm",
+      "status": "pass",
+      "metrics": {
+        "height": 1.1,
+        "allowance": 0.3,
+        "allowed": 9.7,
+        "required": 1.4,
+        "clearance": 8.6,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WALL",
+      "ref": "R1",
+      "message": "实体至非开孔侧壁 · 净隙 11.10 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 11.0982,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "HEIGHT",
+      "ref": "R1",
+      "message": "顶盖 · 实高 0.90，容许 9.70 mm · 净隙 8.80 mm",
+      "status": "pass",
+      "metrics": {
+        "height": 0.9,
+        "allowance": 0.3,
+        "allowed": 9.7,
+        "required": 1.2,
+        "clearance": 8.8,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WALL",
+      "ref": "LED1",
+      "message": "实体至非开孔侧壁 · 净隙 8.00 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 7.9994,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "HEIGHT",
+      "ref": "LED1",
+      "message": "顶盖 · 实高 1.20，容许 9.70 mm · 净隙 8.50 mm",
+      "status": "pass",
+      "metrics": {
+        "height": 1.2,
+        "allowance": 0.3,
+        "allowed": 9.7,
+        "required": 1.5,
+        "clearance": 8.5,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WALL",
+      "ref": "F2",
+      "message": "实体至非开孔侧壁 · 净隙 10.79 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 10.7912,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "HEIGHT",
+      "ref": "F2",
+      "message": "顶盖 · 实高 1.50，容许 9.70 mm · 净隙 8.20 mm",
+      "status": "pass",
+      "metrics": {
+        "height": 1.5,
+        "allowance": 0.3,
+        "allowed": 9.7,
+        "required": 1.8,
+        "clearance": 8.2,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WALL",
+      "ref": "ESD2",
+      "message": "实体至非开孔侧壁 · 净隙 9.30 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 9.2956,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "HEIGHT",
+      "ref": "ESD2",
+      "message": "底盖 · 实高 1.00，容许 3.70 mm · 净隙 2.70 mm",
+      "status": "pass",
+      "metrics": {
+        "height": 1,
+        "allowance": 0.3,
+        "allowed": 3.7,
+        "required": 1.3,
+        "clearance": 2.7,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WINDOW",
+      "ref": "J2",
+      "message": "开孔至壁面边界 · 净隙 4.50 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 4.5,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "WALL",
+      "ref": "J2",
+      "message": "实体至非开孔侧壁 · 净隙 5.73 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 5.7316,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "ALIGN",
+      "ref": "J2",
+      "message": "中心偏移容差余量 · 净隙 0.14 mm",
+      "status": "pass",
+      "metrics": {
+        "offset": 0.01131371,
+        "clearance": 0.13868629,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "OPENING",
+      "ref": "J2",
+      "message": "top 开孔偏移 0.01 mm · 净隙 1.23 mm",
+      "status": "pass",
+      "metrics": {
+        "du": -0.0016,
+        "dv": -0.0112,
+        "offset": 0.01131371,
+        "width": 5.08,
+        "height": 2.54,
+        "rotation": -90,
+        "radius": 0,
+        "clearance": 1.2284,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "PLUG",
+      "ref": "J2",
+      "message": "插头直线插拔 · 净隙 0.60 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 0.5984,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "REACH",
+      "ref": "J2",
+      "message": "外壁至接口插合余量 · 净隙 4.00 mm",
+      "status": "pass",
+      "metrics": {
+        "required": 3.0,
+        "clearance": 4.0,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "EDGE",
+      "ref": "H1",
+      "message": "孔至板边 · 净隙 2.80 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 2.79999948,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "MOUNT",
+      "ref": "H1",
+      "message": "孔柱偏心 0.00 mm · 净隙 0.20 mm",
+      "status": "pass",
+      "metrics": {
+        "offset": 5.4e-07,
+        "dx": 3.8e-07,
+        "dy": 3.8e-07,
+        "clearance": 0.1999996,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "POST",
+      "ref": "H1",
+      "message": "柱禁布区至内壁 · 净隙 2.75 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 2.75,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J1.1",
+      "message": "H1 禁布区与 pads · 净隙 6.07 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 6.06845213,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J1.2",
+      "message": "H1 禁布区与 pads · 净隙 3.76 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 3.7585614,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD1.1",
+      "message": "H1 禁布区与 pads · 净隙 6.07 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 6.06873031,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD1.2",
+      "message": "H1 禁布区与 pads · 净隙 7.36 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 7.35550242,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F1.1",
+      "message": "H1 禁布区与 pads · 净隙 8.34 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 8.34067373,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F1.2",
+      "message": "H1 禁布区与 pads · 净隙 10.31 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 10.31322805,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C1.1",
+      "message": "H1 禁布区与 pads · 净隙 13.10 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 13.10031739,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C1.2",
+      "message": "H1 禁布区与 pads · 净隙 13.72 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 13.71750791,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "U1.1",
+      "message": "H1 禁布区与 pads · 净隙 17.62 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 17.62385576,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "U1.2",
+      "message": "H1 禁布区与 pads · 净隙 18.35 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 18.34578488,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "U1.3",
+      "message": "H1 禁布区与 pads · 净隙 15.71 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 15.70581441,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C2.1",
+      "message": "H1 禁布区与 pads · 净隙 19.98 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 19.98036574,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C2.2",
+      "message": "H1 禁布区与 pads · 净隙 20.47 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 20.46892946,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "R1.1",
+      "message": "H1 禁布区与 pads · 净隙 22.61 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 22.61434545,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "R1.2",
+      "message": "H1 禁布区与 pads · 净隙 23.01 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 23.01082547,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LED1.1",
+      "message": "H1 禁布区与 pads · 净隙 22.11 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 22.10612861,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LED1.2",
+      "message": "H1 禁布区与 pads · 净隙 22.32 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 22.32071882,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F2.1",
+      "message": "H1 禁布区与 pads · 净隙 24.55 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 24.55444127,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F2.2",
+      "message": "H1 禁布区与 pads · 净隙 27.31 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 27.31291989,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD2.1",
+      "message": "H1 禁布区与 pads · 净隙 29.52 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 29.52138178,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD2.2",
+      "message": "H1 禁布区与 pads · 净隙 29.88 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 29.88230621,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J2.1",
+      "message": "H1 禁布区与 pads · 净隙 31.77 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 31.76620709,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J2.2",
+      "message": "H1 禁布区与 pads · 净隙 31.41 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 31.40593188,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE1",
+      "message": "H1 禁布区与 copper · 净隙 7.07 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 7.0682952,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE2",
+      "message": "H1 禁布区与 copper · 净隙 11.18 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 11.18062769,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE3",
+      "message": "H1 禁布区与 copper · 净隙 12.36 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 12.35601475,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE4",
+      "message": "H1 禁布区与 copper · 净隙 12.65 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 12.65393753,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE5",
+      "message": "H1 禁布区与 copper · 净隙 18.80 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 18.79974554,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE6",
+      "message": "H1 禁布区与 copper · 净隙 22.90 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 22.89990085,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE7",
+      "message": "H1 禁布区与 copper · 净隙 23.38 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 23.37822585,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE8",
+      "message": "H1 禁布区与 copper · 净隙 23.31 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 23.31305648,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE9",
+      "message": "H1 禁布区与 copper · 净隙 23.87 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 23.87364691,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE10",
+      "message": "H1 禁布区与 copper · 净隙 22.62 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 22.62049604,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE11",
+      "message": "H1 禁布区与 copper · 净隙 27.98 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 27.97843686,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE12",
+      "message": "H1 禁布区与 copper · 净隙 1.98 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 1.98213607,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE13",
+      "message": "H1 禁布区与 copper · 净隙 1.75 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 1.75264112,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE14",
+      "message": "H1 禁布区与 copper · 净隙 29.57 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 29.57243873,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE15",
+      "message": "H1 禁布区与 copper · 净隙 31.74 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 31.74448613,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE16",
+      "message": "H1 禁布区与 copper · 净隙 12.22 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 12.22228268,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE17",
+      "message": "H1 禁布区与 copper · 净隙 1.98 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 1.98213607,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE18",
+      "message": "H1 禁布区与 copper · 净隙 16.92 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 16.92314019,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE19",
+      "message": "H1 禁布区与 copper · 净隙 12.15 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 12.14728283,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE20",
+      "message": "H1 禁布区与 copper · 净隙 19.18 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 19.17782308,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE21",
+      "message": "H1 禁布区与 copper · 净隙 16.85 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 16.84814034,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE22",
+      "message": "H1 禁布区与 copper · 净隙 22.27 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 22.26616851,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE23",
+      "message": "H1 禁布区与 copper · 净隙 19.10 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 19.10282323,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE24",
+      "message": "H1 禁布区与 copper · 净隙 22.19 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 22.19116866,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE25",
+      "message": "H1 禁布区与 copper · 净隙 4.45 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 4.44588874,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE26",
+      "message": "H1 禁布区与 copper · 净隙 7.07 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 7.0682952,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE27",
+      "message": "H1 禁布区与 copper · 净隙 4.61 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 4.60588969,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE28",
+      "message": "H1 禁布区与 copper · 净隙 29.99 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 29.98855377,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE29",
+      "message": "H1 禁布区与 copper · 净隙 29.62 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 29.616433,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J1",
+      "message": "H1 禁布区与 components · 净隙 3.25 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 3.24674238,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD1",
+      "message": "H1 禁布区与 components · 净隙 6.04 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 6.03501418,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F1",
+      "message": "H1 禁布区与 components · 净隙 8.45 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 8.4530588,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C1",
+      "message": "H1 禁布区与 components · 净隙 13.14 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 13.13675035,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "U1",
+      "message": "H1 禁布区与 components · 净隙 15.46 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 15.45845443,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C2",
+      "message": "H1 禁布区与 components · 净隙 20.00 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 19.99823396,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "R1",
+      "message": "H1 禁布区与 components · 净隙 22.61 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 22.60995421,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LED1",
+      "message": "H1 禁布区与 components · 净隙 22.04 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 22.03632703,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F2",
+      "message": "H1 禁布区与 components · 净隙 24.80 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 24.80351499,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD2",
+      "message": "H1 禁布区与 components · 净隙 29.26 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 29.26208125,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J2",
+      "message": "H1 禁布区与 components · 净隙 30.93 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 4,
+        "post_y": 4,
+        "clearance": 30.92887261,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "EDGE",
+      "ref": "H2",
+      "message": "孔至板边 · 净隙 2.80 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 2.79999948,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "MOUNT",
+      "ref": "H2",
+      "message": "孔柱偏心 0.00 mm · 净隙 0.20 mm",
+      "status": "pass",
+      "metrics": {
+        "offset": 1.41e-06,
+        "dx": 1.26e-06,
+        "dy": -6.4e-07,
+        "clearance": 0.19999873,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "POST",
+      "ref": "H2",
+      "message": "柱禁布区至内壁 · 净隙 2.75 mm",
+      "status": "pass",
+      "metrics": {
+        "clearance": 2.75,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J1.1",
+      "message": "H2 禁布区与 pads · 净隙 31.25 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 31.25121138,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J1.2",
+      "message": "H2 禁布区与 pads · 净隙 32.00 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 31.9994205,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD1.1",
+      "message": "H2 禁布区与 pads · 净隙 29.90 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 29.89514232,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD1.2",
+      "message": "H2 禁布区与 pads · 净隙 29.53 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 29.5333066,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F1.1",
+      "message": "H2 禁布区与 pads · 净隙 26.71 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 26.7058845,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F1.2",
+      "message": "H2 禁布区与 pads · 净隙 23.88 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 23.88261315,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C1.1",
+      "message": "H2 禁布区与 pads · 净隙 20.65 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 20.65020853,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C1.2",
+      "message": "H2 禁布区与 pads · 净隙 20.14 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 20.13720956,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "U1.1",
+      "message": "H2 禁布区与 pads · 净隙 16.15 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 16.14953886,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "U1.2",
+      "message": "H2 禁布区与 pads · 净隙 15.34 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 15.33526946,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "U1.3",
+      "message": "H2 禁布区与 pads · 净隙 17.98 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 17.98091856,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C2.1",
+      "message": "H2 禁布区与 pads · 净隙 13.94 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 13.94495104,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C2.2",
+      "message": "H2 禁布区与 pads · 净隙 13.30 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 13.29591814,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "R1.1",
+      "message": "H2 禁布区与 pads · 净隙 12.16 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 12.16342101,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "R1.2",
+      "message": "H2 禁布区与 pads · 净隙 11.23 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 11.23463258,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LED1.1",
+      "message": "H2 禁布区与 pads · 净隙 14.36 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 14.36348366,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LED1.2",
+      "message": "H2 禁布区与 pads · 净隙 13.27 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 13.27105949,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F2.1",
+      "message": "H2 禁布区与 pads · 净隙 8.80 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 8.79708673,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F2.2",
+      "message": "H2 禁布区与 pads · 净隙 6.49 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 6.48637111,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD2.1",
+      "message": "H2 禁布区与 pads · 净隙 7.38 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 7.37862185,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD2.2",
+      "message": "H2 禁布区与 pads · 净隙 6.09 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 6.09138848,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J2.1",
+      "message": "H2 禁布区与 pads · 净隙 3.58 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 3.57791618,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J2.2",
+      "message": "H2 禁布区与 pads · 净隙 6.24 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 6.2445834,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE1",
+      "message": "H2 禁布区与 copper · 净隙 27.30 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 27.30235164,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE2",
+      "message": "H2 禁布区与 copper · 净隙 22.99 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 22.99253742,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE3",
+      "message": "H2 禁布区与 copper · 净隙 22.15 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 22.15394297,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE4",
+      "message": "H2 禁布区与 copper · 净隙 18.42 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 18.41679651,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE5",
+      "message": "H2 禁布区与 copper · 净隙 11.78 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 11.77955799,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE6",
+      "message": "H2 禁布区与 copper · 净隙 11.34 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 11.34337662,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE7",
+      "message": "H2 禁布区与 copper · 净隙 10.82 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 10.82331168,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE8",
+      "message": "H2 禁布区与 copper · 净隙 10.82 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 10.82331168,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE9",
+      "message": "H2 禁布区与 copper · 净隙 9.59 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 9.59337665,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE10",
+      "message": "H2 禁布区与 copper · 净隙 12.59 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 12.58859605,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE11",
+      "message": "H2 禁布区与 copper · 净隙 4.61 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 4.60589162,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE12",
+      "message": "H2 禁布区与 copper · 净隙 32.75 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 32.75106848,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE13",
+      "message": "H2 禁布区与 copper · 净隙 32.44 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 32.43849929,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE14",
+      "message": "H2 禁布区与 copper · 净隙 9.68 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 9.67552626,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE15",
+      "message": "H2 禁布区与 copper · 净隙 6.99 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 6.99329739,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE16",
+      "message": "H2 禁布区与 copper · 净隙 21.05 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 21.0504963,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE17",
+      "message": "H2 禁布区与 copper · 净隙 23.17 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 23.1663824,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE18",
+      "message": "H2 禁布区与 copper · 净隙 16.59 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 16.58989007,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE19",
+      "message": "H2 禁布区与 copper · 净隙 19.35 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 19.35225334,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE20",
+      "message": "H2 禁布区与 copper · 净隙 14.37 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 14.36802949,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE21",
+      "message": "H2 禁布区与 copper · 净隙 17.67 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 17.66564451,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE22",
+      "message": "H2 禁布区与 copper · 净隙 14.76 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 14.76244185,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE23",
+      "message": "H2 禁布区与 copper · 净隙 15.56 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 15.56436152,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE24",
+      "message": "H2 禁布区与 copper · 净隙 12.07 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 12.07021983,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE25",
+      "message": "H2 禁布区与 copper · 净隙 6.91 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 6.90829629,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE26",
+      "message": "H2 禁布区与 copper · 净隙 29.62 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 29.61643264,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE27",
+      "message": "H2 禁布区与 copper · 净隙 29.99 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 29.98855352,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE28",
+      "message": "H2 禁布区与 copper · 净隙 4.61 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 4.60589162,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LINE29",
+      "message": "H2 禁布区与 copper · 净隙 7.07 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 7.06829724,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J1",
+      "message": "H2 禁布区与 components · 净隙 30.94 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 30.93966009,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD1",
+      "message": "H2 禁布区与 components · 净隙 29.27 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 29.27414218,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F1",
+      "message": "H2 禁布区与 components · 净隙 24.15 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 24.14631239,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C1",
+      "message": "H2 禁布区与 components · 净隙 20.16 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 20.1589912,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "U1",
+      "message": "H2 禁布区与 components · 净隙 15.47 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 15.47331567,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "C2",
+      "message": "H2 禁布区与 components · 净隙 13.34 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 13.3377001,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "R1",
+      "message": "H2 禁布区与 components · 净隙 11.33 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 11.33088522,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "LED1",
+      "message": "H2 禁布区与 components · 净隙 13.38 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 13.37865063,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "F2",
+      "message": "H2 禁布区与 components · 净隙 6.65 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 6.64688223,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "ESD2",
+      "message": "H2 禁布区与 components · 净隙 6.06 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 6.05790857,
+        "intrusion": 0
+      }
+    },
+    {
+      "code": "KEEPOUT",
+      "ref": "J2",
+      "message": "H2 禁布区与 components · 净隙 3.27 mm",
+      "status": "pass",
+      "metrics": {
+        "radius": 2.25,
+        "post_x": 40,
+        "post_y": 20,
+        "clearance": 3.26989746,
+        "intrusion": 0
+      }
+    }
+  ],
+  "issues": [
+    {
+      "code": "NATIVE",
+      "ref": "PCB",
+      "message": "异形、偏移或圆角焊盘按标称中心与外形，需复核实际铜边",
+      "status": "warn",
+      "metrics": {},
+      "severity": "warn"
+    }
+  ],
+  "summary": {
+    "pass": 163,
+    "warn": 1,
+    "error": 0
+  },
+  "sha256": {
+    "board": "43b86acad30b78921965cdb36c9226a5c1fe7155c0a53ee6398ff05eb6988cdc",
+    "case": "57be07cdf1f1b9b01109150471915deb04e170dea44a3a9baf2291b1042bd3d4",
+    "pcb": "67b5ffeda027c8df80c18a92ad6c10ac1c477ab1e540c2f3706388c93d2a0fef"
+  },
+  "model": {
+    "board": {
+      "outline": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          44.0000009,
+          0.0
+        ],
+        [
+          44.0000009,
+          24.00000026
+        ],
+        [
+          0.0,
+          24.00000026
+        ]
+      ],
+      "components": [
+        {
+          "ref": "J1",
+          "x": 5.9944,
+          "y": 11.9888,
+          "side": "top",
+          "angle": -90,
+          "w": 5.08,
+          "d": 2.54,
+          "height": 8.5
+        },
+        {
+          "ref": "ESD1",
+          "x": 8.7884,
+          "y": 11.9888,
+          "side": "bottom",
+          "angle": 270,
+          "w": 1.8,
+          "d": 1,
+          "height": 1
+        },
+        {
+          "ref": "F1",
+          "x": 12.4968,
+          "y": 13.2588,
+          "side": "top",
+          "angle": 0,
+          "w": 3.5,
+          "d": 1.9,
+          "height": 1.5
+        },
+        {
+          "ref": "C1",
+          "x": 18.4912,
+          "y": 11.303,
+          "side": "top",
+          "angle": -90,
+          "w": 1.8,
+          "d": 1,
+          "height": 1.1
+        },
+        {
+          "ref": "U1",
+          "x": 21.9964,
+          "y": 11.9888,
+          "side": "top",
+          "angle": 0,
+          "w": 3,
+          "d": 3.1,
+          "height": 1.4
+        },
+        {
+          "ref": "C2",
+          "x": 25.5016,
+          "y": 12.2428,
+          "side": "top",
+          "angle": -90,
+          "w": 1.8,
+          "d": 1,
+          "height": 1.1
+        },
+        {
+          "ref": "R1",
+          "x": 28.6004,
+          "y": 10.9982,
+          "side": "top",
+          "angle": -90,
+          "w": 1.8,
+          "d": 1,
+          "height": 0.9
+        },
+        {
+          "ref": "LED1",
+          "x": 28.6004,
+          "y": 7.8994,
+          "side": "top",
+          "angle": 90,
+          "w": 1.8,
+          "d": 1,
+          "height": 1.2
+        },
+        {
+          "ref": "F2",
+          "x": 31.496,
+          "y": 13.2588,
+          "side": "top",
+          "angle": 0,
+          "w": 3.5,
+          "d": 1.9,
+          "height": 1.5
+        },
+        {
+          "ref": "ESD2",
+          "x": 35.2044,
+          "y": 11.9888,
+          "side": "bottom",
+          "angle": 270,
+          "w": 1.8,
+          "d": 1,
+          "height": 1
+        },
+        {
+          "ref": "J2",
+          "x": 37.9984,
+          "y": 11.9888,
+          "side": "top",
+          "angle": -90,
+          "w": 5.08,
+          "d": 2.54,
+          "height": 8.5
+        }
+      ],
+      "holes": [
+        {
+          "x": 3.99999962,
+          "y": 3.99999962,
+          "diameter": 2.40000028,
+          "id": "H1"
+        },
+        {
+          "x": 39.99999874,
+          "y": 20.00000064,
+          "diameter": 2.40000028,
+          "id": "H2"
+        }
+      ],
+      "pads": [
+        {
+          "id": "J1.1",
+          "x": 5.9944,
+          "y": 13.258799999999999,
+          "w": 1.999996,
+          "d": 1.999996,
+          "angle": -90
+        },
+        {
+          "id": "J1.2",
+          "x": 5.9944,
+          "y": 10.7188,
+          "diameter": 1.999996
+        },
+        {
+          "id": "ESD1.1",
+          "x": 8.7884,
+          "y": 11.238864999999999,
+          "w": 0.5999988,
+          "d": 0.3999992,
+          "angle": 90
+        },
+        {
+          "id": "ESD1.2",
+          "x": 8.7884,
+          "y": 12.738735,
+          "w": 0.5999988,
+          "d": 0.3999992,
+          "angle": 270
+        },
+        {
+          "id": "F1.1",
+          "x": 11.051794000000001,
+          "y": 13.2588,
+          "w": 1.1900916,
+          "d": 1.7279874,
+          "angle": 0
+        },
+        {
+          "id": "F1.2",
+          "x": 13.941806,
+          "y": 13.2588,
+          "w": 1.1900916,
+          "d": 1.7279874,
+          "angle": 0
+        },
+        {
+          "id": "C1.1",
+          "x": 18.4912,
+          "y": 10.602976000000002,
+          "w": 0.7999984,
+          "d": 0.8999982,
+          "angle": -90
+        },
+        {
+          "id": "C1.2",
+          "x": 18.4912,
+          "y": 12.003024,
+          "w": 0.7999984,
+          "d": 0.8999982,
+          "angle": -90
+        },
+        {
+          "id": "U1.1",
+          "x": 23.231475,
+          "y": 11.038839999999999,
+          "w": 1.0700004,
+          "d": 0.5999988,
+          "angle": 0
+        },
+        {
+          "id": "U1.2",
+          "x": 23.231475,
+          "y": 12.93876,
+          "w": 1.0700004,
+          "d": 0.5999988,
+          "angle": 0
+        },
+        {
+          "id": "U1.3",
+          "x": 20.761325000000003,
+          "y": 11.9888,
+          "w": 1.0700004,
+          "d": 0.5999988,
+          "angle": 0
+        },
+        {
+          "id": "C2.1",
+          "x": 25.5016,
+          "y": 11.542776,
+          "w": 0.7999984,
+          "d": 0.8999982,
+          "angle": -90
+        },
+        {
+          "id": "C2.2",
+          "x": 25.5016,
+          "y": 12.942824000000002,
+          "w": 0.7999984,
+          "d": 0.8999982,
+          "angle": -90
+        },
+        {
+          "id": "R1.1",
+          "x": 28.6004,
+          "y": 10.244836000000001,
+          "w": 0.8064754,
+          "d": 0.8640064,
+          "angle": -90
+        },
+        {
+          "id": "R1.2",
+          "x": 28.6004,
+          "y": 11.751564,
+          "w": 0.8064754,
+          "d": 0.8640064,
+          "angle": -90
+        },
+        {
+          "id": "LED1.1",
+          "x": 28.6004508,
+          "y": 7.1493888,
+          "w": 0.7999984,
+          "d": 0.7999984,
+          "angle": 90
+        },
+        {
+          "id": "LED1.2",
+          "x": 28.6004508,
+          "y": 8.6495128,
+          "w": 0.7999984,
+          "d": 0.7999984,
+          "angle": 90
+        },
+        {
+          "id": "F2.1",
+          "x": 30.050994,
+          "y": 13.2588,
+          "w": 1.1900916,
+          "d": 1.7279874,
+          "angle": 0
+        },
+        {
+          "id": "F2.2",
+          "x": 32.941006,
+          "y": 13.2588,
+          "w": 1.1900916,
+          "d": 1.7279874,
+          "angle": 0
+        },
+        {
+          "id": "ESD2.1",
+          "x": 35.2044,
+          "y": 11.238864999999999,
+          "w": 0.5999988,
+          "d": 0.3999992,
+          "angle": 90
+        },
+        {
+          "id": "ESD2.2",
+          "x": 35.2044,
+          "y": 12.738735,
+          "w": 0.5999988,
+          "d": 0.3999992,
+          "angle": 270
+        },
+        {
+          "id": "J2.1",
+          "x": 37.9984,
+          "y": 13.258799999999999,
+          "w": 1.999996,
+          "d": 1.999996,
+          "angle": -90
+        },
+        {
+          "id": "J2.2",
+          "x": 37.9984,
+          "y": 10.7188,
+          "diameter": 1.999996
+        }
+      ],
+      "copper": [
+        {
+          "id": "LINE1",
+          "x": 8.52737055,
+          "y": 13.26999886,
+          "w": 5.3847390399999995,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE2",
+          "x": 14.722629940000001,
+          "y": 13.26999886,
+          "w": 1.8847384199999992,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE3",
+          "x": 16.134999479999998,
+          "y": 12.63499886,
+          "w": 2.12605056421383,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": -45.0
+        },
+        {
+          "id": "LINE4",
+          "x": 18.76777933,
+          "y": 11.99999886,
+          "w": 4.325559040000001,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE5",
+          "x": 25.45721985,
+          "y": 12.94995886,
+          "w": 4.775560680000001,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE6",
+          "x": 27.8400002,
+          "y": 13.10997886,
+          "w": 0.7825755125946354,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": 45.00363805825344
+        },
+        {
+          "id": "LINE7",
+          "x": 28.60000122,
+          "y": 12.51218986,
+          "w": 1.84561734,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": 90.0
+        },
+        {
+          "id": "LINE8",
+          "x": 28.30000055,
+          "y": 13.26999886,
+          "w": 0.9300006799999986,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE9",
+          "x": 29.327370860000002,
+          "y": 13.26999886,
+          "w": 1.784738620000002,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE10",
+          "x": 28.60000122,
+          "y": 9.447460150000001,
+          "w": 1.9263207600000007,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": -90.0
+        },
+        {
+          "id": "LINE11",
+          "x": 35.47263035,
+          "y": 13.26999886,
+          "w": 5.384739039999999,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE12",
+          "x": 6.0000007,
+          "y": 9.36499905,
+          "w": 3.20999866,
+          "d": 0.47999904,
+          "radius": 0.23999952,
+          "angle": -90.0
+        },
+        {
+          "id": "LINE13",
+          "x": 6.99999997,
+          "y": 6.99999997,
+          "w": 3.3084240999943892,
+          "d": 0.47999904,
+          "radius": 0.23999952,
+          "angle": -45.0
+        },
+        {
+          "id": "LINE14",
+          "x": 36.99999966,
+          "y": 6.99999997,
+          "w": 3.3084258960461863,
+          "d": 0.47999904,
+          "radius": 0.23999952,
+          "angle": 44.9999636171765
+        },
+        {
+          "id": "LINE15",
+          "x": 38.0000002,
+          "y": 9.36499905,
+          "w": 3.20999866,
+          "d": 0.47999904,
+          "radius": 0.23999952,
+          "angle": 90.0
+        },
+        {
+          "id": "LINE16",
+          "x": 18.5000011,
+          "y": 8.29948048,
+          "w": 4.9289589,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": -90.0
+        },
+        {
+          "id": "LINE17",
+          "x": 13.25000017,
+          "y": 6.0000007,
+          "w": 10.980000899999997,
+          "d": 0.47999904,
+          "radius": 0.23999952,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE18",
+          "x": 23.23443918,
+          "y": 8.525019780000001,
+          "w": 5.3800375,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": -90.0
+        },
+        {
+          "id": "LINE19",
+          "x": 20.86722014,
+          "y": 6.0000007,
+          "w": 5.21443712,
+          "d": 0.47999904,
+          "radius": 0.23999952,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE20",
+          "x": 25.4999998,
+          "y": 8.774480800000001,
+          "w": 5.87895954,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": -90.0
+        },
+        {
+          "id": "LINE21",
+          "x": 24.36721949,
+          "y": 6.0000007,
+          "w": 2.7455596600000023,
+          "d": 0.47999904,
+          "radius": 0.23999952,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE22",
+          "x": 28.60000122,
+          "y": 6.575350070000001,
+          "w": 1.4806980800000002,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": -90.0
+        },
+        {
+          "id": "LINE23",
+          "x": 27.05000051,
+          "y": 6.0000007,
+          "w": 3.580000459999998,
+          "d": 0.47999904,
+          "radius": 0.23999952,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE24",
+          "x": 32.30000017,
+          "y": 6.0000007,
+          "w": 7.879996939999999,
+          "d": 0.47999904,
+          "radius": 0.23999952,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE25",
+          "x": 22.00000045,
+          "y": 10.72999886,
+          "w": 32.65000074,
+          "d": 0.65000124,
+          "radius": 0.32500062,
+          "angle": 0.0
+        },
+        {
+          "id": "LINE26",
+          "x": 7.4000004399999995,
+          "y": 13.009648859999999,
+          "w": 3.1780031282699994,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": 169.46536800931005
+        },
+        {
+          "id": "LINE27",
+          "x": 7.4000004399999995,
+          "y": 10.990348860000001,
+          "w": 3.1780031282699994,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": -169.46536800931005
+        },
+        {
+          "id": "LINE28",
+          "x": 36.600000460000004,
+          "y": 13.009648859999999,
+          "w": 3.178003128270004,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": 10.53463199068996
+        },
+        {
+          "id": "LINE29",
+          "x": 36.600000460000004,
+          "y": 10.990348860000001,
+          "w": 3.178003128270004,
+          "d": 0.32999934,
+          "radius": 0.16499967,
+          "angle": -10.53463199068996
+        }
+      ],
+      "thickness": 1.6
+    },
+    "case": {
+      "cavity": [
+        -1,
+        -1,
+        45,
+        25
+      ],
+      "wall": 1.5,
+      "top": 10,
+      "bottom": 4,
+      "allowance": 0.3,
+      "openings": [
+        {
+          "ref": "J1",
+          "wall": "top",
+          "u": 6,
+          "v": 12,
+          "w": 5,
+          "h": 8,
+          "radius": 0.4,
+          "tolerance": 0.15,
+          "plug": {
+            "w": 3.8,
+            "h": 6.2,
+            "reach": 7
+          }
+        },
+        {
+          "ref": "J2",
+          "wall": "top",
+          "u": 38,
+          "v": 12,
+          "w": 5,
+          "h": 8,
+          "radius": 0.4,
+          "tolerance": 0.15,
+          "plug": {
+            "w": 3.8,
+            "h": 6.2,
+            "reach": 7
+          }
+        }
+      ],
+      "posts": [
+        {
+          "hole": "H1",
+          "x": 4,
+          "y": 4,
+          "diameter": 3.6,
+          "bolt": 2,
+          "flange": 4,
+          "keepout": 0.25
+        },
+        {
+          "hole": "H2",
+          "x": 40,
+          "y": 20,
+          "diameter": 3.6,
+          "bolt": 2,
+          "flange": 4,
+          "keepout": 0.25
+        }
+      ]
+    },
+    "notes": [
+      "异形、偏移或圆角焊盘按标称中心与外形，需复核实际铜边"
+    ]
+  },
+  "范围": "输入模型几何复核，未证实物、公差链与制造可行性。",
+  "provenance": "synthetic offline fixture",
+  "native_run": false,
+  "scope_note": "仅离线回归。严检及格式字段是历史回归期望值。本副本未在编辑器中打开、保存、严检或导出。",
+  "evidence_scope": "预期结果源于原件。列出的摘要绑定离线副本，本副本未在编辑器中验证。"
+}

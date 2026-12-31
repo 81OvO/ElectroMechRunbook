@@ -28,3 +28,14 @@ examples/** -text !eol
 /tests/test_active.py -text !eol
 /tests/test_active_geo.py -text !eol
 /tests/test_interactive.py -text !eol
+/circuit.py -text !eol
+/circuit_io.py -text !eol
+/docs/ACCEPTANCE.md -text !eol
+/docs/circuit.md -text !eol
+/emr.py -text !eol
+/native_format.py -text !eol
+/report.py -text !eol
+/tests/test_faces.py -text !eol
+/tests/test_native_review.py -text !eol
+/tests/test_polish.py -text !eol
+/tests/test_supply_gateway.py -text !eol

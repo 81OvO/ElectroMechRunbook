@@ -145,7 +145,7 @@ def _asset(ext):
     return data, b64encode(sha256(data.encode()).digest()).decode()
 
 
-def run(args):
+def run(args, *, demo_note=None):
     output = _one(args, "output")
     _need(output and output.suffix.lower() == ".html")
     reports, sections, figures = {}, [], []
@@ -180,6 +180,8 @@ def run(args):
     missing = [k for k in report._TITLES if k not in reports]
     levels = [LEVEL[v] for v in results.values()]
     badges = "".join(f'<span class="{k}">{v} · {levels.count(k)}</span>' for k,v in BADGE.items())
+    navigation = (f'<div class="totals"><a href="index.html">← 演示总览</a>'
+                  f'<b>{escape(demo_note)}</b></div>' if demo_note else "")
     page = f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{policy}">
@@ -187,7 +189,7 @@ def run(args):
 <title>工程审图 · ElectroMechRunbook</title><style>{css}</style></head>
 <body><header><div><div><small>ElectroMechRunbook　／　OFFLINE</small><h1>工程审图工作台</h1></div>
 <strong>参考估算，非下单/制造放行</strong></div></header>
-<main><noscript>请启用本地脚本或使用静态报告。</noscript>
+<main>{navigation}<noscript>请启用本地脚本或使用静态报告。</noscript>
 <div class="totals">{badges}<small>按报告计 · 未核完也计入阻断 · 缺项 {', '.join(missing) or '无'} · 未核同版及实物</small></div>
 <div class="grid"><div class="stack">
 <article><h2>01　同尺度对比</h2>{view}</article>

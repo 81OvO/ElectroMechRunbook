@@ -1,0 +1,382 @@
+[
+  {
+    "case": "beam",
+    "hole": "H1",
+    "layer": "L1",
+    "centre": [
+      4,
+      4
+    ],
+    "nominal_npth": 2.4,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      6.830294372515229,
+      6.830294372515229
+    ],
+    "centre_distance_mm": 4.0026406871192854,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 1.7526406871192854,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "beam",
+    "hole": "H1",
+    "layer": "L2",
+    "centre": [
+      4,
+      4
+    ],
+    "nominal_npth": 2.4,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      5.708446155265503,
+      9.760606662888126
+    ],
+    "centre_distance_mm": 6.008608606820095,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 3.7586086068200952,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "beam",
+    "hole": "H2",
+    "layer": "L1",
+    "centre": [
+      40,
+      20
+    ],
+    "nominal_npth": 2.4,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      38.9984,
+      14.2588
+    ],
+    "centre_distance_mm": 5.827913863467784,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 3.577913863467784,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "beam",
+    "hole": "H2",
+    "layer": "L2",
+    "centre": [
+      40,
+      20
+    ],
+    "nominal_npth": 2.4,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      38.9984,
+      14.2588
+    ],
+    "centre_distance_mm": 5.827913863467784,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 3.577913863467784,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "A",
+    "hole": "H1",
+    "layer": "L1",
+    "centre": [
+      3,
+      3
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      6.8434,
+      5.567995
+    ],
+    "centre_distance_mm": 4.622371888979185,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 2.3723718889791847,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "A",
+    "hole": "H1",
+    "layer": "L2",
+    "centre": [
+      3,
+      3
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      5.5,
+      3.0
+    ],
+    "centre_distance_mm": 2.5,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 0.25,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "A",
+    "hole": "H2",
+    "layer": "L1",
+    "centre": [
+      23,
+      17
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      20.26513098138148,
+      14.265130981381477
+    ],
+    "centre_distance_mm": 3.867688857444311,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 1.617688857444311,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "A",
+    "hole": "H2",
+    "layer": "L2",
+    "centre": [
+      23,
+      17
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      20.5,
+      17.0
+    ],
+    "centre_distance_mm": 2.4999999999999996,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 0.24999999999999956,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "B",
+    "hole": "H1",
+    "layer": "L1",
+    "centre": [
+      3,
+      3
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      5.8434,
+      5.567995
+    ],
+    "centre_distance_mm": 3.8313864174767076,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 1.5813864174767076,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "B",
+    "hole": "H1",
+    "layer": "L2",
+    "centre": [
+      3,
+      3
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      5.5,
+      3.0
+    ],
+    "centre_distance_mm": 2.5,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 0.25,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "B",
+    "hole": "H1",
+    "layer": "L3",
+    "centre": [
+      3,
+      3
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      5.5,
+      3.0
+    ],
+    "centre_distance_mm": 2.5,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 0.25,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "B",
+    "hole": "H1",
+    "layer": "L4",
+    "centre": [
+      3,
+      3
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      4.62578321890361,
+      7.646221501097732
+    ],
+    "centre_distance_mm": 4.922453180288406,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 2.6724531802884064,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "B",
+    "hole": "H2",
+    "layer": "L1",
+    "centre": [
+      29,
+      24
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      26.151793753670898,
+      17.34290473363093
+    ],
+    "centre_distance_mm": 7.240800798747441,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 4.990800798747441,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "B",
+    "hole": "H2",
+    "layer": "L2",
+    "centre": [
+      29,
+      24
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      26.5,
+      24.0
+    ],
+    "centre_distance_mm": 2.4999999999999996,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 0.24999999999999956,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "B",
+    "hole": "H2",
+    "layer": "L3",
+    "centre": [
+      29,
+      24
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      26.5,
+      24.0
+    ],
+    "centre_distance_mm": 2.4999999999999996,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 0.24999999999999956,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "B",
+    "hole": "H2",
+    "layer": "L4",
+    "centre": [
+      29,
+      24
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      26.151793753670898,
+      17.34290473363093
+    ],
+    "centre_distance_mm": 7.240800798747441,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 4.990800798747441,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "Rev",
+    "hole": "H1",
+    "layer": "L1",
+    "centre": [
+      3,
+      3
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      6.8434,
+      5.567995
+    ],
+    "centre_distance_mm": 4.622371888979185,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 2.3723718889791847,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "Rev",
+    "hole": "H1",
+    "layer": "L2",
+    "centre": [
+      3,
+      3
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      5.5,
+      3.0
+    ],
+    "centre_distance_mm": 2.5,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 0.25,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "Rev",
+    "hole": "H2",
+    "layer": "L1",
+    "centre": [
+      23,
+      17
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      20.26513098138148,
+      14.265130981381477
+    ],
+    "centre_distance_mm": 3.867688857444311,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 1.617688857444311,
+    "overlap_mm2": 0.0
+  },
+  {
+    "case": "Rev",
+    "hole": "H2",
+    "layer": "L2",
+    "centre": [
+      23,
+      17
+    ],
+    "nominal_npth": 2.2,
+    "removed_isolated_npth_flash": 1,
+    "nearest": [
+      20.5,
+      17.0
+    ],
+    "centre_distance_mm": 2.4999999999999996,
+    "keepout_radius_mm": 2.25,
+    "gap_mm": 0.24999999999999956,
+    "overlap_mm2": 0.0
+  }
+]

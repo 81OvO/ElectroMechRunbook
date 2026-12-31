@@ -4,7 +4,7 @@
   "status": "pass",
   "format": "JLCEDA",
   "sha256": {
-    "netlist": "fe411961741af3a80c75ca07045e6a9da24652e34dc0c758f277e3bd2fb2c1b1",
+    "netlist": "0aea216f8fe5656336e5086528f829d117aa285dc99959d5a7ded01968cea891",
     "bom": "1a78a67ee1419fcb4b02f3aeec0abd2f4a9470de824b7efd5116c31a6fe43aa0"
   },
   "release": false,
@@ -16,5 +16,9 @@
   },
   "issues": [],
   "max_decoupling_mm": 5.0,
-  "范围": "按标注与已识别网络核对。仅有板上毫米坐标时检查中心距，未证保护能力、布局或同版。"
+  "范围": "按标注与已识别网络核对。仅有板上毫米坐标时检查中心距，未证保护能力、布局或同版。",
+  "provenance": "synthetic offline fixture",
+  "native_run": false,
+  "scope_note": "仅离线回归。严检及格式字段是历史回归期望值。本副本未在编辑器中打开、保存、严检或导出。",
+  "evidence_scope": "预期结果源于原件。列出的摘要绑定离线副本，本副本未在编辑器中验证。"
 }

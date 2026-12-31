@@ -6,7 +6,7 @@
     "native": true,
     "pads": 10,
     "holes": 8,
-    "tracks": 52,
+    "tracks": 54,
     "fitted": 5,
     "limits_mm": {
       "clearance": 0.15,
@@ -50,5 +50,9 @@
   "complete": true,
   "scope": "仅核提供的文件、名义几何或指定改版锁。未核公差、实物、电性能和原生重开。",
   "命令": "inspect",
-  "检查结果": "通过"
+  "检查结果": "通过",
+  "provenance": "synthetic offline fixture",
+  "native_run": false,
+  "scope_note": "仅离线回归。严检及格式字段是历史回归期望值。本副本未在编辑器中打开、保存、严检或导出。",
+  "evidence_scope": "预期结果源于原件。列出的摘要绑定离线副本，本副本未在编辑器中验证。"
 }
